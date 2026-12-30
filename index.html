@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GD's AI Hub</title>
+  <title>GD's Free AI Hub</title>
   <style>
     body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 15px; }
     h1 { text-align: center; color: #89b4fa; font-size: 22px; margin-bottom: 10px; }
@@ -21,26 +21,26 @@
   </style>
 </head>
 <body>
-  <h1>🚀 GD의 AI 팩토리 허브</h1>
-  <button class="settings-btn" onclick="toggleKeys()">🔑 AI 친구들 초대(API 키 설정)</button>
+  <h1>🚀 GD의 무료 AI 팩토리 허브</h1>
+  <button class="settings-btn" onclick="toggleKeys()">🔑 무료 AI 친구들 초대(API 키 설정)</button>
 
   <div class="key-panel" id="keyPanel">
-    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">발급받은 API 키를 넣으면 해당 AI가 대화방에 참여해! (내 기기에만 안전하게 저장됨)</div>
-    <input type="password" id="geminiKey" placeholder="Gemini API 키 (AIzaSy...)">
-    <input type="password" id="gptKey" placeholder="OpenAI GPT API 키 (sk-...)">
-    <input type="password" id="claudeKey" placeholder="Claude API 키 (sk-ant-...)">
+    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">무료 API 키를 넣으면 해당 AI가 대화방에 참여해! (내 기기에만 저장됨)</div>
+    <input type="password" id="geminiKey" placeholder="🟢 Gemini 무료 키 (AIzaSy...)">
+    <input type="password" id="groqKey" placeholder="⚡ Groq 무료 키 (gsk_...)">
+    <input type="password" id="orKey" placeholder="🌐 OpenRouter 무료 키 (sk-or-...)">
     <button class="send" style="width:100%;" onclick="saveKeys()">저장하고 닫기</button>
   </div>
 
   <div class="ai-list">
     <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-gpt" onclick="selectAI('gpt')">🔵 GPT</span>
-    <span class="ai-badge" id="btn-claude" onclick="selectAI('claude')">🟠 Claude</span>
+    <span class="ai-badge" id="btn-groq" onclick="selectAI('groq')">⚡ Groq (Llama)</span>
+    <span class="ai-badge" id="btn-or" onclick="selectAI('or')">🌐 OpenRouter</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 준비 완료! 아래에 말을 걸어봐.</div>
+    <div class="msg"><strong>시스템:</strong> 무료 AI 3총사 방이 준비됐어! 키를 넣고 <b>🔥 전원 동시 호출</b>을 눌러봐.</div>
   </div>
 
   <div class="input-area">
@@ -54,8 +54,8 @@
 
     window.onload = () => {
       document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
-      document.getElementById('gptKey').value = localStorage.getItem('gptKey') || '';
-      document.getElementById('claudeKey').value = localStorage.getItem('claudeKey') || '';
+      document.getElementById('groqKey').value = localStorage.getItem('groqKey') || '';
+      document.getElementById('orKey').value = localStorage.getItem('orKey') || '';
     };
 
     function toggleKeys() {
@@ -65,10 +65,10 @@
 
     function saveKeys() {
       localStorage.setItem('geminiKey', document.getElementById('geminiKey').value.trim());
-      localStorage.setItem('gptKey', document.getElementById('gptKey').value.trim());
-      localStorage.setItem('claudeKey', document.getElementById('claudeKey').value.trim());
+      localStorage.setItem('groqKey', document.getElementById('groqKey').value.trim());
+      localStorage.setItem('orKey', document.getElementById('orKey').value.trim());
       toggleKeys();
-      addMsg('시스템', 'API 키가 기기에 저장되었어!');
+      addMsg('시스템', '무료 AI 키가 기기에 저장되었어!');
     }
 
     function selectAI(ai) {
@@ -92,13 +92,13 @@
       addMsg('나', text, true);
 
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'gpt' || currentAI === 'all') askGPT(text);
-      if (currentAI === 'claude' || currentAI === 'all') askClaude(text);
+      if (currentAI === 'groq' || currentAI === 'all') askGroq(text);
+      if (currentAI === 'or' || currentAI === 'all') askOpenRouter(text);
     }
 
     async function askGemini(prompt) {
       const key = localStorage.getItem('geminiKey');
-      if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
+      if (!key) return addMsg('🟢 Gemini', '⚠️ API 키를 먼저 입력해 줘!');
       try {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
         const url = proto + host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key;
@@ -108,48 +108,43 @@
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         const data = await res.json();
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '응답 오류: ' + JSON.stringify(data.error);
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '오류: ' + JSON.stringify(data.error);
         addMsg('🟢 Gemini', reply);
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
     }
 
-    async function askGPT(prompt) {
-      const key = localStorage.getItem('gptKey');
-      if (!key) return addMsg('GPT', '⚠️ OpenAI API 키가 아직 입력되지 않았어!');
+    async function askGroq(prompt) {
+      const key = localStorage.getItem('groqKey');
+      if (!key) return addMsg('⚡ Groq', '⚠️ Groq 무료 API 키를 먼저 입력해 줘!');
       try {
-        const host = ['api', 'openai', 'com'].join('.');
-        const url = proto + host + '/v1/chat/completions';
+        const host = ['api', 'groq', 'com'].join('.');
+        const url = proto + host + '/openai/v1/chat/completions';
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }] })
+          body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }] })
         });
         const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || '응답 오류: ' + JSON.stringify(data.error);
-        addMsg('🔵 GPT', reply);
-      } catch (e) { addMsg('🔵 GPT', '연결 실패: ' + e.message); }
+        const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);
+        addMsg('⚡ Groq', reply);
+      } catch (e) { addMsg('⚡ Groq', '연결 실패: ' + e.message); }
     }
 
-    async function askClaude(prompt) {
-      const key = localStorage.getItem('claudeKey');
-      if (!key) return addMsg('Claude', '⚠️ Claude API 키가 아직 입력되지 않았어!');
+    async function askOpenRouter(prompt) {
+      const key = localStorage.getItem('orKey');
+      if (!key) return addMsg('🌐 OpenRouter', '⚠️ OpenRouter 무료 API 키를 먼저 입력해 줘!');
       try {
-        const host = ['api', 'anthropic', 'com'].join('.');
-        const url = proto + host + '/v1/messages';
+        const host = ['openrouter', 'ai'].join('.');
+        const url = proto + host + '/api/v1/chat/completions';
         const res = await fetch(url, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': key,
-            'anthropic-version': '2023-06-01',
-            'anthropic-dangerous-direct-browser-access': 'true'
-          },
-          body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 1024, messages: [{ role: 'user', content: prompt }] })
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ model: 'openrouter/free', messages: [{ role: 'user', content: prompt }] })
         });
         const data = await res.json();
-        const reply = data.content?.[0]?.text || '응답 오류: ' + JSON.stringify(data.error);
-        addMsg('🟠 Claude', reply);
-      } catch (e) { addMsg('🟠 Claude', '연결 실패: ' + e.message); }
+        const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);
+        addMsg('🌐 OpenRouter', reply);
+      } catch (e) { addMsg('🌐 OpenRouter', '연결 실패: ' + e.message); }
     }
   </script>
 </body>

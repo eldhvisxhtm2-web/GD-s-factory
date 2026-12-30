@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>메이플 키우기 v7.0 INFINITE</title>
+<title>메이플 키우기 v8.0 COMPLETE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{background:#06080d;display:flex;justify-content:center;width:100%;height:100dvh;font-family:'Malgun Gothic',sans-serif;color:#fff;overflow:hidden}
@@ -12,7 +12,7 @@ html,body{background:#06080d;display:flex;justify-content:center;width:100%;heig
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11px}
 .lv{background:linear-gradient(180deg,#fcd34d,#d97706);color:#000;font-weight:900;padding:1px 5px;border-radius:4px}
 .tr-tag{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold}
-.jtag{background:#2563eb;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold}
+.jtag{background:#2563eb;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;cursor:pointer}
 .nm-btn{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px;border:1px dashed #64748b;cursor:pointer}
 .cp{color:#ffd700;font-weight:bold;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:10px;border:1px solid #786522}
 .slots{display:flex;gap:3px;margin-top:3px}
@@ -57,8 +57,8 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .gr-0{color:#9ca3af}.gr-1{color:#60a5fa}.gr-2{color:#c084fc}.gr-3{color:#fbbf24}.gr-4{color:#4ade80}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;justify-content:center;align-items:center;z-index:50;padding:16px}
 .mbox{background:#192032;border:2px solid #ffd700;border-radius:12px;padding:16px;width:100%;max-width:360px;text-align:center}
-.jcards{display:flex;gap:8px;margin:12px 0}
-.jcard{flex:1;background:#242e45;padding:10px 6px;border-radius:8px;border:1px solid #475569}
+.jcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.jcard{background:#242e45;padding:10px 6px;border-radius:8px;border:1px solid #475569;cursor:pointer}
 .rk-row{display:flex;justify-content:space-between;padding:5px 7px;background:#141926;border-radius:5px;margin-bottom:3px;font-size:10px}
 </style>
 </head>
@@ -66,7 +66,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div id="app">
   <div class="hud">
     <div class="row">
-      <div><span class="lv" id="lv">Lv.1</span> <span class="tr-tag" id="tr">초월 0</span> <span class="jtag" id="job">궁수</span> <b class="nm-btn" id="nm" onclick="editName()">모험가 #1 ✎</b></div>
+      <div><span class="lv" id="lv">Lv.1</span> <span class="tr-tag" id="tr">초월 0</span> <span class="jtag" id="job" onclick="openClassPick()">궁수 ▾</span> <b class="nm-btn" id="nm" onclick="editName()">모험가 #1 ✎</b></div>
       <div class="cp">전투력 <span id="cp">0</span></div>
     </div>
     <div class="row">
@@ -89,11 +89,11 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
       </div>
     </div>
     <div class="combo-box" id="cbox"><div class="combo-num" id="cnum">0</div><div class="combo-lbl">COMBO HIT!</div></div>
-    <div class="raid-hud" id="rhud">🔥 도전 남은시간: <span id="rtimer">30.0</span>초</div>
+    <div class="raid-hud" id="rhud">🔥 도전 남은시간: <span id="rtimer">35.0</span>초</div>
     <div class="jalert" id="jalert" onclick="openJob()">★ 전직 가능! 터치해서 승급 ★</div>
     <div class="pad">
       <div class="grp"><div class="btn" id="bl">◀</div><div class="btn" id="br">▶</div></div>
-      <div class="grp"><div class="btn" id="bj">점프</div><div class="btn sk1" id="bs1">폭풍시</div><div class="btn sk2" id="bs2">화살비</div><div class="btn sk3" id="bs3">피닉스</div></div>
+      <div class="grp"><div class="btn" id="bj">점프</div><div class="btn sk1" id="bs1">주력기</div><div class="btn sk2" id="bs2">광역기</div><div class="btn sk3" id="bs3">피닉스</div></div>
     </div>
   </div>
   <div class="exp"><div class="bar" id="ebar"></div><div class="etxt" id="etxt">0%</div></div>
@@ -102,7 +102,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
       <div class="tab on" onclick="setTab('stat')">스탯/초월</div>
       <div class="tab" onclick="setTab('gacha')">무기/큐브</div>
       <div class="tab" onclick="setTab('armor')">방어구/도감</div>
-      <div class="tab" onclick="setTab('ride')">탈것/코디</div>
+      <div class="tab" onclick="setTab('quest')">미션/탈것</div>
       <div class="tab" onclick="setTab('pet')">펫/스킬</div>
       <div class="tab" onclick="setTab('map')">월드/랭킹</div>
     </div>
@@ -115,6 +115,17 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 function rs(){cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight}
 window.addEventListener('resize',rs);setTimeout(rs,50);rs();
 
+// 전체 게임 속도 배율 (0.7 = 기존 대비 30% 감속하여 여유로운 템포 구현)
+const GAME_SPD=0.7;
+
+function fmtNum(n){
+  if(n>=1e16)return (n/1e16).toFixed(2)+'경';
+  if(n>=1e12)return (n/1e12).toFixed(2)+'조';
+  if(n>=1e8)return (n/1e8).toFixed(2)+'억';
+  if(n>=1e4)return (n/1e4).toFixed(1)+'만';
+  return Math.floor(n).toLocaleString();
+}
+
 let sndOn=true,actx=null;
 function playSnd(type){
   if(!sndOn)return;
@@ -122,11 +133,11 @@ function playSnd(type){
   if(actx.state==='suspended')actx.resume();
   const o=actx.createOscillator(),g=actx.createGain(),now=actx.currentTime;
   o.connect(g);g.connect(actx.destination);
-  if(type==='shoot'){o.type='triangle';o.frequency.setValueAtTime(540,now);o.frequency.exponentialRampToValueAtTime(190,now+.06);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+.06);o.start(now);o.stop(now+.06)}
-  else if(type==='hit'){o.type='square';o.frequency.setValueAtTime(150,now);o.frequency.exponentialRampToValueAtTime(55,now+.06);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+.06);o.start(now);o.stop(now+.06)}
+  if(type==='shoot'){o.type='triangle';o.frequency.setValueAtTime(500,now);o.frequency.exponentialRampToValueAtTime(180,now+.07);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+.07);o.start(now);o.stop(now+.07)}
+  else if(type==='hit'){o.type='square';o.frequency.setValueAtTime(140,now);o.frequency.exponentialRampToValueAtTime(55,now+.07);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+.07);o.start(now);o.stop(now+.07)}
   else if(type==='coin'){o.type='sine';o.frequency.setValueAtTime(980,now);o.frequency.setValueAtTime(1350,now+.05);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+.13);o.start(now);o.stop(now+.13)}
-  else if(type==='ult'){o.type='sawtooth';o.frequency.setValueAtTime(220,now);o.frequency.exponentialRampToValueAtTime(880,now+.35);g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.38);o.start(now);o.stop(now+.38)}
-  else if(type==='lv'){o.type='triangle';[523,659,784,1046].forEach((f,i)=>o.frequency.setValueAtTime(f,now+i*.08));g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.4);o.start(now);o.stop(now+.4)}
+  else if(type==='ult'){o.type='sawtooth';o.frequency.setValueAtTime(220,now);o.frequency.exponentialRampToValueAtTime(880,now+.4);g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.42);o.start(now);o.stop(now+.42)}
+  else if(type==='lv'){o.type='triangle';[523,659,784,1046].forEach((f,i)=>o.frequency.setValueAtTime(f,now+i*.09));g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.45);o.start(now);o.stop(now+.45)}
 }
 function toggleSnd(){sndOn=!sndOn;document.getElementById('sbtn').innerText=sndOn?'🔊':'🔇'}
 
@@ -136,7 +147,9 @@ const WORLDS=[
   {id:2,name:'엘리니아 마법숲',reqStg:12,sky1:'#1e1b4b',sky2:'#818cf8',mtn:'#312e81',hill:'#065f46',gTop:'#10b981',gBot:'#064e3b',mCol:'#34d399',m2Col:'#a855f7',mult:6},
   {id:3,name:'저주받은 신전',reqStg:25,sky1:'#05070c',sky2:'#334155',mtn:'#0f172a',hill:'#1e293b',gTop:'#64748b',gBot:'#0f172a',mCol:'#e11d48',m2Col:'#6366f1',mult:15},
   {id:4,name:'리프레 용의 숲',reqStg:50,sky1:'#064e3b',sky2:'#6ee7b7',mtn:'#065f46',hill:'#047857',gTop:'#34d399',gBot:'#78350f',mCol:'#059669',m2Col:'#f59e0b',mult:35},
-  {id:5,name:'시간의 신전',reqStg:85,sky1:'#3b0764',sky2:'#f472b6',mtn:'#581c87',hill:'#701a75',gTop:'#e879f9',gBot:'#2e1065',mCol:'#ec4899',m2Col:'#38bdf8',mult:80}
+  {id:5,name:'시간의 신전',reqStg:85,sky1:'#3b0764',sky2:'#f472b6',mtn:'#581c87',hill:'#701a75',gTop:'#e879f9',gBot:'#2e1065',mCol:'#ec4899',m2Col:'#38bdf8',mult:80},
+  {id:6,name:'아케인 리버',reqStg:140,sky1:'#0c4a6e',sky2:'#7dd3fc',mtn:'#0369a1',hill:'#0284c7',gTop:'#38bdf8',gBot:'#1e3a8a',mCol:'#0ea5e9',m2Col:'#c084fc',mult:200},
+  {id:7,name:'검은마법사의 성',reqStg:200,sky1:'#09090b',sky2:'#7f1d1d',mtn:'#18181b',hill:'#450a0a',gTop:'#dc2626',gBot:'#09090b',mCol:'#ef4444',m2Col:'#facc15',mult:500}
 ];
 
 const SPR={
@@ -160,6 +173,13 @@ function drawPix(grid,x,y,sc,dir,pal){
   }
   ctx.restore();
 }
+const CLASSES={
+  archer:{n:'궁수',j2:['헌터','사수'],j3:['레인저','저격수'],j4:['보우마스터','신궁'],wCol:'#facc15',sk1:'폭풍의 시',sk2:'화살비'},
+  warrior:{n:'전사',j2:['파이터','페이지'],j3:['크루세이더','나이트'],j4:['히어로','팔라딘'],wCol:'#ef4444',sk1:'브랜디쉬',sk2:'검기폭풍'},
+  mage:{n:'마법사',j2:['위자드','클레릭'],j3:['메이지','프리스트'],j4:['아크메이지','비숍'],wCol:'#38bdf8',sk1:'체인라이트닝',sk2:'메테오'},
+  thief:{n:'도적',j2:['어쌔신','시프'],j3:['허밋','시프마스터'],j4:['나이트로드','섀도어'],wCol:'#a855f7',sk1:'트리플스로우',sk2:'풍마수리검'}
+};
+
 const GRADES=[{n:'일반',m:1},{n:'레어',m:1.5},{n:'에픽',m:2.4},{n:'유니크',m:4},{n:'레전드리',m:7}];
 const POTS=[
   {n:'공격력 +20%',type:'atk',val:.2,gr:0},
@@ -183,17 +203,17 @@ const CARDS=[
 ];
 
 const defSlots=()=>Array.from({length:5},(_,i)=>({
-  nm:`모험가 #${i+1}`,job:'궁수',tier:1,lv:1,exp:0,max:100,ms:600,rb:1000,
+  nm:`모험가 #${i+1}`,cls:'archer',job:'궁수',path:0,tier:1,lv:1,exp:0,max:100,ms:600,rb:1000,
   atk:1,crt:1,spd:1,wGrade:0,wPlus:0,pot:0,trans:0,petLv:0,sk1:1,sk2:1,sk3:1,
-  arm:[0,0,0,0],tower:1,mount:0,hat:0,stg:1,maxStg:1,world:0,kl:0,lastTime:Date.now()
+  arm:[0,0,0,0],tower:1,mount:0,hat:0,stg:1,maxStg:1,world:0,kl:0,qStep:0,lastTime:Date.now()
 }));
 
-let raw=JSON.parse(localStorage.getItem('maple_v7'))||JSON.parse(localStorage.getItem('maple_v6'))||JSON.parse(localStorage.getItem('maple_v5'))||defSlots();
-let slots=raw.map(s=>({...defSlots()[0],...s,arm:s.arm||[0,0,0,0],tower:s.tower||1}));
+let raw=JSON.parse(localStorage.getItem('maple_v8'))||JSON.parse(localStorage.getItem('maple_v7'))||JSON.parse(localStorage.getItem('maple_v6'))||defSlots();
+let slots=raw.map(s=>({...defSlots()[0],...s,cls:s.cls||'archer',arm:s.arm||[0,0,0,0],tower:s.tower||1,qStep:s.qStep||0}));
 let friends=JSON.parse(localStorage.getItem('maple_friends'))||[
-  {nm:'시간의수호자',job:'보우마스터',lv:95,cp:98000000},
-  {nm:'핑크빈헌터',job:'신궁',lv:62,cp:52000000},
-  {nm:'헤네시스장인',job:'레인저',lv:30,cp:15000000}
+  {nm:'검은마법사킬러',job:'히어로',lv:120,cp:8500000000},
+  {nm:'아케인대마법사',job:'아크메이지',lv:88,cp:2400000000},
+  {nm:'헤네시스장인',job:'보우마스터',lv:55,cp:420000000}
 ];
 
 let cur=0,tab='stat',auto=true,partyMode=true,bg=0,shake=0,phoenixFx=null;
@@ -201,7 +221,7 @@ let challengeMode=null,raidTime=0,allyTimer=0,dropPlatTimer=0,combo=0,comboTimer
 const p={x:120,y:0,vx:0,vy:0,dir:1,g:false,at:0,st1:0,st2:0,st3:0,walk:0,petX:90,petY:0},k={l:false,r:false};
 let arr=[],mob=[],dmg=[],coins=[],parts=[];
 
-function save(){slots[cur].lastTime=Date.now();localStorage.setItem('maple_v7',JSON.stringify(slots));localStorage.setItem('maple_friends',JSON.stringify(friends))}
+function save(){slots[cur].lastTime=Date.now();localStorage.setItem('maple_v8',JSON.stringify(slots));localStorage.setItem('maple_friends',JSON.stringify(friends))}
 
 function checkOffline(){
   const s=slots[cur],now=Date.now();
@@ -214,7 +234,7 @@ function checkOffline(){
     while(s.exp>=s.max){s.exp-=s.max;s.lv++;s.max=Math.floor(s.max*1.35);s.rb+=30}
     save();
     const b=document.getElementById('jbox');
-    b.innerHTML=`<h3 style="color:#ffd700">⏰ 오프라인 방치 보상</h3><p style="margin:10px 0;font-size:13px"><b>${Math.floor(sec/60)}분</b> 동안 자동 사냥 완료!</p><p style="color:#ffca28;font-weight:bold">+${offMeso.toLocaleString()} 메소</p><p style="color:#84cc16;font-weight:bold;margin-bottom:12px">+${offExp.toLocaleString()} EXP</p><button class="ubtn" onclick="document.getElementById('jmodal').style.display='none';ui()">보상 수령</button>`;
+    b.innerHTML=`<h3 style="color:#ffd700">⏰ 오프라인 방치 보상</h3><p style="margin:10px 0;font-size:13px"><b>${Math.floor(sec/60)}분</b> 동안 자동 사냥 완료!</p><p style="color:#ffca28;font-weight:bold">+${fmtNum(offMeso)} 메소</p><p style="color:#84cc16;font-weight:bold;margin-bottom:12px">+${fmtNum(offExp)} EXP</p><button class="ubtn" onclick="document.getElementById('jmodal').style.display='none';ui()">보상 수령</button>`;
     document.getElementById('jmodal').style.display='flex';
   }
 }
@@ -228,10 +248,11 @@ function calcOneStat(s){
   const cardAtk=(s.kl>=50?1.25:1)*(s.kl>=1000?2:1);
   let a=Math.floor(((22+s.atk*13)*gm*(1+s.wPlus*.25)+(s.petLv*18))*achBonus*mMult*potAtk*trMult*armMult*cardAtk);
   let c=Math.min(98,10+s.crt*2.5+(s.kl>=150?10:0));
-  let sp=Math.max(8,40-s.spd*2);
+  let sp=Math.max(12,Math.floor((42-s.spd*2)/GAME_SPD));
   let cdmg=1.8+(s.tier-1)*.35+(pot.type==='cdmg'?pot.val:0);
-  if(s.job.includes('헌터')||s.job.includes('레인저')||s.job.includes('보우'))sp=Math.max(7,Math.floor(sp*.72));
-  if(s.job.includes('사수')||s.job.includes('저격')||s.job.includes('신궁')){a=Math.floor(a*1.3);cdmg+=.5}
+  if(s.cls==='warrior')a=Math.floor(a*1.2);
+  if(s.cls==='mage')cdmg+=.45;
+  if(s.cls==='thief')sp=Math.max(10,Math.floor(sp*.8));
   const cp=Math.floor(a*(1+(c/100)*(cdmg-1))*(60/sp)*16);
   return{a,c,sp,cdmg,cp,mesoMult:pot.type==='both'?1.8:1,bossMult:s.kl>=400?1.5:1};
 }
@@ -255,39 +276,42 @@ function spawn(forceBoss=false){
 
 function startRaid(){
   if(challengeMode)return;
-  challengeMode='raid';raidTime=30;mob.length=0;
-  const st=stat(),hp=Math.floor(st.a*180);
+  challengeMode='raid';raidTime=35;mob.length=0;
+  const st=stat(),hp=Math.floor(st.a*160);
   mob.push({x:cv.width*.75,y:cv.height-38,baseY:cv.height-38,hp,max:hp,bs:true,mode:'raid',fl:0,tp:0,bob:0});
   document.getElementById('rhud').style.display='block';playSnd('ult');
 }
 
 function startTower(){
   if(challengeMode)return;
-  const s=slots[cur];challengeMode='tower';raidTime=25;mob.length=0;
-  const st=stat(),hp=Math.floor(st.a*(45+s.tower*18));
+  const s=slots[cur];challengeMode='tower';raidTime=30;mob.length=0;
+  const st=stat(),hp=Math.floor(st.a*(42+s.tower*16));
   mob.push({x:cv.width*.75,y:cv.height-38,baseY:cv.height-38,hp,max:hp,bs:true,mode:'tower',fl:0,tp:0,bob:0});
   document.getElementById('rhud').style.display='block';playSnd('ult');
 }
 
 function shoot(mode){
-  const st=stat(),s=slots[cur];
-  if(mode===0){playSnd('shoot');arr.push({x:p.x+p.dir*18,y:p.y-22,vx:p.dir*11,vy:0,d:st.a,type:0,hit:false})}
-  else if(mode===1){
+  const st=stat(),s=slots[cur],cls=s.cls||'archer';
+  const projSpd=8*GAME_SPD;
+  if(mode===0){
     playSnd('shoot');
-    for(let i=0;i<7;i++)arr.push({x:p.x+p.dir*(16+i*11),y:p.y-22+(i%3-1)*7,vx:p.dir*13,vy:0,d:Math.floor(st.a*(1.4+s.sk1*.25)),type:1,hit:false});
+    arr.push({x:p.x+p.dir*18,y:p.y-22,vx:p.dir*projSpd,vy:0,d:st.a,type:0,cls,hit:false});
+  }else if(mode===1){
+    playSnd('shoot');
+    for(let i=0;i<6;i++)arr.push({x:p.x+p.dir*(16+i*12),y:p.y-22+(i%3-1)*7,vx:p.dir*(projSpd*1.15),vy:0,d:Math.floor(st.a*(1.4+s.sk1*.25)),type:1,cls,hit:false});
     shake=4;
   }else if(mode===2){
     playSnd('shoot');
     const tx=mob.length?mob[0].x:p.x+p.dir*110;
-    for(let i=0;i<12;i++)arr.push({x:tx+(Math.random()-.5)*95,y:-20-i*22,vx:0,vy:12,d:Math.floor(st.a*(1.9+s.sk2*.35)),type:2,hit:false});
-    shake=7;
+    for(let i=0;i<10;i++)arr.push({x:tx+(Math.random()-.5)*95,y:-20-i*24,vx:0,vy:9*GAME_SPD,d:Math.floor(st.a*(1.9+s.sk2*.35)),type:2,cls,hit:false});
+    shake=6;
   }else if(mode===3){
-    playSnd('ult');shake=12;phoenixFx={x:-40,y:cv.height*.45,life:45};
+    playSnd('ult');shake=10;phoenixFx={x:-40,y:cv.height*.45,life:60};
     const ultDmg=Math.floor(st.a*(5.5+s.sk3*1.2));
     mob.forEach(m=>{
       m.hp-=ultDmg;m.fl=8;
-      for(let i=0;i<12;i++)parts.push({x:m.x,y:m.y-20,vx:(Math.random()-.5)*9,vy:(Math.random()-.5)*9,l:22,c:'#f97316'});
-      dmg.push({x:m.x,y:m.y-48,t:'🔥'+ultDmg.toLocaleString()+'!',cr:true,l:38});
+      for(let i=0;i<10;i++)parts.push({x:m.x,y:m.y-20,vx:(Math.random()-.5)*7,vy:(Math.random()-.5)*7,l:25,c:'#f97316'});
+      dmg.push({x:m.x,y:m.y-48,t:'🔥'+fmtNum(ultDmg)+'!',cr:true,l:42});
     });
   }
 }
@@ -296,39 +320,39 @@ function upd(){
   const gy=cv.height-38,platY=gy-82,s=slots[cur],st=stat(),w=WORLDS[s.world||0];
   if(shake>0)shake--;
   if(dropPlatTimer>0)dropPlatTimer--;
-  if(phoenixFx){phoenixFx.x+=12;phoenixFx.life--;if(phoenixFx.life<=0)phoenixFx=null}
+  if(phoenixFx){phoenixFx.x+=9*GAME_SPD;phoenixFx.life--;if(phoenixFx.life<=0)phoenixFx=null}
   if(comboTimer>0){comboTimer--;if(comboTimer<=0){combo=0;document.getElementById('cbox').style.display='none'}}
 
   if(challengeMode){
-    raidTime-=1/60;
+    raidTime-=(1/60)*GAME_SPD;
     document.getElementById('rtimer').innerText=Math.max(0,raidTime).toFixed(1);
     if(raidTime<=0){challengeMode=null;mob.length=0;document.getElementById('rhud').style.display='none';alert('⏰ 도전 시간 초과! 전투력을 더 올려 재도전하세요.')}
   }
 
-  const spdBonus=(s.mount||0)>0?1.3:1;
+  const spdBonus=((s.mount||0)>0?1.25:1)*GAME_SPD;
   if(auto){
     if(mob.length){
       const t=mob[0],d=t.x-p.x;p.dir=d>=0?1:-1;
       if(t.baseY<gy-20&&p.y>platY+10&&p.g&&Math.abs(d)<160){p.vy=-11.8;p.g=false}
-      else if(t.baseY>=gy-10&&p.y<=platY+5&&p.g){dropPlatTimer=22;p.g=false}
+      else if(t.baseY>=gy-10&&p.y<=platY+5&&p.g){dropPlatTimer=28;p.g=false}
 
       if(Math.abs(d)>145)p.vx=p.dir*2.8*spdBonus;
       else{
         p.vx=0;
         if(p.at<=0){shoot(0);p.at=st.sp}
-        if(p.st1<=0){shoot(1);p.st1=150}
-        if(p.st2<=0){shoot(2);p.st2=240}
-        if(p.st3<=0){shoot(3);p.st3=420}
+        if(p.st1<=0){shoot(1);p.st1=Math.floor(160/GAME_SPD)}
+        if(p.st2<=0){shoot(2);p.st2=Math.floor(260/GAME_SPD)}
+        if(p.st3<=0){shoot(3);p.st3=Math.floor(450/GAME_SPD)}
       }
     }else{
-      if(p.y<=platY+5&&p.g)dropPlatTimer=22;
+      if(p.y<=platY+5&&p.g)dropPlatTimer=28;
       p.vx=1.8*spdBonus;p.dir=1;
     }
   }else{p.vx=(k.l?-3.5:(k.r?3.5:0))*spdBonus;if(p.vx)p.dir=Math.sign(p.vx)}
 
   if(partyMode&&mob.length&&st.allyAtk>0){
     allyTimer++;
-    if(allyTimer>=28){allyTimer=0;arr.push({x:p.x-25,y:p.y-18,vx:p.dir*11,vy:0,d:st.allyAtk,type:0,hit:false})}
+    if(allyTimer>=Math.floor(30/GAME_SPD)){allyTimer=0;arr.push({x:p.x-25,y:p.y-18,vx:p.dir*8*GAME_SPD,vy:0,d:st.allyAtk,type:0,cls:'archer',hit:false})}
   }
 
   const nextX=p.x+p.vx;
@@ -336,16 +360,16 @@ function upd(){
   else if(!challengeMode&&nextX<cv.width*.25&&p.vx<0){bg+=p.vx;mob.forEach(m=>m.x-=p.vx);coins.forEach(c=>c.x-=p.vx)}
   else p.x=Math.max(25,Math.min(cv.width-25,nextX));
 
-  if(Math.abs(p.vx)>.1)p.walk+=.28;
-  const prevY=p.y;p.vy+=.6;p.y+=p.vy;
+  if(Math.abs(p.vx)>.05)p.walk+=.22;
+  const prevY=p.y;p.vy+=.55;p.y+=p.vy;
   if(dropPlatTimer<=0&&prevY<=platY&&p.y>=platY&&p.vy>=0&&p.x>cv.width*.18&&p.x<cv.width*.82){p.y=platY;p.vy=0;p.g=true}
   else if(p.y>=gy){p.y=gy;p.vy=0;p.g=true}
 
-  p.petX+=((p.x-p.dir*32)-p.petX)*.1;p.petY+=((p.y-8)-p.petY)*.15;
+  p.petX+=((p.x-p.dir*32)-p.petX)*.08;p.petY+=((p.y-8)-p.petY)*.12;
   if(p.at>0)p.at--;if(p.st1>0)p.st1--;if(p.st2>0)p.st2--;if(p.st3>0)p.st3--;
-  if(!challengeMode&&mob.length<4&&Math.random()<.05)spawn(false);
+  if(!challengeMode&&mob.length<3&&Math.random()<(0.04*GAME_SPD))spawn(false);
 
-  mob.forEach(m=>{m.bob+=.14;const dx=p.x-m.x;if(Math.abs(dx)>32)m.x+=Math.sign(dx)*(m.bs?.7:1.25);if(m.fl>0)m.fl--});
+  mob.forEach(m=>{m.bob+=.1;const dx=p.x-m.x;if(Math.abs(dx)>32)m.x+=Math.sign(dx)*(m.bs?.65:1.1)*GAME_SPD;if(m.fl>0)m.fl--});
   arr.forEach(a=>{
     a.x+=a.vx;a.y+=a.vy;
     mob.forEach(m=>{
@@ -354,10 +378,10 @@ function upd(){
         const cr=Math.random()*100<st.c,bMult=m.bs?st.bossMult:1;
         const v=Math.floor((cr?a.d*st.cdmg:a.d)*bMult);
         m.hp-=v;m.fl=4;playSnd('hit');
-        combo++;comboTimer=90;
+        combo++;comboTimer=110;
         const cb=document.getElementById('cbox');cb.style.display='block';document.getElementById('cnum').innerText=combo;
-        for(let i=0;i<5;i++)parts.push({x:m.x,y:m.y-18,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:14,c:a.type?'#f43f5e':'#fde047'});
-        dmg.push({x:m.x+(Math.random()-.5)*14,y:m.y-42,t:v.toLocaleString()+(cr?'!':''),cr,l:28});
+        for(let i=0;i<5;i++)parts.push({x:m.x,y:m.y-18,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:18,c:a.type?'#f43f5e':'#fde047'});
+        dmg.push({x:m.x+(Math.random()-.5)*14,y:m.y-42,t:fmtNum(v)+(cr?'!':''),cr,l:34});
       }
     });
   });
@@ -367,36 +391,36 @@ function upd(){
     if(m.hp<=0){
       if(m.mode==='raid'){
         challengeMode=null;document.getElementById('rhud').style.display='none';
-        s.rb+=400;s.trans=(s.trans||0)+1;playSnd('lv');shake=12;
+        s.rb+=400;s.trans=(s.trans||0)+1;playSnd('lv');shake=10;
         alert('🎉 시간의 핑크빈 레이드 클리어!\n보상: +400 루비 & 초월 +1단계!');
         save();ui();return false;
       }else if(m.mode==='tower'){
         challengeMode=null;document.getElementById('rhud').style.display='none';
-        const rwRb=150+s.tower*25;s.rb+=rwRb;s.tower++;playSnd('lv');shake=10;
+        const rwRb=150+s.tower*25;s.rb+=rwRb;s.tower++;playSnd('lv');shake=8;
         alert(`🗼 무한의 탑 ${s.tower-1}층 돌파 성공!\n보상: +${rwRb} 루비 & 영구 탑 공격력 +10%!`);
         save();ui();return false;
       }
       const rw=Math.floor((22+s.stg*11)*w.mult*st.mesoMult*(m.bs?5:1));
-      for(let i=0;i<(m.bs?9:3);i++)coins.push({x:m.x,y:m.y-15,vx:(Math.random()-.5)*5,vy:-4-Math.random()*3,val:Math.ceil(rw/(m.bs?9:3)),t:0});
+      for(let i=0;i<(m.bs?8:3);i++)coins.push({x:m.x,y:m.y-15,vx:(Math.random()-.5)*4,vy:-3.5-Math.random()*2.5,val:Math.ceil(rw/(m.bs?8:3)),t:0});
       s.exp+=Math.floor((26+s.stg*14)*w.mult*(m.bs?4:1));s.kl++;
       if(m.bs||s.kl%10===0){s.stg++;if(s.stg>(s.maxStg||1))s.maxStg=s.stg}
-      if(s.exp>=s.max){s.exp-=s.max;s.lv++;s.max=Math.floor(s.max*1.35);s.rb+=35;playSnd('lv');if(m.bs)shake=9}
+      if(s.exp>=s.max){s.exp-=s.max;s.lv++;s.max=Math.floor(s.max*1.35);s.rb+=35;playSnd('lv');if(m.bs)shake=8}
       save();ui();return false;
     }return true;
   });
 
-  const mag=s.petLv>0?8:25;
+  const mag=s.petLv>0?14:35;
   coins.forEach(c=>{
     c.t++;
-    if(c.t<mag){c.x+=c.vx;c.vy+=.4;c.y=Math.min(gy-4,c.y+c.vy)}
-    else{c.x+=(p.x-c.x)*.22;c.y+=(p.y-15-c.y)*.22;if(Math.abs(p.x-c.x)<16){s.ms+=c.val;c.done=true;playSnd('coin');ui()}}
+    if(c.t<mag){c.x+=c.vx;c.vy+=.35;c.y=Math.min(gy-4,c.y+c.vy)}
+    else{c.x+=(p.x-c.x)*.16;c.y+=(p.y-15-c.y)*.16;if(Math.abs(p.x-c.x)<16){s.ms+=c.val;c.done=true;playSnd('coin');ui()}}
   });
   coins=coins.filter(c=>!c.done);
   parts.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.l--});parts=parts.filter(pt=>pt.l>0);
-  dmg.forEach(d=>{d.y-=.9;d.l--});dmg=dmg.filter(d=>d.l>0);
+  dmg.forEach(d=>{d.y-=.65;d.l--});dmg=dmg.filter(d=>d.l>0);
 }
 function drw(){
-  const gy=cv.height-38,platY=gy-82,s=slots[cur],w=WORLDS[s.world||0];
+  const gy=cv.height-38,platY=gy-82,s=slots[cur],w=WORLDS[s.world||0],cls=s.cls||'archer';
   ctx.save();
   if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   ctx.clearRect(0,0,cv.width,cv.height);
@@ -463,9 +487,14 @@ function drw(){
   const cCol=['#78350f','#2563eb','#9333ea','#eab308','#10b981'][s.wGrade];
   drawPix(SPR.hero,p.x,p.y+bob+rideOffset,2.6,p.dir,{H:hCol,S:'#fde68a',E:'#000',C:cCol,B:'#1e293b',G:'#fbbf24',L:'#0f172a'});
 
+  // 직업별 손 무기 외형 (궁수:활, 전사:대검, 마법사:지팡이, 도적:아대)
   ctx.save();ctx.translate(p.x,p.y+bob+rideOffset);ctx.scale(p.dir,1);
-  ctx.strokeStyle=['#b45309','#38bdf8','#c084fc','#facc15','#4ade80'][s.wGrade];
-  ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(13,-17,11,-1.4,1.4);ctx.stroke();
+  const wCol=['#b45309','#38bdf8','#c084fc','#facc15','#4ade80'][s.wGrade];
+  ctx.strokeStyle=wCol;ctx.fillStyle=wCol;ctx.lineWidth=3.2;
+  if(cls==='warrior'){ctx.fillRect(11,-32,5,24);ctx.fillRect(8,-14,11,3)}
+  else if(cls==='mage'){ctx.fillRect(12,-32,3,26);ctx.beginPath();ctx.arc(13.5,-34,5,0,7);ctx.fill()}
+  else if(cls==='thief'){ctx.fillRect(10,-20,9,6)}
+  else{ctx.beginPath();ctx.arc(13,-17,11,-1.4,1.4);ctx.stroke()}
   ctx.restore();
 
   mob.forEach(m=>{
@@ -486,7 +515,12 @@ function drw(){
   if(phoenixFx)drawPix(SPR.phoenix,phoenixFx.x,phoenixFx.y+Math.sin(phoenixFx.x*.05)*15,4.8,1,{F:'#f97316',Y:'#fef08a'});
 
   coins.forEach(c=>{ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,4.5,0,7);ctx.fill();ctx.strokeStyle='#92400e';ctx.stroke()});
-  arr.forEach(a=>{ctx.fillStyle=a.type===2?'#c084fc':(a.type===1?'#f43f5e':'#fef08a');ctx.fillRect(a.x-8,a.y-2,a.type===2?4:17,a.type===2?15:3)});
+  arr.forEach(a=>{
+    if(a.cls==='warrior'){ctx.fillStyle='#ef4444';ctx.fillRect(a.x-6,a.y-8,12,16)}
+    else if(a.cls==='mage'){ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(a.x,a.y,a.type?8:5,0,7);ctx.fill()}
+    else if(a.cls==='thief'){ctx.fillStyle='#c084fc';ctx.fillRect(a.x-5,a.y-5,10,10)}
+    else{ctx.fillStyle=a.type===2?'#c084fc':(a.type===1?'#f43f5e':'#fef08a');ctx.fillRect(a.x-8,a.y-2,a.type===2?4:17,a.type===2?15:3)}
+  });
   parts.forEach(pt=>{ctx.fillStyle=pt.c;ctx.fillRect(pt.x,pt.y,4,4)});
   dmg.forEach(d=>{ctx.font=d.cr?'900 14px sans-serif':'bold 12px sans-serif';ctx.fillStyle=d.cr?'#ff3d00':'#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;ctx.strokeText(d.t,d.x-14,d.y);ctx.fillText(d.t,d.x-14,d.y)});
   ctx.restore();
@@ -502,33 +536,52 @@ function toggleParty(){
   document.getElementById('pbtn').classList.toggle('off',!partyMode);ui();
 }
 function ui(){
-  const s=slots[cur],st=stat(),w=WORLDS[s.world||0];
+  const s=slots[cur],st=stat(),w=WORLDS[s.world||0],cObj=CLASSES[s.cls||'archer'];
   document.getElementById('lv').innerText='Lv.'+s.lv;
   document.getElementById('tr').innerText='초월 '+(s.trans||0);
-  document.getElementById('job').innerText=s.job;
+  document.getElementById('job').innerText=s.job+' ▾';
   document.getElementById('nm').innerText=s.nm+' ✎';
-  document.getElementById('cp').innerText=st.cp.toLocaleString();
-  document.getElementById('ms').innerText=s.ms.toLocaleString();
+  document.getElementById('cp').innerText=fmtNum(st.cp);
+  document.getElementById('ms').innerText=fmtNum(s.ms);
   document.getElementById('rb').innerText=s.rb.toLocaleString();
   document.getElementById('tw-txt').innerText='무한의탑 '+(s.tower||1)+'층';
   document.getElementById('st').innerText=`🗺️ ${w.name} - Stg ${s.stg} ▼`;
+  document.getElementById('bs1').innerText=cObj.sk1.slice(0,3);
+  document.getElementById('bs2').innerText=cObj.sk2.slice(0,3);
   document.getElementById('jalert').style.display=canJob()?'block':'none';
   const pc=Math.min(100,Math.floor(s.exp/s.max*100));
   document.getElementById('ebar').style.width=pc+'%';
-  document.getElementById('etxt').innerText=`EXP ${s.exp}/${s.max} (${pc}%)`;
+  document.getElementById('etxt').innerText=`EXP ${fmtNum(s.exp)}/${fmtNum(s.max)} (${pc}%)`;
   document.getElementById('slots').innerHTML=slots.map((v,i)=>`<button class="sbtn ${i===cur?'on':''}" onclick="cur=${i};mob.length=0;ui()">슬롯${i+1}(Lv.${v.lv})</button>`).join('');
   rtab();
 }
-function openJob(){
-  const s=slots[cur],b=document.getElementById('jbox');
-  if(s.tier===1)b.innerHTML=`<h3 style="color:#ffd700">2차 전직 (Lv.10)</h3><div class="jcards"><div class="jcard" onclick="pickJob('헌터',2)"><h4 style="color:#4ade80">🏹 헌터</h4><p style="font-size:11px;margin-top:5px">연사속도 대폭 상승</p></div><div class="jcard" onclick="pickJob('사수',2)"><h4 style="color:#60a5fa">🎯 사수</h4><p style="font-size:11px;margin-top:5px">치명타 한 방 특화</p></div></div>`;
-  else if(s.tier===2){const nj=s.job==='헌터'?'레인저':'저격수';b.innerHTML=`<h3 style="color:#ffd700">3차 전직 (Lv.30)</h3><p style="margin:12px 0;font-size:13px"><b>${nj}</b> 승급!</p><button class="ubtn" onclick="pickJob('${nj}',3)">전직하기</button>`}
-  else{const nj=s.job==='레인저'?'보우마스터':'신궁';b.innerHTML=`<h3 style="color:#ffd700">4차 최종 전직 (Lv.60)</h3><p style="margin:12px 0;font-size:13px">전설의 <b>${nj}</b> 각성!</p><button class="ubtn" onclick="pickJob('${nj}',4)">최종 각성</button>`}
+function openClassPick(){
+  const b=document.getElementById('jbox');
+  b.innerHTML=`<h3 style="color:#ffd700">직업군 변경 (현재 슬롯)</h3><p style="font-size:11px;color:#cbd5e1;margin-top:4px">원정대 조합을 위해 슬롯별로 다른 직업을 키울 수 있습니다!</p><div class="jcards">`+
+  `<div class="jcard" onclick="setClass('archer')"><h4 style="color:#4ade80">🏹 궁수</h4><p style="font-size:10px">균형잡힌 원거리</p></div>`+
+  `<div class="jcard" onclick="setClass('warrior')"><h4 style="color:#ef4444">⚔️ 전사</h4><p style="font-size:10px">기본 공격력 +20%</p></div>`+
+  `<div class="jcard" onclick="setClass('mage')"><h4 style="color:#38bdf8">🔮 마법사</h4><p style="font-size:10px">치명타 피해 +45%</p></div>`+
+  `<div class="jcard" onclick="setClass('thief')"><h4 style="color:#c084fc">🗡️ 도적</h4><p style="font-size:10px">공격속도 +20%</p></div></div>`;
   document.getElementById('jmodal').style.display='flex';
 }
-function pickJob(j,t){slots[cur].job=j;slots[cur].tier=t;document.getElementById('jmodal').style.display='none';playSnd('lv');save();ui()}
+function setClass(c){
+  const s=slots[cur],obj=CLASSES[c];s.cls=c;
+  if(s.tier===1)s.job=obj.n;
+  else if(s.tier===2)s.job=obj.j2[s.path||0];
+  else if(s.tier===3)s.job=obj.j3[s.path||0];
+  else s.job=obj.j4[s.path||0];
+  document.getElementById('jmodal').style.display='none';save();ui();
+}
+function openJob(){
+  const s=slots[cur],b=document.getElementById('jbox'),obj=CLASSES[s.cls||'archer'];
+  if(s.tier===1)b.innerHTML=`<h3 style="color:#ffd700">2차 전직 (Lv.10)</h3><div class="jcards"><div class="jcard" onclick="pickJob('${obj.j2[0]}',2,0)"><h4 style="color:#4ade80">${obj.j2[0]}</h4><p style="font-size:11px;margin-top:5px">1루트 승급</p></div><div class="jcard" onclick="pickJob('${obj.j2[1]}',2,1)"><h4 style="color:#60a5fa">${obj.j2[1]}</h4><p style="font-size:11px;margin-top:5px">2루트 승급</p></div></div>`;
+  else if(s.tier===2){const nj=obj.j3[s.path||0];b.innerHTML=`<h3 style="color:#ffd700">3차 전직 (Lv.30)</h3><p style="margin:12px 0;font-size:13px"><b>${nj}</b> 승급!</p><button class="ubtn" onclick="pickJob('${nj}',3,${s.path||0})">전직하기</button>`}
+  else{const nj=obj.j4[s.path||0];b.innerHTML=`<h3 style="color:#ffd700">4차 최종 전직 (Lv.60)</h3><p style="margin:12px 0;font-size:13px">전설의 <b>${nj}</b> 각성!</p><button class="ubtn" onclick="pickJob('${nj}',4,${s.path||0})">최종 각성</button>`}
+  document.getElementById('jmodal').style.display='flex';
+}
+function pickJob(j,t,pt){slots[cur].job=j;slots[cur].tier=t;slots[cur].path=pt;document.getElementById('jmodal').style.display='none';playSnd('lv');save();ui()}
 function setTab(t){
-  tab=t;const ord=['stat','gacha','armor','ride','pet','map'];
+  tab=t;const ord=['stat','gacha','armor','quest','pet','map'];
   document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',ord[i]===t));rtab();
 }
 function rtab(){
@@ -536,37 +589,54 @@ function rtab(){
   if(tab=='stat'){
     const c1=s.atk*60,c2=s.crt*90,c3=s.spd*110,canTr=s.lv>=50;
     b.innerHTML=`<div class="card"><div><h4 style="color:#f472b6">✨ 초월 환생 (현재 초월 ${s.trans||0})</h4><p>Lv.50 달성 시 영구 공격력 +50% 배율 누적</p></div><button class="ubtn gacha-btn" ${!canTr?'disabled':''} onclick="doTrans()">${canTr?'초월실행':'Lv.50필요'}</button></div>`+
-    `<div class="card"><div><h4>기본 공격력 Lv.${s.atk}</h4><p>기본 데미지 영구 상승</p></div><button class="ubtn" ${s.ms<c1?'disabled':''} onclick="up('atk',${c1})">${c1}메소</button></div>`+
-    `<div class="card"><div><h4>치명타 확률 Lv.${s.crt}</h4><p>크리티컬 발동률 증가</p></div><button class="ubtn" ${s.ms<c2?'disabled':''} onclick="up('crt',${c2})">${c2}메소</button></div>`+
-    `<div class="card"><div><h4>공격 속도 Lv.${s.spd}</h4><p>화살 연사 속도 단축</p></div><button class="ubtn" ${s.ms<c3?'disabled':''} onclick="up('spd',${c3})">${c3}메소</button></div>`;
+    `<div class="card"><div><h4>기본 공격력 Lv.${s.atk}</h4><p>꾹 누르면 연속 강화됩니다</p></div><button class="ubtn hold-up" data-t="atk" ${s.ms<c1?'disabled':''}>${fmtNum(c1)}메소</button></div>`+
+    `<div class="card"><div><h4>치명타 확률 Lv.${s.crt}</h4><p>꾹 누르면 연속 강화됩니다</p></div><button class="ubtn hold-up" data-t="crt" ${s.ms<c2?'disabled':''}>${fmtNum(c2)}메소</button></div>`+
+    `<div class="card"><div><h4>공격 속도 Lv.${s.spd}</h4><p>꾹 누르면 연속 강화됩니다</p></div><button class="ubtn hold-up" data-t="spd" ${s.ms<c3?'disabled':''}>${fmtNum(c3)}메소</button></div>`;
+    bindHoldButtons();
   }else if(tab=='gacha'){
     const g=GRADES[s.wGrade],pt=POTS[s.pot||0],cPlus=(s.wPlus+1)*180;
     b.innerHTML=`<div class="card"><div><h4 class="gr-${pt.gr}">🎲 잠재옵션: ${pt.n}</h4><p>레드 큐브로 상위 잠재능력 재설정</p></div><button class="ubtn cube-btn" ${s.rb<100?'disabled':''} onclick="rollCube()">100루비</button></div>`+
-    `<div class="card"><div><h4 class="gr-${s.wGrade}">[${g.n}] 무기 +${s.wPlus}강</h4><p>등급 배율 x${g.m} / 강화 +25%</p></div><button class="ubtn" ${s.ms<cPlus?'disabled':''} onclick="up('plus',${cPlus})">${cPlus}메소</button></div>`+
+    `<div class="card"><div><h4 class="gr-${s.wGrade}">[${g.n}] 무기 +${s.wPlus}강</h4><p>등급 배율 x${g.m} / 강화 +25%</p></div><button class="ubtn" ${s.ms<cPlus?'disabled':''} onclick="up('plus',${cPlus})">${fmtNum(cPlus)}메소</button></div>`+
     `<div class="card"><div><h4>💎 전설 무기 소환 (가챠)</h4><p>더 높은 등급의 무기 획득 도전!</p></div><button class="ubtn gacha-btn" ${s.rb<150?'disabled':''} onclick="pullGacha()">150루비</button></div>`;
   }else if(tab=='armor'){
     const arm=s.arm||[0,0,0,0],setLv=Math.min(...arm),names=['투구','상의','하의','신발'];
-    const aHtml=names.map((nm,i)=>{const cost=(arm[i]+1)*250;return`<div class="card"><div><h4>🛡️ 궁수 ${nm} +${arm[i]}강</h4><p>공격력 +15% 영구 증가</p></div><button class="ubtn" ${s.ms<cost?'disabled':''} onclick="upArm(${i},${cost})">${cost}메소</button></div>`}).join('');
+    const aHtml=names.map((nm,i)=>{const cost=(arm[i]+1)*250;return`<div class="card"><div><h4>🛡️ ${nm} +${arm[i]}강</h4><p>공격력 +15% 영구 증가</p></div><button class="ubtn" ${s.ms<cost?'disabled':''} onclick="upArm(${i},${cost})">${fmtNum(cost)}메소</button></div>`}).join('');
     const cHtml=CARDS.map(c=>`<div class="rk-row"><span><b>${c.n}</b> (${c.desc})</span><b style="color:${s.kl>=c.req?'#4ade80':'#94a3b8'}">${s.kl>=c.req?'활성화됨':'처치 '+s.kl+'/'+c.req}</b></div>`).join('');
     b.innerHTML=`<div class="card"><div><h4 style="color:#38bdf8">✨ 4부위 세트 공명: ${setLv}단계</h4><p>4부위 최소 강화 수치당 추가 +50% 배율</p></div></div>`+aHtml+`<div class="card" style="flex-direction:column;align-items:stretch;gap:4px"><h4>🃏 몬스터 도감 보너스</h4>${cHtml}</div>`;
-  }else if(tab=='ride'){
+  }else if(tab=='quest'){
+    const qGoal=((s.qStep||0)+1)*100,qRw=200+(s.qStep||0)*50,qDone=s.kl>=qGoal;
     const nxtM=MOUNTS[(s.mount||0)+1];
-    const mHtml=nxtM?`<div class="card"><div><h4>🐗 라이딩: ${nxtM.n}</h4><p>탑승 시 공격력 x${nxtM.mult} / 이속 +30%</p></div><button class="ubtn" ${s.rb<nxtM.cost?'disabled':''} onclick="buyMount(${nxtM.id},${nxtM.cost})">${nxtM.cost}루비</button></div>`:`<div class="card"><div><h4>🐉 최고급 레드 드래곤 탑승중</h4><p>공격력 x2.3 / 비행 효과 적용</p></div><button class="ubtn" disabled>최고단계</button></div>`;
+    const mHtml=nxtM?`<div class="card"><div><h4>🐗 라이딩: ${nxtM.n}</h4><p>탑승 시 공격력 x${nxtM.mult} / 이속 +25%</p></div><button class="ubtn" ${s.rb<nxtM.cost?'disabled':''} onclick="buyMount(${nxtM.id},${nxtM.cost})">${nxtM.cost}루비</button></div>`:`<div class="card"><div><h4>🐉 최고급 레드 드래곤 탑승중</h4><p>공격력 x2.3 / 비행 효과 적용</p></div><button class="ubtn" disabled>최고단계</button></div>`;
     const hHtml=HATS.map((h,i)=>`<button class="sbtn ${(s.hat||0)===i?'on':''}" onclick="slots[cur].hat=${i};save();ui()">${h.n}</button>`).join('');
-    b.innerHTML=mHtml+`<div class="card" style="flex-direction:column;align-items:stretch;gap:5px"><h4>🎩 코스튬 모자 변경</h4><div style="display:flex;gap:4px">${hHtml}</div></div>`;
+    b.innerHTML=`<div class="card"><div><h4 style="color:#4ade80">📜 반복 미션 #${(s.qStep||0)+1}: 몬스터 ${qGoal}마리 처치</h4><p>진행도: ${s.kl} / ${qGoal} (보상: ${qRw}루비)</p></div><button class="ubtn gacha-btn" ${!qDone?'disabled':''} onclick="claimQuest(${qRw})">${qDone?'보상받기':'진행중'}</button></div>`+
+    mHtml+`<div class="card" style="flex-direction:column;align-items:stretch;gap:5px"><h4>🎩 코스튬 모자 변경</h4><div style="display:flex;gap:4px">${hHtml}</div></div>`;
   }else if(tab=='pet'){
     const cPet=(s.petLv+1)*200,c1=s.sk1*100,c2=s.sk2*150,c3=(s.sk3||1)*250;
     b.innerHTML=`<div class="card"><div><h4>🐾 동행 펫 Lv.${s.petLv}</h4><p>메소 자석 흡수 + 공격력 +${s.petLv*18}</p></div><button class="ubtn" ${s.rb<cPet?'disabled':''} onclick="up('pet',${cPet})">${cPet}루비</button></div>`+
     `<div class="card"><div><h4>🔥 궁극기: 피닉스 Lv.${s.sk3||1}</h4><p>화면 전체 불새 소환 광역 초필살기</p></div><button class="ubtn" ${s.rb<c3?'disabled':''} onclick="up('sk3',${c3})">${c3}루비</button></div>`+
-    `<div class="card"><div><h4>폭풍의 시 Lv.${s.sk1} / 화살비 Lv.${s.sk2}</h4><p>주력 연사 및 낙하 스킬 강화</p></div><button class="ubtn" ${s.rb<c1?'disabled':''} onclick="up('sk1',${c1});up('sk2',${c2})">동시강화</button></div>`;
+    `<div class="card"><div><h4>주력기 Lv.${s.sk1} / 광역기 Lv.${s.sk2}</h4><p>직업 전용 주력 및 광역 스킬 강화</p></div><button class="ubtn" ${s.rb<c1?'disabled':''} onclick="up('sk1',${c1});up('sk2',${c2})">동시강화</button></div>`;
   }else{
     const ms=s.maxStg||s.stg,myCp=stat().cp;
     const allRk=[{nm:s.nm+' (나)',job:s.job,lv:s.lv,cp:myCp},...friends].sort((a,b)=>b.cp-a.cp);
-    const rkRows=allRk.map((r,i)=>`<div class="rk-row"><span><b>#${i+1}</b> ${r.nm} (${r.job} Lv.${r.lv})</span><b style="color:#ffd700">${r.cp.toLocaleString()}</b></div>`).join('');
+    const rkRows=allRk.map((r,i)=>`<div class="rk-row"><span><b>#${i+1}</b> ${r.nm} (${r.job} Lv.${r.lv})</span><b style="color:#ffd700">${fmtNum(r.cp)}</b></div>`).join('');
     const wRows=WORLDS.map(w=>`<div class="card"><div><h4>${w.name} (보상 x${w.mult})</h4><p>해금: Stage ${w.reqStg}</p></div><button class="ubtn" ${ms<w.reqStg?'disabled':''} onclick="moveWorld(${w.id})">${(s.world||0)===w.id?'사냥중':(ms<w.reqStg?'잠김':'이동')}</button></div>`).join('');
     b.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch;gap:5px"><div style="display:flex;justify-content:space-between;align-items:center"><h4>🏆 지인 공유 전투력 랭킹</h4><div style="display:flex;gap:4px"><button class="ubtn" style="min-width:52px;padding:4px" onclick="copyCode()">내코드복사</button><button class="ubtn gacha-btn" style="min-width:52px;padding:4px" onclick="addFriend()">친구등록</button></div></div>${rkRows}</div>`+wRows;
   }
 }
+function bindHoldButtons(){
+  document.querySelectorAll('.hold-up').forEach(btn=>{
+    let timer=null;
+    const act=()=>{
+      const s=slots[cur],t=btn.dataset.t;
+      const cost=t==='atk'?s.atk*60:(t==='crt'?s.crt*90:s.spd*110);
+      if(s.ms>=cost){up(t,cost)}else{clearInterval(timer)}
+    };
+    const start=e=>{e.preventDefault();act();timer=setInterval(act,110)};
+    const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+    btn.ontouchstart=start;btn.ontouchend=stop;btn.onmousedown=start;btn.onmouseup=stop;btn.onmouseleave=stop;
+  });
+}
+function claimQuest(rw){const s=slots[cur];s.rb+=rw;s.qStep=(s.qStep||0)+1;playSnd('lv');save();ui()}
 function upArm(idx,cost){const s=slots[cur];if(s.ms<cost)return;s.ms-=cost;s.arm[idx]++;save();ui()}
 function doTrans(){
   const s=slots[cur];if(s.lv<50)return;

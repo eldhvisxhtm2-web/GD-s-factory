@@ -38,8 +38,8 @@
 
   <div class="ai-list">
     <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-qwen" onclick="selectAI('qwen')">🦊 AI 친구 2</span>
-    <span class="ai-badge" id="btn-deepseek" onclick="selectAI('deepseek')">🐋 AI 친구 3</span>
+    <span class="ai-badge" id="btn-qwen" onclick="selectAI('qwen')">🦊 Qwen (기획)</span>
+    <span class="ai-badge" id="btn-gemma" onclick="selectAI('gemma')">🔮 Gemma (분석)</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
@@ -63,7 +63,7 @@
         box.innerHTML = savedChat;
         box.scrollTop = box.scrollHeight;
       } else {
-        addMsg('시스템', '대화 자동 저장 기능 적용 완료! 이제 새로고침해도 대화가 유지돼.');
+        addMsg('시스템', '한국어 특화 AI 친구들로 교체 완료! 이제 말투가 훨씬 자연스러울 거야.');
       }
     };
 
@@ -111,11 +111,15 @@
       input.value = '';
       addMsg('나', text, true);
 
+      const korRule = '반드시 자연스러운 한국어 반말(친구처럼 편한 말투)로만 대답하고, 영어 단어 남발이나 번역투를 쓰지 마. ';
+
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'qwen' || currentAI === 'all') askOR(text, '🦊 AI 친구 2 (기획/아이디어)', '너는 유쾌한 게임 기획자 친구야. 반말로 짧고 센스 있게 대답해.');
-      if (currentAI === 'deepseek' || currentAI === 'all') {
+      if (currentAI === 'qwen' || currentAI === 'all') {
+        askOR(text, '🦊 Qwen (기획/아이디어)', 'qwen/qwen-2.5-72b-instruct:free', korRule + '너는 센스 있는 한국인 게임 기획자 친구야. 핵심 아이디어를 짧고 재치 있게 말해줘.');
+      }
+      if (currentAI === 'gemma' || currentAI === 'all') {
         setTimeout(() => {
-          askOR(text, '🐋 AI 친구 3 (시스템/밸런스)', '너는 냉철한 게임 밸런스/시스템 분석가 친구야. 반말로 핵심만 간결하게 대답해.');
+          askOR(text, '🔮 Gemma (시스템/밸런스)', 'google/gemma-3-27b-it:free', korRule + '너는 꼼꼼한 한국인 게임 개발자 친구야. 현실적인 조언과 핵심만 간결하게 말해줘.');
         }, 1500);
       }
     }
@@ -129,7 +133,7 @@
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: '너는 친근한 게임 개발 총괄 파트너야. 반말로 간결하게 대답해: ' + prompt }] }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: '너는 친근한 한국인 게임 개발 총괄 파트너야. 번역투 없이 완전 자연스러운 한국어 반말로 간결하게 대답해: ' + prompt }] }] })
         });
         const data = await res.json();
         if (data.error && data.error.code === 503 && model === 'gemini-3.5-flash-lite') {
@@ -140,7 +144,7 @@
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
     }
 
-    async function askOR(prompt, name, rolePrompt) {
+    async function askOR(prompt, name, modelId, rolePrompt) {
       const key = localStorage.getItem('orKey');
       if (!key) return addMsg(name, '⚠️ OpenRouter API 키를 입력해 줘!');
       try {
@@ -150,7 +154,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({
-            model: 'openrouter/free',
+            model: modelId,
             messages: [
               { role: 'system', content: rolePrompt },
               { role: 'user', content: prompt }

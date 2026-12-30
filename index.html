@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GD's Free AI Hub</title>
+  <title>GD's 24/7 AI Hub</title>
   <style>
     body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 15px; }
     h1 { text-align: center; color: #89b4fa; font-size: 22px; margin-bottom: 10px; }
@@ -24,48 +24,47 @@
   </style>
 </head>
 <body>
-  <h1>🚀 GD의 무료 AI 팩토리 허브</h1>
+  <h1>🚀 GD의 24시간 AI 팩토리 허브</h1>
   <div class="top-bar">
-    <button class="settings-btn" onclick="toggleKeys()">🔑 키 설정</button>
+    <button class="settings-btn" onclick="toggleKeys()">🔑 Gemini 키 설정</button>
     <button class="export-btn" onclick="exportChat()">📥 대화록 저장</button>
     <button class="clear-btn" onclick="clearChat()">🗑️ 비우기</button>
   </div>
 
   <div class="key-panel" id="keyPanel">
-    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">기존 키가 그대로 유지돼!</div>
+    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">이미 저장된 Gemini 키로 3명의 AI 친구가 24시간 제한 없이 작동해!</div>
     <input type="password" id="geminiKey" placeholder="🟢 Gemini 무료 키 (AIzaSy...)">
-    <input type="password" id="orKey" placeholder="🌐 OpenRouter 무료 키 (sk-or-...)">
     <button class="send" style="width:100%;" onclick="saveKeys()">저장하고 닫기</button>
   </div>
 
   <div class="ai-list">
-    <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-ai2" onclick="selectAI('ai2')">🦊 기획 친구</span>
-    <span class="ai-badge" id="btn-ai3" onclick="selectAI('ai3')">🐋 분석 친구</span>
+    <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 제미나이 (총괄)</span>
+    <span class="ai-badge" id="btn-rumi" onclick="selectAI('rumi')">🦊 루미 (기획)</span>
+    <span class="ai-badge" id="btn-kai" onclick="selectAI('kai')">🐋 카이 (분석)</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
   <div class="chat-box" id="chatBox"></div>
 
   <div class="input-area">
-    <input type="text" id="userInput" placeholder="메시지 입력..." onkeypress="if(event.key==='Enter') sendMsg()">
+    <input type="text" id="userInput" placeholder="24시간 언제든 말을 걸어봐..." onkeypress="if(event.key==='Enter') sendMsg()">
     <button class="send" onclick="sendMsg()">전송</button>
   </div>
 
   <script>
-    let currentAI = 'gemini';
+    let currentAI = 'all';
     const proto = 'https:' + '//';
 
     window.onload = () => {
       document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
-      document.getElementById('orKey').value = localStorage.getItem('orKey') || '';
+      selectAI('all');
       const savedChat = localStorage.getItem('gdChatHistory');
       const box = document.getElementById('chatBox');
       if (savedChat) {
         box.innerHTML = savedChat;
         box.scrollTop = box.scrollHeight;
       } else {
-        addMsg('시스템', '404 오류 복구 & 📥 대화록 저장 버튼 추가 완료!');
+        addMsg('시스템', '24시간 무제한 3인방(제미나이·루미·카이) 세팅 완료! 이제 한도 걱정 없이 밤새 대화할 수 있어.');
       }
     };
 
@@ -97,9 +96,8 @@
 
     function saveKeys() {
       localStorage.setItem('geminiKey', document.getElementById('geminiKey').value.trim());
-      localStorage.setItem('orKey', document.getElementById('orKey').value.trim());
       toggleKeys();
-      addMsg('시스템', 'API 키가 저장되었어!');
+      addMsg('시스템', 'Gemini API 키가 저장되었어!');
     }
 
     function selectAI(ai) {
@@ -123,60 +121,41 @@
       input.value = '';
       addMsg('나', text, true);
 
-      const korRule = '너는 한국인 개발자 친구야. 반드시 자연스러운 한국어 구어체 반말로만 대답해. 번역투나 어색한 한자어, 영어 단어 남발은 절대 금지야. ';
-
-      if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'ai2' || currentAI === 'all') {
-        askOR(text, '🦊 기획 친구', korRule + '유쾌하고 아이디어 넘치는 게임 기획자 역할로 짧고 센스 있게 대답해.');
+      if (currentAI === 'gemini' || currentAI === 'all') {
+        askAgent(text, '🟢 제미나이 (총괄)', '너는 GD의 든든한 개발 총괄 파트너야. 자연스러운 한국어 반말로 핵심 방향을 3줄 이내로 명쾌하게 짚어줘.');
       }
-      if (currentAI === 'ai3' || currentAI === 'all') {
+      if (currentAI === 'rumi' || currentAI === 'all') {
         setTimeout(() => {
-          askOR(text, '🐋 분석 친구', korRule + '꼼꼼하고 현실적인 게임 시스템/밸런스 분석가 역할로 핵심만 간결하게 대답해.');
-        }, 1800);
+          askAgent(text, '🦊 루미 (기획)', '너는 에너지 넘치고 아이디어가 샘솟는 게임 기획자 친구 루미야. 자연스러운 한국어 반말로 기발하고 재밌는 아이디어를 3줄 이내로 제안해 줘.');
+        }, 700);
+      }
+      if (currentAI === 'kai' || currentAI === 'all') {
+        setTimeout(() => {
+          askAgent(text, '🐋 카이 (분석)', '너는 현실적이고 꼼꼼한 게임 시스템/밸런스 분석가 친구 카이야. 자연스러운 한국어 반말로 장단점과 구현 포인트를 3줄 이내로 깔끔하게 정리해 줘.');
+        }, 1400);
       }
     }
 
-    async function askGemini(prompt, model = 'gemini-3.5-flash-lite') {
+    async function askAgent(prompt, senderName, persona, model = 'gemini-3.5-flash-lite') {
       const key = localStorage.getItem('geminiKey');
-      if (!key) return addMsg('🟢 Gemini', '⚠️ Gemini API 키를 입력해 줘!');
+      if (!key) return addMsg(senderName, '⚠️ 상단 [🔑 키 설정]에서 Gemini API 키를 입력해 줘!');
       try {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
         const url = proto + host + '/v1beta/models/' + model + ':generateContent?key=' + key;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: '너는 친근한 한국인 게임 개발 총괄 파트너야. 번역투 없이 완전 자연스러운 한국어 반말로 간결하게 대답해: ' + prompt }] }] })
-        });
-        const data = await res.json();
-        if (data.error && data.error.code === 503 && model === 'gemini-3.5-flash-lite') {
-          return askGemini(prompt, 'gemini-2.5-flash-lite');
-        }
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '오류: ' + JSON.stringify(data.error);
-        addMsg('🟢 Gemini (총괄)', reply);
-      } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
-    }
-
-    async function askOR(prompt, name, rolePrompt) {
-      const key = localStorage.getItem('orKey');
-      if (!key) return addMsg(name, '⚠️ OpenRouter API 키를 입력해 줘!');
-      try {
-        const host = ['openrouter', 'ai'].join('.');
-        const url = proto + host + '/api/v1/chat/completions';
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({
-            model: 'openrouter/free',
-            messages: [
-              { role: 'system', content: rolePrompt },
-              { role: 'user', content: prompt }
-            ]
+            contents: [{ parts: [{ text: persona + '\n\n사용자 말: ' + prompt }] }]
           })
         });
         const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);
-        addMsg(name, reply);
-      } catch (e) { addMsg(name, '연결 실패: ' + e.message); }
+        if (data.error && data.error.code === 503 && model === 'gemini-3.5-flash-lite') {
+          return askAgent(prompt, senderName, persona, 'gemini-2.5-flash-lite');
+        }
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '오류: ' + JSON.stringify(data.error);
+        addMsg(senderName, reply);
+      } catch (e) { addMsg(senderName, '연결 실패: ' + e.message); }
     }
   </script>
 </body>

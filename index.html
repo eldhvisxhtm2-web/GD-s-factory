@@ -39,7 +39,7 @@
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 준비 완료! 이제 세 친구 모두 반말 모드로 회의에 참여해. <b>🔥 전원 동시 호출</b>을 눌러봐!</div>
+    <div class="msg"><strong>시스템:</strong> 시차 호출 패치 완료! 이제 2번, 3번 친구 모두 빠짐없이 대답해.</div>
   </div>
 
   <div class="input-area">
@@ -90,7 +90,11 @@
 
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
       if (currentAI === 'qwen' || currentAI === 'all') askOR(text, '🦊 AI 친구 2 (기획/아이디어)', '너는 유쾌한 게임 기획자 친구야. 반말로 짧고 센스 있게 대답해.');
-      if (currentAI === 'deepseek' || currentAI === 'all') askOR(text, '🐋 AI 친구 3 (시스템/밸런스)', '너는 냉철한 게임 밸런스/시스템 분석가 친구야. 반말로 핵심만 간결하게 대답해.');
+      if (currentAI === 'deepseek' || currentAI === 'all') {
+        setTimeout(() => {
+          askOR(text, '🐋 AI 친구 3 (시스템/밸런스)', '너는 냉철한 게임 밸런스/시스템 분석가 친구야. 반말로 핵심만 간결하게 대답해.');
+        }, 1500);
+      }
     }
 
     async function askGemini(prompt) {

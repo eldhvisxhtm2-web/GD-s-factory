@@ -2,53 +2,148 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>GD's AI Hub</title>
-        <style>
-            body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 20px; }
-                h1 { text-align: center; color: #89b4fa; }
-                    .ai-list { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
-                        .ai-badge { background: #313244; padding: 8px 15px; border-radius: 20px; font-size: 14px; border: 1px solid #89b4fa; }
-                            .chat-box { max-width: 600px; margin: 0 auto; background: #181825; padding: 20px; border-radius: 12px; height: 350px; overflow-y: auto; border: 1px solid #45475a; }
-                                .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; background: #313244; }
-                                    .input-area { max-width: 600px; margin: 15px auto 0; display: flex; gap: 10px; }
-                                        input { flex: 1; padding: 12px; border-radius: 8px; border: none; background: #313244; color: white; font-size: 16px; }
-                                            button { padding: 12px 20px; border-radius: 8px; border: none; background: #89b4fa; color: #11111b; font-weight: bold; cursor: pointer; }
-                                              </style>
-                                              </head>
-                                              <body>
-                                                <h1>🚀 GD의 AI 팩토리 허브</h1>
-                                                  <div class="ai-list">
-                                                      <span class="ai-badge">🟢 Gemini (접속중)</span>
-                                                          <span class="ai-badge">⚪ GPT (대기중)</span>
-                                                              <span class="ai-badge">⚪ Claude (대기중)</span>
-                                                                </div>
-                                                                  <div class="chat-box" id="chatBox">
-                                                                      <div class="msg"><strong>Gemini:</strong> 어서 와! 우리만의 AI 허브가 세팅되었어. 아래에 말을 걸어봐!</div>
-                                                                        </div>
-                                                                          <div class="input-area">
-                                                                              <input type="text" id="userInput" placeholder="AI 친구들에게 보낼 메시지..." onkeypress="if(event.key==='Enter') sendMsg()">
-                                                                                  <button onclick="sendMsg()">전송</button>
-                                                                                    </div>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GD's AI Hub</title>
+  <style>
+    body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 15px; }
+    h1 { text-align: center; color: #89b4fa; font-size: 22px; margin-bottom: 10px; }
+    .settings-btn { display: block; margin: 0 auto 15px; background: #313244; color: #cdd6f4; border: 1px solid #585b70; padding: 8px 16px; border-radius: 15px; font-size: 14px; cursor: pointer; }
+    .key-panel { display: none; max-width: 600px; margin: 0 auto 15px; background: #181825; padding: 15px; border-radius: 12px; border: 1px solid #89b4fa; }
+    .key-panel input { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 10px; border-radius: 6px; border: none; background: #313244; color: white; }
+    .ai-list { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
+    .ai-badge { background: #313244; padding: 8px 14px; border-radius: 20px; font-size: 14px; border: 2px solid transparent; cursor: pointer; }
+    .ai-badge.active { border-color: #89b4fa; background: #45475a; font-weight: bold; }
+    .chat-box { max-width: 600px; margin: 0 auto; background: #181825; padding: 15px; border-radius: 12px; height: 340px; overflow-y: auto; border: 1px solid #45475a; }
+    .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; background: #313244; line-height: 1.5; white-space: pre-wrap; }
+    .input-area { max-width: 600px; margin: 12px auto 0; display: flex; gap: 8px; }
+    .input-area input { flex: 1; padding: 12px; border-radius: 8px; border: none; background: #313244; color: white; font-size: 16px; }
+    button.send { padding: 12px 18px; border-radius: 8px; border: none; background: #89b4fa; color: #11111b; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🚀 GD의 AI 팩토리 허브</h1>
+  <button class="settings-btn" onclick="toggleKeys()">🔑 AI 친구들 초대(API 키 설정)</button>
 
-                                                                                      <script>
-                                                                                          function sendMsg() {
-                                                                                                  const input = document.getElementById('userInput');
-                                                                                                        const box = document.getElementById('chatBox');
-                                                                                                              if (!input.value.trim()) return;
-                                                                                                                    
-                                                                                                                          box.innerHTML += `<div class="msg" style="background:#45475a;"><strong>나:</strong> ${input.value}</div>`;
-                                                                                                                                const text = input.value;
-                                                                                                                                      input.value = '';
-                                                                                                                                            
-                                                                                                                                                  setTimeout(() => {
-                                                                                                                                                            box.innerHTML += `<div class="msg"><strong>Gemini:</strong> "${text}" 확인했어! 이제 API만 연결하면 다른 AI 친구들도 바로 대답할 수 있어.</div>`;
-                                                                                                                                                                    box.scrollTop = box.scrollHeight;
-                                                                                                                                                  }, 500);
-                                                                                          }
-                                                                                            </script>
-                                                                                            </body>
-                                                                                            </html>
-                                                                                            
-                                                                                                                                                  })
-                                                                                          }
+  <div class="key-panel" id="keyPanel">
+    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">발급받은 API 키를 넣으면 해당 AI가 대화방에 참여해! (내 기기에만 안전하게 저장됨)</div>
+    <input type="password" id="geminiKey" placeholder="Gemini API 키 (AIzaSy...)">
+    <input type="password" id="gptKey" placeholder="OpenAI GPT API 키 (sk-...)">
+    <input type="password" id="claudeKey" placeholder="Claude API 키 (sk-ant-...)">
+    <button class="send" style="width:100%;" onclick="saveKeys()">저장하고 닫기</button>
+  </div>
+
+  <div class="ai-list">
+    <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
+    <span class="ai-badge" id="btn-gpt" onclick="selectAI('gpt')">🔵 GPT</span>
+    <span class="ai-badge" id="btn-claude" onclick="selectAI('claude')">🟠 Claude</span>
+    <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg"><strong>시스템:</strong> 위쪽 <b>[🔑 AI 친구들 초대]</b> 버튼을 눌러 API 키를 입력한 뒤, 대화할 AI를 선택해 봐!</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="메시지 입력..." onkeypress="if(event.key==='Enter') sendMsg()">
+    <button class="send" onclick="sendMsg()">전송</button>
+  </div>
+
+  <script>
+    let currentAI = 'gemini';
+
+    window.onload = () => {
+      document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
+      document.getElementById('gptKey').value = localStorage.getItem('gptKey') || '';
+      document.getElementById('claudeKey').value = localStorage.getItem('claudeKey') || '';
+    };
+
+    function toggleKeys() {
+      const p = document.getElementById('keyPanel');
+      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function saveKeys() {
+      localStorage.setItem('geminiKey', document.getElementById('geminiKey').value.trim());
+      localStorage.setItem('gptKey', document.getElementById('gptKey').value.trim());
+      localStorage.setItem('claudeKey', document.getElementById('claudeKey').value.trim());
+      toggleKeys();
+      addMsg('시스템', 'API 키가 기기에 저장되었어! 이제 대화를 시작해 봐.');
+    }
+
+    function selectAI(ai) {
+      currentAI = ai;
+      document.querySelectorAll('.ai-badge').forEach(el => el.classList.remove('active'));
+      document.getElementById('btn-' + ai).classList.add('active');
+    }
+
+    function addMsg(sender, text, isUser = false) {
+      const box = document.getElementById('chatBox');
+      const bg = isUser ? 'background:#45475a;' : '';
+      box.innerHTML += `<div class="msg" style="${bg}"><strong>${sender}:</strong> ${text}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendMsg() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addMsg('나', text, true);
+
+      if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
+      if (currentAI === 'gpt' || currentAI === 'all') askGPT(text);
+      if (currentAI === 'claude' || currentAI === 'all') askClaude(text);
+    }
+
+    async function askGemini(prompt) {
+      const key = localStorage.getItem('geminiKey');
+      if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
+      try {
+        const res = await fetch(`https://googleapis.com{key}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '응답 오류: ' + JSON.stringify(data.error);
+        addMsg('🟢 Gemini', reply);
+      } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
+    }
+
+    async function askGPT(prompt) {
+      const key = localStorage.getItem('gptKey');
+      if (!key) return addMsg('GPT', '⚠️ OpenAI API 키가 아직 입력되지 않았어!');
+      try {
+        const res = await fetch('https://openai.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }] })
+        });
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content || '응답 오류: ' + JSON.stringify(data.error);
+        addMsg('🔵 GPT', reply);
+      } catch (e) { addMsg('🔵 GPT', '연결 실패: ' + e.message); }
+    }
+
+    async function askClaude(prompt) {
+      const key = localStorage.getItem('claudeKey');
+      if (!key) return addMsg('Claude', '⚠️ Claude API 키가 아직 입력되지 않았어!');
+      try {
+        const res = await fetch('https://anthropic.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': key,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-access': 'true'
+          },
+          body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 1024, messages: [{ role: 'user', content: prompt }] })
+        });
+        const data = await res.json();
+        const reply = data.content?.[0]?.text || '응답 오류: ' + JSON.stringify(data.error);
+        addMsg('🟠 Claude', reply);
+      } catch (e) { addMsg('🟠 Claude', '연결 실패: ' + e.message); }
+    }
+  </script>
+</body>
+</html>

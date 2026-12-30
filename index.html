@@ -22,25 +22,24 @@
 </head>
 <body>
   <h1>🚀 GD의 무료 AI 팩토리 허브</h1>
-  <button class="settings-btn" onclick="toggleKeys()">🔑 무료 AI 친구들 초대(API 키 설정)</button>
+  <button class="settings-btn" onclick="toggleKeys()">🔑 AI 친구들 키 설정</button>
 
   <div class="key-panel" id="keyPanel">
-    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">무료 API 키를 넣으면 해당 AI가 대화방에 참여해! (내 기기에만 저장됨)</div>
+    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">이미 입력한 키가 그대로 유지돼! (OpenRouter 키 1개로 Llama와 DeepSeek 둘 다 작동함)</div>
     <input type="password" id="geminiKey" placeholder="🟢 Gemini 무료 키 (AIzaSy...)">
-    <input type="password" id="groqKey" placeholder="⚡ Groq 무료 키 (gsk_...)">
     <input type="password" id="orKey" placeholder="🌐 OpenRouter 무료 키 (sk-or-...)">
     <button class="send" style="width:100%;" onclick="saveKeys()">저장하고 닫기</button>
   </div>
 
   <div class="ai-list">
     <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-groq" onclick="selectAI('groq')">⚡ Groq (Llama)</span>
-    <span class="ai-badge" id="btn-or" onclick="selectAI('or')">🌐 OpenRouter</span>
+    <span class="ai-badge" id="btn-llama" onclick="selectAI('llama')">🦙 Llama 3.3</span>
+    <span class="ai-badge" id="btn-deepseek" onclick="selectAI('deepseek')">🐋 DeepSeek</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 무료 AI 3총사 방이 준비됐어! 키를 넣고 <b>🔥 전원 동시 호출</b>을 눌러봐.</div>
+    <div class="msg"><strong>시스템:</strong> 준비 완료! <b>🔥 전원 동시 호출</b>을 누르고 말을 걸면 3명의 AI 친구가 동시에 대답해!</div>
   </div>
 
   <div class="input-area">
@@ -54,7 +53,6 @@
 
     window.onload = () => {
       document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
-      document.getElementById('groqKey').value = localStorage.getItem('groqKey') || '';
       document.getElementById('orKey').value = localStorage.getItem('orKey') || '';
     };
 
@@ -65,10 +63,9 @@
 
     function saveKeys() {
       localStorage.setItem('geminiKey', document.getElementById('geminiKey').value.trim());
-      localStorage.setItem('groqKey', document.getElementById('groqKey').value.trim());
       localStorage.setItem('orKey', document.getElementById('orKey').value.trim());
       toggleKeys();
-      addMsg('시스템', '무료 AI 키가 기기에 저장되었어!');
+      addMsg('시스템', 'API 키가 기기에 저장되었어!');
     }
 
     function selectAI(ai) {
@@ -92,13 +89,13 @@
       addMsg('나', text, true);
 
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'groq' || currentAI === 'all') askGroq(text);
-      if (currentAI === 'or' || currentAI === 'all') askOpenRouter(text);
+      if (currentAI === 'llama' || currentAI === 'all') askOR(text, '🦙 Llama 3.3', 'meta-llama/llama-3.3-70b-instruct:free');
+      if (currentAI === 'deepseek' || currentAI === 'all') askOR(text, '🐋 DeepSeek', 'openrouter/free');
     }
 
     async function askGemini(prompt) {
       const key = localStorage.getItem('geminiKey');
-      if (!key) return addMsg('🟢 Gemini', '⚠️ API 키를 먼저 입력해 줘!');
+      if (!key) return addMsg('🟢 Gemini', '⚠️ Gemini API 키를 입력해 줘!');
       try {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
         const url = proto + host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key;
@@ -113,38 +110,21 @@
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
     }
 
-    async function askGroq(prompt) {
-      const key = localStorage.getItem('groqKey');
-      if (!key) return addMsg('⚡ Groq', '⚠️ Groq 무료 API 키를 먼저 입력해 줘!');
-      try {
-        const host = ['api', 'groq', 'com'].join('.');
-        const url = proto + host + '/openai/v1/chat/completions';
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }] })
-        });
-        const data = await res.json();
-        const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);
-        addMsg('⚡ Groq', reply);
-      } catch (e) { addMsg('⚡ Groq', '연결 실패: ' + e.message); }
-    }
-
-    async function askOpenRouter(prompt) {
+    async function askOR(prompt, name, modelId) {
       const key = localStorage.getItem('orKey');
-      if (!key) return addMsg('🌐 OpenRouter', '⚠️ OpenRouter 무료 API 키를 먼저 입력해 줘!');
+      if (!key) return addMsg(name, '⚠️ OpenRouter API 키를 입력해 줘!');
       try {
         const host = ['openrouter', 'ai'].join('.');
         const url = proto + host + '/api/v1/chat/completions';
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model: 'openrouter/free', messages: [{ role: 'user', content: prompt }] })
+          body: JSON.stringify({ model: modelId, messages: [{ role: 'user', content: prompt }] })
         });
         const data = await res.json();
         const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);
-        addMsg('🌐 OpenRouter', reply);
-      } catch (e) { addMsg('🌐 OpenRouter', '연결 실패: ' + e.message); }
+        addMsg(name, reply);
+      } catch (e) { addMsg(name, '연결 실패: ' + e.message); }
     }
   </script>
 </body>

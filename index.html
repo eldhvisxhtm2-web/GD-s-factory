@@ -7,7 +7,9 @@
   <style>
     body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 15px; }
     h1 { text-align: center; color: #89b4fa; font-size: 22px; margin-bottom: 10px; }
-    .settings-btn { display: block; margin: 0 auto 15px; background: #313244; color: #cdd6f4; border: 1px solid #585b70; padding: 8px 16px; border-radius: 15px; font-size: 14px; cursor: pointer; }
+    .top-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; }
+    .settings-btn { background: #313244; color: #cdd6f4; border: 1px solid #585b70; padding: 8px 14px; border-radius: 15px; font-size: 13px; cursor: pointer; }
+    .clear-btn { background: #45283c; color: #f38ba8; border: 1px solid #f38ba8; padding: 8px 14px; border-radius: 15px; font-size: 13px; cursor: pointer; }
     .key-panel { display: none; max-width: 600px; margin: 0 auto 15px; background: #181825; padding: 15px; border-radius: 12px; border: 1px solid #89b4fa; }
     .key-panel input { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 10px; border-radius: 6px; border: none; background: #313244; color: white; }
     .ai-list { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
@@ -22,7 +24,10 @@
 </head>
 <body>
   <h1>🚀 GD의 무료 AI 팩토리 허브</h1>
-  <button class="settings-btn" onclick="toggleKeys()">🔑 AI 친구들 키 설정</button>
+  <div class="top-bar">
+    <button class="settings-btn" onclick="toggleKeys()">🔑 AI 키 설정</button>
+    <button class="clear-btn" onclick="clearChat()">🗑️ 대화 비우기</button>
+  </div>
 
   <div class="key-panel" id="keyPanel">
     <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">기존 키가 그대로 유지돼!</div>
@@ -38,9 +43,7 @@
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
-  <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 시차 호출 패치 완료! 이제 2번, 3번 친구 모두 빠짐없이 대답해.</div>
-  </div>
+  <div class="chat-box" id="chatBox"></div>
 
   <div class="input-area">
     <input type="text" id="userInput" placeholder="메시지 입력..." onkeypress="if(event.key==='Enter') sendMsg()">
@@ -54,7 +57,26 @@
     window.onload = () => {
       document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
       document.getElementById('orKey').value = localStorage.getItem('orKey') || '';
+      const savedChat = localStorage.getItem('gdChatHistory');
+      const box = document.getElementById('chatBox');
+      if (savedChat) {
+        box.innerHTML = savedChat;
+        box.scrollTop = box.scrollHeight;
+      } else {
+        addMsg('시스템', '대화 자동 저장 기능 적용 완료! 이제 새로고침해도 대화가 유지돼.');
+      }
     };
+
+    function saveChat() {
+      localStorage.setItem('gdChatHistory', document.getElementById('chatBox').innerHTML);
+    }
+
+    function clearChat() {
+      if (!confirm('지금까지의 대화 내역을 모두 지울까?')) return;
+      localStorage.removeItem('gdChatHistory');
+      document.getElementById('chatBox').innerHTML = '';
+      addMsg('시스템', '대화 내역이 깔끔하게 초기화되었어!');
+    }
 
     function toggleKeys() {
       const p = document.getElementById('keyPanel');
@@ -79,6 +101,7 @@
       const bg = isUser ? 'background:#45475a;' : '';
       box.innerHTML += `<div class="msg" style="${bg}"><strong>${sender}:</strong> ${text}</div>`;
       box.scrollTop = box.scrollHeight;
+      saveChat();
     }
 
     async function sendMsg() {
@@ -97,18 +120,21 @@
       }
     }
 
-    async function askGemini(prompt) {
+    async function askGemini(prompt, model = 'gemini-3.5-flash-lite') {
       const key = localStorage.getItem('geminiKey');
       if (!key) return addMsg('🟢 Gemini', '⚠️ Gemini API 키를 입력해 줘!');
       try {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-        const url = proto + host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key;
+        const url = proto + host + '/v1beta/models/' + model + ':generateContent?key=' + key;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: '너는 친근한 게임 개발 총괄 파트너야. 반말로 간결하게 대답해: ' + prompt }] }] })
         });
         const data = await res.json();
+        if (data.error && data.error.code === 503 && model === 'gemini-3.5-flash-lite') {
+          return askGemini(prompt, 'gemini-2.5-flash-lite');
+        }
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '오류: ' + JSON.stringify(data.error);
         addMsg('🟢 Gemini (총괄)', reply);
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }

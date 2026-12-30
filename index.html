@@ -50,6 +50,7 @@
 
   <script>
     let currentAI = 'gemini';
+    const proto = 'https:' + '//';
 
     window.onload = () => {
       document.getElementById('geminiKey').value = localStorage.getItem('geminiKey') || '';
@@ -99,7 +100,8 @@
       const key = localStorage.getItem('geminiKey');
       if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
       try {
-        const url = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent?key=' + key].join('/');
+        const host = ['generativelanguage', 'googleapis', 'com'].join('.');
+        const url = proto + host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -115,7 +117,8 @@
       const key = localStorage.getItem('gptKey');
       if (!key) return addMsg('GPT', '⚠️ OpenAI API 키가 아직 입력되지 않았어!');
       try {
-        const url = ['https:/', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
+        const host = ['api', 'openai', 'com'].join('.');
+        const url = proto + host + '/v1/chat/completions';
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -131,7 +134,8 @@
       const key = localStorage.getItem('claudeKey');
       if (!key) return addMsg('Claude', '⚠️ Claude API 키가 아직 입력되지 않았어!');
       try {
-        const url = ['https:/', 'https://anthropic.com', 'v1', 'messages'].join('/');
+        const host = ['api', 'anthropic', 'com'].join('.');
+        const url = proto + host + '/v1/messages';
         const res = await fetch(url, {
           method: 'POST',
           headers: {

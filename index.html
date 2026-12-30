@@ -25,7 +25,7 @@
   <button class="settings-btn" onclick="toggleKeys()">🔑 AI 친구들 키 설정</button>
 
   <div class="key-panel" id="keyPanel">
-    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">이미 입력한 키가 그대로 유지돼! (OpenRouter 키 1개로 Llama와 DeepSeek 둘 다 작동함)</div>
+    <div style="font-size:13px; color:#a6adc8; margin-bottom:8px;">기존 키가 그대로 유지돼!</div>
     <input type="password" id="geminiKey" placeholder="🟢 Gemini 무료 키 (AIzaSy...)">
     <input type="password" id="orKey" placeholder="🌐 OpenRouter 무료 키 (sk-or-...)">
     <button class="send" style="width:100%;" onclick="saveKeys()">저장하고 닫기</button>
@@ -33,13 +33,13 @@
 
   <div class="ai-list">
     <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-llama" onclick="selectAI('llama')">🦙 Llama 3.3</span>
-    <span class="ai-badge" id="btn-deepseek" onclick="selectAI('deepseek')">🐋 DeepSeek</span>
+    <span class="ai-badge" id="btn-qwen" onclick="selectAI('qwen')">🦊 AI 친구 2</span>
+    <span class="ai-badge" id="btn-deepseek" onclick="selectAI('deepseek')">🐋 AI 친구 3</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 준비 완료! <b>🔥 전원 동시 호출</b>을 누르고 말을 걸면 3명의 AI 친구가 동시에 대답해!</div>
+    <div class="msg"><strong>시스템:</strong> 준비 완료! 이제 세 친구 모두 반말 모드로 회의에 참여해. <b>🔥 전원 동시 호출</b>을 눌러봐!</div>
   </div>
 
   <div class="input-area">
@@ -65,7 +65,7 @@
       localStorage.setItem('geminiKey', document.getElementById('geminiKey').value.trim());
       localStorage.setItem('orKey', document.getElementById('orKey').value.trim());
       toggleKeys();
-      addMsg('시스템', 'API 키가 기기에 저장되었어!');
+      addMsg('시스템', 'API 키가 저장되었어!');
     }
 
     function selectAI(ai) {
@@ -89,8 +89,8 @@
       addMsg('나', text, true);
 
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'llama' || currentAI === 'all') askOR(text, '🦙 Llama 3.3', 'meta-llama/llama-3.3-70b-instruct:free');
-      if (currentAI === 'deepseek' || currentAI === 'all') askOR(text, '🐋 DeepSeek', 'openrouter/free');
+      if (currentAI === 'qwen' || currentAI === 'all') askOR(text, '🦊 AI 친구 2 (기획/아이디어)', '너는 유쾌한 게임 기획자 친구야. 반말로 짧고 센스 있게 대답해.');
+      if (currentAI === 'deepseek' || currentAI === 'all') askOR(text, '🐋 AI 친구 3 (시스템/밸런스)', '너는 냉철한 게임 밸런스/시스템 분석가 친구야. 반말로 핵심만 간결하게 대답해.');
     }
 
     async function askGemini(prompt) {
@@ -102,15 +102,15 @@
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: '너는 친근한 게임 개발 총괄 파트너야. 반말로 간결하게 대답해: ' + prompt }] }] })
         });
         const data = await res.json();
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '오류: ' + JSON.stringify(data.error);
-        addMsg('🟢 Gemini', reply);
+        addMsg('🟢 Gemini (총괄)', reply);
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
     }
 
-    async function askOR(prompt, name, modelId) {
+    async function askOR(prompt, name, rolePrompt) {
       const key = localStorage.getItem('orKey');
       if (!key) return addMsg(name, '⚠️ OpenRouter API 키를 입력해 줘!');
       try {
@@ -119,7 +119,13 @@
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model: modelId, messages: [{ role: 'user', content: prompt }] })
+          body: JSON.stringify({
+            model: 'openrouter/free',
+            messages: [
+              { role: 'system', content: rolePrompt },
+              { role: 'user', content: prompt }
+            ]
+          })
         });
         const data = await res.json();
         const reply = data.choices?.[0]?.message?.content || '오류: ' + JSON.stringify(data.error);

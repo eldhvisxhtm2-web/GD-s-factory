@@ -40,7 +40,7 @@
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="msg"><strong>시스템:</strong> 위쪽 <b>[🔑 AI 친구들 초대]</b> 버튼을 눌러 API 키를 입력한 뒤, 대화할 AI를 선택해 봐!</div>
+    <div class="msg"><strong>시스템:</strong> 준비 완료! 아래에 말을 걸어봐.</div>
   </div>
 
   <div class="input-area">
@@ -67,7 +67,7 @@
       localStorage.setItem('gptKey', document.getElementById('gptKey').value.trim());
       localStorage.setItem('claudeKey', document.getElementById('claudeKey').value.trim());
       toggleKeys();
-      addMsg('시스템', 'API 키가 기기에 저장되었어! 이제 대화를 시작해 봐.');
+      addMsg('시스템', 'API 키가 기기에 저장되었어!');
     }
 
     function selectAI(ai) {
@@ -99,7 +99,8 @@
       const key = localStorage.getItem('geminiKey');
       if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
       try {
-        const res = await fetch(`https://googleapis.com{key}`, {
+        const url = 'https://googleapis.com' + key;
+        const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -116,7 +117,7 @@
       try {
         const res = await fetch('https://openai.com', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }] })
         });
         const data = await res.json();

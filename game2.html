@@ -163,7 +163,7 @@ const SPR={
   mage:[".....PP.....","...PPPPPP...",".PPPPPPPPPP.","..HSSSSSSH..","..SWESSWES..","...SSSSSS...","..BBBBBBBB..",".BB.BBBB.BB."],
   mythAngel:["W...YYYY...W","WW.YYYYYY.WW","WWYSSSSSSYWW",".WYSWESSWEYW","..YSSSSSSY..",".WWYYYYYYWW.","WW.YGGGGY.WW","...YY..YY..."],
   mythDragon:["R..RRRR..R..",".RRRRRRRRRR.","RRYYRRRRYYRR","RRRRRRRRRRRR",".RRRRRRRRRR.","RR.RRRRRR.RR","...RR..RR..."],
-  mythReaper:["....KKKK....","..KKKKKKKK..",".KKWWWWWWKK.",".KKRWWWWWRK.","..KWWWWWWK..",".KKKKKKKKKK.","KK.KKKKKK.KK","...KK..KK..."],
+  mythReaper:["....KKKK....","..KKKKKKKK..", ".KKWWWWWWKK.",".KKRWWWWWRK.","..KWWWWWWK..",".KKKKKKKKKK.","KK.KKKKKK.KK","...KK..KK..."],
   godCrown:["..Y..YY..Y..",".YYYYYYYYYY.",".CCSSSSSSCC.",".CSWESSWESC.","..SSSSSSSS..","CCBBBBBBBBCC","CC.BGGGGGB.CC","...BBBBBB...","...LL..LL..."],
   slime:["....GGGG....","..GGGGGGGG..",".GGGGWGGGGG.","GGGGGGGGGGGG","GGGGEGGGGEGG","GGGGGGGGGGGG",".GGGGGGGGGG."],
   goblin:["...GGGGGG...","..GGGGGGGG..",".GGEGGGGGEG.",".GGGGGGGGGG.","..YYYYYYYY..",".YYYYYYYYYY.","...GG..GG..."],
@@ -313,7 +313,6 @@ function clickSlot(idx){
   }
   ui();
 }
-
 function openMythPick(){
   const t3=getStarIndices(3);
   if(t3.length<3){alert('3성(★★★) 유닛 3개가 필요합니다!');return}
@@ -444,7 +443,6 @@ function upd(){
   if(warnT>0){warnT--;document.getElementById('warnHud').style.display=warnT>0?'block':'none'}
 
   for(let step=0;step<state.spd;step++){
-    // 자동 스킬 발동 (골드 200G 이상 여유 시)
     if(state.autoSkill&&enemies.length>=4&&state.gold>=200){
       useSkill(Math.floor(Math.random()*3));
     }
@@ -550,7 +548,6 @@ function upd(){
     dmgTxt.forEach(d=>{d.y-=.45;d.l--});dmgTxt=dmgTxt.filter(d=>d.l>0);
   }
 }
-
 function drw(){
   const w=cv.width,h=cv.height,th=THEMES[Math.floor((state.wave-1)/5)%THEMES.length];
   ctx.clearRect(0,0,w,h);
@@ -632,9 +629,6 @@ function drw(){
   projs.forEach(pr=>{
     ctx.fillStyle=pr.col;
     if(pr.god){ctx.beginPath();ctx.arc(pr.x,pr.y,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
-  projs.forEach(pr=>{
-    ctx.fillStyle=pr.col;
-    if(pr.god){ctx.beginPath();ctx.arc(pr.x,pr.y,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
     else if(pr.myth){ctx.beginPath();ctx.arc(pr.x,pr.y,6,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()}
     else if(pr.tp===0){ctx.fillRect(pr.x-5,pr.y-5,10,10)}
     else if(pr.tp===1){ctx.fillRect(pr.x-6,pr.y-2,12,4)}
@@ -647,7 +641,6 @@ function drw(){
   });
 }
 function loop(){upd();drw();requestAnimationFrame(loop)}
-
 function ui(){
   document.getElementById('dia').innerText=state.dia;
   document.getElementById('scr').innerText=state.scr;

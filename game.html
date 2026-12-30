@@ -3,47 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>메이플 키우기 v5.0 ULTIMATE</title>
+<title>메이플 키우기 v5.1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-body{background:#07090e;display:flex;justify-content:center;height:100vh;font-family:'Malgun Gothic',sans-serif;color:#fff;overflow:hidden}
-#app{width:100%;max-width:430px;height:100vh;background:#111520;display:flex;flex-direction:column;border-left:1px solid #252e42;border-right:1px solid #252e42}
-.hud{background:linear-gradient(180deg,#1f273b,#121724);padding:8px 10px;border-bottom:2px solid #384461}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px}
-.lv{background:linear-gradient(180deg,#fcd34d,#d97706);color:#000;font-weight:900;padding:2px 6px;border-radius:4px}
-.jtag{background:#2563eb;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:bold}
-.nm-btn{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;border:1px dashed #64748b;cursor:pointer}
-.cp{color:#ffd700;font-weight:bold;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:10px;border:1px solid #786522}
-.slots{display:flex;gap:4px;margin-top:4px}
-.sbtn{flex:1;padding:4px 0;font-size:10px;background:#0e121b;color:#94a3b8;border:1px solid #2a344a;border-radius:4px}
+html,body{background:#07090e;display:flex;justify-content:center;width:100%;height:100dvh;font-family:'Malgun Gothic',sans-serif;color:#fff;overflow:hidden}
+#app{width:100%;max-width:430px;height:100dvh;background:#111520;display:flex;flex-direction:column;border-left:1px solid #252e42;border-right:1px solid #252e42}
+.hud{background:linear-gradient(180deg,#1f273b,#121724);padding:6px 8px;border-bottom:2px solid #384461;flex-shrink:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11px}
+.lv{background:linear-gradient(180deg,#fcd34d,#d97706);color:#000;font-weight:900;padding:1px 5px;border-radius:4px}
+.jtag{background:#2563eb;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold}
+.nm-btn{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px;border:1px dashed #64748b;cursor:pointer}
+.cp{color:#ffd700;font-weight:bold;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:10px;border:1px solid #786522}
+.slots{display:flex;gap:3px;margin-top:3px}
+.sbtn{flex:1;padding:3px 0;font-size:10px;background:#0e121b;color:#94a3b8;border:1px solid #2a344a;border-radius:4px}
 .sbtn.on{background:#3b82f6;color:#fff;border-color:#93c5fd;font-weight:bold}
-.stage{position:relative;flex:1;overflow:hidden;background:#3b82f6}
+.stage{position:relative;flex:1;min-height:160px;overflow:hidden;background:#3b82f6}
 canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
-.top-ov{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:4px}
-.banner{background:rgba(10,15,25,.84);padding:4px 10px;border-radius:14px;font-size:11px;font-weight:bold;color:#ffd700;border:1px solid rgba(255,215,0,.5);cursor:pointer}
+.top-ov{position:absolute;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.banner{background:rgba(10,15,25,.84);padding:3px 9px;border-radius:12px;font-size:10px;font-weight:bold;color:#ffd700;border:1px solid rgba(255,215,0,.5);cursor:pointer}
 .ov-btns{display:flex;gap:4px}
-.obtn{border:none;padding:5px 7px;border-radius:6px;font-size:10px;font-weight:bold;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.obtn{border:none;padding:4px 6px;border-radius:5px;font-size:10px;font-weight:bold;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .auto{background:#10b981}.auto.off{background:#475569}
 .boss-btn{background:linear-gradient(180deg,#ef4444,#b91c1c);border:1px solid #fca5a5}
 .snd-btn{background:#334155;border:1px solid #64748b}
-.jalert{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f59e0b,#dc2626);color:#fff;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:bold;box-shadow:0 0 12px #f59e0b;animation:pls 1s infinite;display:none}
+.jalert{position:absolute;top:34px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f59e0b,#dc2626);color:#fff;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:bold;box-shadow:0 0 12px #f59e0b;animation:pls 1s infinite;display:none}
 @keyframes pls{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
-.pad{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
-.grp{display:flex;gap:6px;pointer-events:auto}
-.btn{width:40px;height:40px;border-radius:50%;background:rgba(15,20,30,.65);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:bold;font-size:10px;display:flex;justify-content:center;align-items:center}
+.pad{position:absolute;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+.grp{display:flex;gap:5px;pointer-events:auto}
+.btn{width:38px;height:38px;border-radius:50%;background:rgba(15,20,30,.65);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:bold;font-size:10px;display:flex;justify-content:center;align-items:center}
 .btn:active{transform:scale(.92)}
 .sk1{background:rgba(239,68,68,.85);border-color:#fca5a5}.sk2{background:rgba(168,85,247,.85);border-color:#d8b4fe}.sk3{background:rgba(249,115,22,.9);border-color:#fdba74}
-.exp{height:15px;background:#090c12;position:relative;border-top:1px solid #263045}
+.exp{height:14px;background:#090c12;position:relative;border-top:1px solid #263045;flex-shrink:0}
 .bar{height:100%;background:linear-gradient(90deg,#84cc16,#eab308);width:0%;transition:width .15s}
-.etxt{position:absolute;inset:0;text-align:center;font-size:10px;line-height:15px;font-weight:bold;text-shadow:1px 1px 1px #000}
-.panel{height:245px;background:#111520;display:flex;flex-direction:column;border-top:2px solid #263045}
-.tabs{display:flex;background:#0a0d14}
-.tab{flex:1;padding:9px 2px;text-align:center;font-size:11px;color:#94a3b8;font-weight:bold}
+.etxt{position:absolute;inset:0;text-align:center;font-size:9px;line-height:14px;font-weight:bold;text-shadow:1px 1px 1px #000}
+.panel{height:195px;background:#111520;display:flex;flex-direction:column;border-top:2px solid #263045;flex-shrink:0}
+.tabs{display:flex;background:#0a0d14;flex-shrink:0}
+.tab{flex:1;padding:7px 2px;text-align:center;font-size:11px;color:#94a3b8;font-weight:bold}
 .tab.on{color:#ffd700;border-bottom:2px solid #ffd700;background:#171d2c}
-.list{flex:1;padding:8px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.card{background:#1c2334;padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;border:1px solid #2c3650}
-.card h4{font-size:12px;margin-bottom:2px}.card p{font-size:10px;color:#9ca3af}
-.ubtn{background:linear-gradient(180deg,#fbbf24,#d97706);color:#111;border:none;padding:7px 9px;border-radius:6px;font-weight:900;font-size:11px;min-width:72px}
+.list{flex:1;padding:6px 8px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.card{background:#1c2334;padding:6px 9px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;border:1px solid #2c3650}
+.card h4{font-size:11px;margin-bottom:1px}.card p{font-size:10px;color:#9ca3af}
+.ubtn{background:linear-gradient(180deg,#fbbf24,#d97706);color:#111;border:none;padding:6px 8px;border-radius:5px;font-weight:900;font-size:10px;min-width:68px}
 .ubtn:disabled{background:#334155;color:#64748b}
 .gacha-btn{background:linear-gradient(180deg,#ec4899,#be185d);color:#fff}
 .gr-0{color:#9ca3af}.gr-1{color:#60a5fa}.gr-2{color:#c084fc}.gr-3{color:#fbbf24}.gr-4{color:#4ade80}
@@ -51,7 +51,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .mbox{background:#192032;border:2px solid #ffd700;border-radius:12px;padding:16px;width:100%;max-width:360px;text-align:center}
 .jcards{display:flex;gap:8px;margin:12px 0}
 .jcard{flex:1;background:#242e45;padding:10px 6px;border-radius:8px;border:1px solid #475569}
-.rk-row{display:flex;justify-content:space-between;padding:6px 8px;background:#141926;border-radius:5px;margin-bottom:4px;font-size:11px}
+.rk-row{display:flex;justify-content:space-between;padding:5px 7px;background:#141926;border-radius:5px;margin-bottom:3px;font-size:10px}
 </style>
 </head>
 <body>
@@ -100,7 +100,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 function rs(){cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight}
-window.onresize=rs;rs();
+window.addEventListener('resize',rs);setTimeout(rs,50);rs();
 
 let sndOn=true,actx=null;
 function playSnd(type){
@@ -124,80 +124,14 @@ const WORLDS=[
   {id:3,name:'저주받은 신전',reqStg:25,sky1:'#05070c',sky2:'#334155',mtn:'#0f172a',hill:'#1e293b',gTop:'#64748b',gBot:'#0f172a',mCol:'#e11d48',m2Col:'#6366f1',mult:15}
 ];
 
-// 초정밀 16x18 고해상도 픽셀 도트 매트릭스
 const SPR={
-  hero:[
-    "....HHHHHHHH....",
-    "...HHHHHHHHHH...",
-    "..HHHHHHHHHHHH..",
-    "..HHSSSSSSSSHH..",
-    "..HSSESSSESSEH..",
-    "..HSSSSSSSSSSH..",
-    "...SSSSSSSSSS...",
-    "..CCCCCCCCCCCC..",
-    ".CCBBBBBBBBBBCC.",
-    ".CCBBGGGGGGGBBC.",
-    ".CCBBBBBBBBBBCC.",
-    "..CCBBBBBBBBCC..",
-    "...LL......LL...",
-    "...LL......LL...",
-    "..BBB......BBB.."
-  ],
-  mush:[
-    ".....OOOOOO.....",
-    "...OOOOOOOOOO...",
-    "..OOOWWOOOWWOO..",
-    ".OOOWWWOOOWWWOO.",
-    ".OOOOOOOOOOOOOO.",
-    "OOOOOOOOOOOOOOOO",
-    "...SSSSSSSSSS...",
-    "...SSEESSSEES...",
-    "...SSSSSSSSSS...",
-    "....SSSSSSSS...."
-  ],
-  slime:[
-    ".......GG.......",
-    "......GGGG......",
-    "....GGGGGGGG....",
-    "..GGGGWGGGGGGG..",
-    ".GGGGGGGGGGGGGG.",
-    "GGGGEGGGGGGGEGGG",
-    "GGGGGGGGGGGGGGGG",
-    ".GGGGGGGGGGGGGG."
-  ],
-  balrog:[
-    "K..K........K..K",
-    "KK.KK.RRRR.KK.KK",
-    ".KKKKRRRRRRKKKK.",
-    "..KKRREEEERRKK..",
-    "...RRRRRRRRRR...",
-    "..RRRRYYYYRRRR..",
-    ".RRRRRRRRRRRRRR.",
-    "..RRR......RRR.."
-  ],
-  mount:[
-    "..........MMMM..",
-    "...MMMMMMMMMMM..",
-    "..MMMMMMMMMMMM..",
-    ".MMMMMMMMMMMMMM.",
-    "..MM..MM..MM..MM",
-    "..MM..MM..MM..MM"
-  ],
-  pet:[
-    "....PPPPPP......",
-    "..PPPPPPPPPP....",
-    ".PPPWWPPPWWPP...",
-    ".PPPPPPPPPPPP...",
-    "..PPPPPPPPPP...."
-  ],
-  phoenix:[
-    "....FF......FF..",
-    "..FFFFFF..FFFFFF",
-    ".FFFFFFFFFFFFFFF",
-    "FFFFYYYYYYYYFFFF",
-    ".FFFFFF..FFFFFF.",
-    "...FF......FF..."
-  ]
+  hero:["....HHHHHHHH....","...HHHHHHHHHH...","..HHHHHHHHHHHH..","..HHSSSSSSSSHH..","..HSSESSSESSEH..","..HSSSSSSSSSSH..","...SSSSSSSSSS...","..CCCCCCCCCCCC..",".CCBBBBBBBBBBCC.",".CCBBGGGGGGGBBC.",".CCBBBBBBBBBBCC.","..CCBBBBBBBBCC..","...LL......LL...","...LL......LL...","..BBB......BBB.."],
+  mush:[".....OOOOOO.....","...OOOOOOOOOO...","..OOOWWOOOWWOO..",".OOOWWWOOOWWWOO.",".OOOOOOOOOOOOOO.","OOOOOOOOOOOOOOOO","...SSSSSSSSSS...","...SSEESSSEES...","...SSSSSSSSSS...","....SSSSSSSS...."],
+  slime:[".......GG.......","......GGGG......","....GGGGGGGG....","..GGGGWGGGGGGG..",".GGGGGGGGGGGGGG.","GGGGEGGGGGGGEGGG","GGGGGGGGGGGGGGGG",".GGGGGGGGGGGGGG."],
+  balrog:["K..K........K..K","KK.KK.RRRR.KK.KK",".KKKKRRRRRRKKKK.","..KKRREEEERRKK..","...RRRRRRRRRR...","..RRRRYYYYRRRR..",".RRRRRRRRRRRRRR.","..RRR......RRR.."],
+  mount:["..........MMMM..","...MMMMMMMMMMM..","..MMMMMMMMMMMM..",".MMMMMMMMMMMMMM.","..MM..MM..MM..MM","..MM..MM..MM..MM"],
+  pet:["....PPPPPP......","..PPPPPPPPPP....",".PPPWWPPPWWPP...",".PPPPPPPPPPPP...","..PPPPPPPPPP...."],
+  phoenix:["....FF......FF..","..FFFFFF..FFFFFF",".FFFFFFFFFFFFFFF","FFFFYYYYYYYYFFFF",".FFFFFF..FFFFFF.","...FF......FF..."]
 };
 
 function drawPix(grid,x,y,sc,dir,pal){
@@ -270,7 +204,7 @@ function stat(){
 function spawn(forceBoss=false){
   const s=slots[cur],w=WORLDS[s.world||0],bs=forceBoss||(s.kl>0&&s.kl%10===0);
   const hp=Math.floor((65+s.stg*58)*w.mult*(bs?5.5:1));
-  const gy=cv.height-44,platY=gy-90,onPlat=!bs&&Math.random()<.35;
+  const gy=cv.height-38,platY=gy-82,onPlat=!bs&&Math.random()<.35;
   mob.push({x:cv.width+25,y:onPlat?platY:gy,baseY:onPlat?platY:gy,hp,max:hp,bs,fl:0,tp:Math.random()>.4?0:1,bob:Math.random()*6});
 }
 function summonBoss(){if(!mob.some(m=>m.bs))spawn(true)}
@@ -300,7 +234,7 @@ function shoot(mode){
 }
 
 function upd(){
-  const gy=cv.height-44,platY=gy-90,s=slots[cur],st=stat(),w=WORLDS[s.world||0];
+  const gy=cv.height-38,platY=gy-82,s=slots[cur],st=stat(),w=WORLDS[s.world||0];
   if(shake>0)shake--;
   if(phoenixFx){phoenixFx.x+=12;phoenixFx.life--;if(phoenixFx.life<=0)phoenixFx=null}
 
@@ -308,7 +242,7 @@ function upd(){
   if(auto){
     if(mob.length){
       const t=mob[0],d=t.x-p.x;p.dir=d>=0?1:-1;
-      if(t.baseY<gy-20&&p.g&&Math.abs(d)<150){p.vy=-12;p.g=false}
+      if(t.baseY<gy-20&&p.g&&Math.abs(d)<150){p.vy=-11.5;p.g=false}
       if(Math.abs(d)>145)p.vx=p.dir*2.8*spdBonus;
       else{
         p.vx=0;
@@ -371,95 +305,85 @@ function upd(){
   dmg.forEach(d=>{d.y-=.9;d.l--});dmg=dmg.filter(d=>d.l>0);
 }
 function drw(){
-  const gy=cv.height-44,platY=gy-90,s=slots[cur],w=WORLDS[s.world||0];
+  const gy=cv.height-38,platY=gy-82,s=slots[cur],w=WORLDS[s.world||0];
   ctx.save();
   if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   ctx.clearRect(0,0,cv.width,cv.height);
 
-  // 1. 다층 그라데이션 하늘 & 원경 산맥
   const grad=ctx.createLinearGradient(0,0,0,gy);grad.addColorStop(0,w.sky1);grad.addColorStop(1,w.sky2);
   ctx.fillStyle=grad;ctx.fillRect(0,0,cv.width,gy);
   ctx.fillStyle=w.mtn;
   for(let i=-1;i<3;i++){
     const mx=((i*240-bg*.12)%(cv.width+240)+cv.width+240)%(cv.width+240)-120;
-    ctx.beginPath();ctx.moveTo(mx,gy);ctx.lineTo(mx+120,gy-145);ctx.lineTo(mx+240,gy);ctx.fill();
+    ctx.beginPath();ctx.moveTo(mx,gy);ctx.lineTo(mx+120,gy-130);ctx.lineTo(mx+240,gy);ctx.fill();
   }
 
-  // 2. 입체 픽셀 구름
   ctx.fillStyle='rgba(255,255,255,.85)';
-  for(let i=0;i<3;i++){const cx=((i*165-bg*.2)%(cv.width+140)+cv.width+140)%(cv.width+140)-70;ctx.fillRect(cx,28+i*22,64,14);ctx.fillRect(cx+14,20+i*22,36,10)}
+  for(let i=0;i<3;i++){const cx=((i*165-bg*.2)%(cv.width+140)+cv.width+140)%(cv.width+140)-70;ctx.fillRect(cx,24+i*20,64,13);ctx.fillRect(cx+14,17+i*20,36,9)}
 
-  // 3. 중경 언덕 + 디테일 버섯집(창문/문/굴뚝) + 나무 울타리
-  ctx.fillStyle=w.hill;for(let i=-1;i<4;i++){const hx=((i*170-bg*.35)%(cv.width+170)+cv.width+170)%(cv.width+170)-85;ctx.beginPath();ctx.arc(hx,gy,95,Math.PI,0);ctx.fill()}
+  ctx.fillStyle=w.hill;for(let i=-1;i<4;i++){const hx=((i*170-bg*.35)%(cv.width+170)+cv.width+170)%(cv.width+170)-85;ctx.beginPath();ctx.arc(hx,gy,88,Math.PI,0);ctx.fill()}
   const hx=((210-bg*.65)%(cv.width+260)+cv.width+260)%(cv.width+260)-60;
-  ctx.fillStyle='#78350f';ctx.fillRect(hx+38,gy-78,8,20);
-  ctx.fillStyle='#fef3c7';ctx.fillRect(hx,gy-54,52,54);
-  ctx.fillStyle='#92400e';ctx.fillRect(hx+20,gy-24,12,24);
-  ctx.fillStyle='#38bdf8';ctx.fillRect(hx+7,gy-42,9,9);ctx.fillRect(hx+36,gy-42,9,9);
-  ctx.fillStyle=w.mCol;ctx.beginPath();ctx.arc(hx+26,gy-54,39,Math.PI,0);ctx.fill();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx+13,gy-66,5,0,7);ctx.arc(hx+38,gy-62,6,0,7);ctx.fill();
+  ctx.fillStyle='#78350f';ctx.fillRect(hx+38,gy-72,8,18);
+  ctx.fillStyle='#fef3c7';ctx.fillRect(hx,gy-50,50,50);
+  ctx.fillStyle='#92400e';ctx.fillRect(hx+19,gy-22,12,22);
+  ctx.fillStyle='#38bdf8';ctx.fillRect(hx+7,gy-39,8,8);ctx.fillRect(hx+35,gy-39,8,8);
+  ctx.fillStyle=w.mCol;ctx.beginPath();ctx.arc(hx+25,gy-50,36,Math.PI,0);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx+13,gy-61,5,0,7);ctx.arc(hx+36,gy-57,6,0,7);ctx.fill();
 
-  // 울타리 & 꽃밭 디테일
   for(let i=0;i<6;i++){
     const fx=((i*85-bg*.85)%(cv.width+85)+cv.width+85)%(cv.width+85)-20;
-    ctx.fillStyle='#b45309';ctx.fillRect(fx,gy-14,4,14);ctx.fillRect(fx-10,gy-10,24,3);
+    ctx.fillStyle='#b45309';ctx.fillRect(fx,gy-13,4,13);ctx.fillRect(fx-10,gy-9,24,3);
     ctx.fillStyle='#facc15';ctx.fillRect(fx+12,gy-5,4,4);
   }
 
-  // 4. 2층 통나무 발판 & 1층 잔디 지형
-  ctx.fillStyle=w.gTop;ctx.fillRect(cv.width*.18,platY,cv.width*.64,7);
-  ctx.fillStyle=w.gBot;ctx.fillRect(cv.width*.18,platY+7,cv.width*.64,8);
-  ctx.fillStyle=w.gTop;ctx.fillRect(0,gy,cv.width,10);ctx.fillStyle=w.gBot;ctx.fillRect(0,gy+10,cv.width,34);
+  ctx.fillStyle=w.gTop;ctx.fillRect(cv.width*.18,platY,cv.width*.64,6);
+  ctx.fillStyle=w.gBot;ctx.fillRect(cv.width*.18,platY+6,cv.width*.64,7);
+  ctx.fillStyle=w.gTop;ctx.fillRect(0,gy,cv.width,9);ctx.fillStyle=w.gBot;ctx.fillRect(0,gy+9,cv.width,29);
 
-  // 5. 펫 도트
   if(s.petLv>0){
     const pCol=s.petLv>=5?'#f43f5e':(s.petLv>=3?'#38bdf8':'#f472b6');
-    drawPix(SPR.pet,p.petX,p.petY+Math.sin(p.walk)*2,2.6,p.dir,{P:pCol,W:'#fff'});
+    drawPix(SPR.pet,p.petX,p.petY+Math.sin(p.walk)*2,2.5,p.dir,{P:pCol,W:'#fff'});
   }
 
-  // 6. 라이딩 탈것 + 초정밀 16x18 모험가 도트 아바타
   const bob=Math.sin(p.walk)*2;
   const mId=s.mount||0;
-  const rideOffset=mId>0?-14:0;
+  const rideOffset=mId>0?-13:0;
   if(mId>0){
     const mCol=MOUNTS[mId].col;
     const flyY=mId===3?Math.sin(p.walk*1.5)*4:0;
-    drawPix(SPR.mount,p.x,p.y+bob+flyY,3,p.dir,{M:mCol});
+    drawPix(SPR.mount,p.x,p.y+bob+flyY,2.8,p.dir,{M:mCol});
   }
   const hCol=HATS[s.hat||0].col;
   const cCol=['#78350f','#2563eb','#9333ea','#eab308','#10b981'][s.wGrade];
-  drawPix(SPR.hero,p.x,p.y+bob+rideOffset,2.7,p.dir,{H:hCol,S:'#fde68a',E:'#000',C:cCol,B:'#1e293b',G:'#fbbf24',L:'#0f172a'});
+  drawPix(SPR.hero,p.x,p.y+bob+rideOffset,2.6,p.dir,{H:hCol,S:'#fde68a',E:'#000',C:cCol,B:'#1e293b',G:'#fbbf24',L:'#0f172a'});
 
-  // 등급별 무기 오라 & 활/석궁
   ctx.save();ctx.translate(p.x,p.y+bob+rideOffset);ctx.scale(p.dir,1);
   ctx.strokeStyle=['#b45309','#38bdf8','#c084fc','#facc15','#4ade80'][s.wGrade];
-  ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(14,-18,12,-1.4,1.4);ctx.stroke();
+  ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(13,-17,11,-1.4,1.4);ctx.stroke();
   ctx.restore();
 
-  // 7. 고정밀 도트 몬스터 & 거대 발록 보스
   mob.forEach(m=>{
     const by=m.y+Math.sin(m.bob)*2;
     if(m.bs){
-      drawPix(SPR.balrog,m.x,by,4.2,1,m.fl?{K:'#fff',R:'#fff',E:'#fff',Y:'#fff'}:{K:'#1e1b4b',R:'#dc2626',E:'#facc15',Y:'#f97316'});
+      drawPix(SPR.balrog,m.x,by,4,1,m.fl?{K:'#fff',R:'#fff',E:'#fff',Y:'#fff'}:{K:'#1e1b4b',R:'#dc2626',E:'#facc15',Y:'#f97316'});
     }else if(m.tp===1){
-      drawPix(SPR.slime,m.x,by,2.8,1,m.fl?{G:'#fff',W:'#fff',E:'#fff'}:{G:w.m2Col,W:'#bbf7d0',E:'#000'});
+      drawPix(SPR.slime,m.x,by,2.7,1,m.fl?{G:'#fff',W:'#fff',E:'#fff'}:{G:w.m2Col,W:'#bbf7d0',E:'#000'});
     }else{
-      drawPix(SPR.mush,m.x,by,2.8,1,m.fl?{O:'#fff',W:'#fff',S:'#fff',E:'#fff'}:{O:w.mCol,W:'#fff',S:'#fef3c7',E:'#000'});
+      drawPix(SPR.mush,m.x,by,2.7,1,m.fl?{O:'#fff',W:'#fff',S:'#fff',E:'#fff'}:{O:w.mCol,W:'#fff',S:'#fef3c7',E:'#000'});
     }
-    const bw=m.bs?54:36,bh=m.bs?58:38;
-    ctx.fillStyle='#0f172a';ctx.fillRect(m.x-bw/2,by-bh,bw,5);
-    ctx.fillStyle='#ef4444';ctx.fillRect(m.x-bw/2,by-bh,bw*Math.max(0,m.hp/m.max),5);
+    const bw=m.bs?52:34,bh=m.bs?54:36;
+    ctx.fillStyle='#0f172a';ctx.fillRect(m.x-bw/2,by-bh,bw,4);
+    ctx.fillStyle='#ef4444';ctx.fillRect(m.x-bw/2,by-bh,bw*Math.max(0,m.hp/m.max),4);
   });
 
-  // 8. 피닉스 궁극기 연출
   if(phoenixFx){
-    drawPix(SPR.phoenix,phoenixFx.x,phoenixFx.y+Math.sin(phoenixFx.x*.05)*15,5,1,{F:'#f97316',Y:'#fef08a'});
+    drawPix(SPR.phoenix,phoenixFx.x,phoenixFx.y+Math.sin(phoenixFx.x*.05)*15,4.8,1,{F:'#f97316',Y:'#fef08a'});
   }
 
-  coins.forEach(c=>{ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,5,0,7);ctx.fill();ctx.strokeStyle='#92400e';ctx.stroke()});
-  arr.forEach(a=>{ctx.fillStyle=a.type===2?'#c084fc':(a.type===1?'#f43f5e':'#fef08a');ctx.fillRect(a.x-8,a.y-2,a.type===2?4:18,a.type===2?16:3)});
+  coins.forEach(c=>{ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,4.5,0,7);ctx.fill();ctx.strokeStyle='#92400e';ctx.stroke()});
+  arr.forEach(a=>{ctx.fillStyle=a.type===2?'#c084fc':(a.type===1?'#f43f5e':'#fef08a');ctx.fillRect(a.x-8,a.y-2,a.type===2?4:17,a.type===2?15:3)});
   parts.forEach(pt=>{ctx.fillStyle=pt.c;ctx.fillRect(pt.x,pt.y,4,4)});
-  dmg.forEach(d=>{ctx.font=d.cr?'900 15px sans-serif':'bold 13px sans-serif';ctx.fillStyle=d.cr?'#ff3d00':'#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;ctx.strokeText(d.t,d.x-14,d.y);ctx.fillText(d.t,d.x-14,d.y)});
+  dmg.forEach(d=>{ctx.font=d.cr?'900 14px sans-serif':'bold 12px sans-serif';ctx.fillStyle=d.cr?'#ff3d00':'#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;ctx.strokeText(d.t,d.x-14,d.y);ctx.fillText(d.t,d.x-14,d.y)});
   ctx.restore();
 }
 function loop(){upd();drw();requestAnimationFrame(loop)}
@@ -509,7 +433,7 @@ function rtab(){
     const nxtM=MOUNTS[(s.mount||0)+1];
     const mHtml=nxtM?`<div class="card"><div><h4>🐗 라이딩: ${nxtM.n}</h4><p>탑승 시 공격력 x${nxtM.mult} / 이속 +30%</p></div><button class="ubtn" ${s.rb<nxtM.cost?'disabled':''} onclick="buyMount(${nxtM.id},${nxtM.cost})">${nxtM.cost}루비</button></div>`:`<div class="card"><div><h4>🐉 최고급 레드 드래곤 탑승중</h4><p>공격력 x2.3 / 비행 효과 적용</p></div><button class="ubtn" disabled>최고단계</button></div>`;
     const hHtml=HATS.map((h,i)=>`<button class="sbtn ${(s.hat||0)===i?'on':''}" onclick="slots[cur].hat=${i};save();ui()">${h.n}</button>`).join('');
-    b.innerHTML=mHtml+`<div class="card" style="flex-direction:column;align-items:stretch;gap:6px"><h4>🎩 코스튬 모자 변경</h4><div style="display:flex;gap:4px">${hHtml}</div></div>`;
+    b.innerHTML=mHtml+`<div class="card" style="flex-direction:column;align-items:stretch;gap:5px"><h4>🎩 코스튬 모자 변경</h4><div style="display:flex;gap:4px">${hHtml}</div></div>`;
   }else if(tab=='pet'){
     const cPet=(s.petLv+1)*200,c1=s.sk1*100,c2=s.sk2*150,c3=(s.sk3||1)*250;
     b.innerHTML=`<div class="card"><div><h4>🐾 동행 펫 Lv.${s.petLv}</h4><p>메소 자석 흡수 + 공격력 +${s.petLv*18}</p></div><button class="ubtn" ${s.rb<cPet?'disabled':''} onclick="up('pet',${cPet})">${cPet}루비</button></div>`+
@@ -520,7 +444,7 @@ function rtab(){
     const allRk=[{nm:s.nm+' (나)',job:s.job,lv:s.lv,cp:myCp},...friends].sort((a,b)=>b.cp-a.cp);
     const rkRows=allRk.map((r,i)=>`<div class="rk-row"><span><b>#${i+1}</b> ${r.nm} (${r.job} Lv.${r.lv})</span><b style="color:#ffd700">${r.cp.toLocaleString()}</b></div>`).join('');
     const wRows=WORLDS.map(w=>`<div class="card"><div><h4>${w.name} (보상 x${w.mult})</h4><p>해금: Stage ${w.reqStg}</p></div><button class="ubtn" ${ms<w.reqStg?'disabled':''} onclick="moveWorld(${w.id})">${(s.world||0)===w.id?'사냥중':(ms<w.reqStg?'잠김':'이동')}</button></div>`).join('');
-    b.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><h4>🏆 지인 공유 전투력 랭킹</h4><div style="display:flex;gap:4px"><button class="ubtn" style="min-width:55px;padding:4px" onclick="copyCode()">내코드복사</button><button class="ubtn gacha-btn" style="min-width:55px;padding:4px" onclick="addFriend()">친구등록</button></div></div>${rkRows}</div>`+wRows;
+    b.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch;gap:5px"><div style="display:flex;justify-content:space-between;align-items:center"><h4>🏆 지인 공유 전투력 랭킹</h4><div style="display:flex;gap:4px"><button class="ubtn" style="min-width:52px;padding:4px" onclick="copyCode()">내코드복사</button><button class="ubtn gacha-btn" style="min-width:52px;padding:4px" onclick="addFriend()">친구등록</button></div></div>${rkRows}</div>`+wRows;
   }
 }
 function buyMount(id,cost){const s=slots[cur];if(s.rb<cost)return;s.rb-=cost;s.mount=id;playSnd('lv');save();ui()}
@@ -549,7 +473,7 @@ function up(t,c){
 document.getElementById('abtn').onclick=function(){auto=!auto;this.innerText=auto?'AUTO':'수동';this.classList.toggle('off',!auto)};
 const bnd=(id,dn,upF)=>{const e=document.getElementById(id);e.ontouchstart=v=>{v.preventDefault();dn()};e.ontouchend=v=>{v.preventDefault();if(upF)upF()};e.onmousedown=dn;e.onmouseup=()=>{if(upF)upF()}};
 bnd('bl',()=>{auto=false;k.l=true},()=>k.l=false);bnd('br',()=>{auto=false;k.r=true},()=>k.r=false);
-bnd('bj',()=>{if(p.g){p.vy=-12;p.g=false}});bnd('bs1',()=>shoot(1));bnd('bs2',()=>shoot(2));bnd('bs3',()=>shoot(3));
+bnd('bj',()=>{if(p.g){p.vy=-11.5;p.g=false}});bnd('bs1',()=>shoot(1));bnd('bs2',()=>shoot(2));bnd('bs3',()=>shoot(3));
 checkOffline();ui();loop();
 </script>
 </body>

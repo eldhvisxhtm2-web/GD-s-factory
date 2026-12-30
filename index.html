@@ -7,9 +7,10 @@
   <style>
     body { font-family: sans-serif; background: #1e1e2e; color: white; margin: 0; padding: 15px; }
     h1 { text-align: center; color: #89b4fa; font-size: 22px; margin-bottom: 10px; }
-    .top-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; }
-    .settings-btn { background: #313244; color: #cdd6f4; border: 1px solid #585b70; padding: 8px 14px; border-radius: 15px; font-size: 13px; cursor: pointer; }
-    .clear-btn { background: #45283c; color: #f38ba8; border: 1px solid #f38ba8; padding: 8px 14px; border-radius: 15px; font-size: 13px; cursor: pointer; }
+    .top-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
+    .settings-btn { background: #313244; color: #cdd6f4; border: 1px solid #585b70; padding: 8px 12px; border-radius: 15px; font-size: 13px; cursor: pointer; }
+    .export-btn { background: #263829; color: #a6e3a1; border: 1px solid #a6e3a1; padding: 8px 12px; border-radius: 15px; font-size: 13px; cursor: pointer; }
+    .clear-btn { background: #45283c; color: #f38ba8; border: 1px solid #f38ba8; padding: 8px 12px; border-radius: 15px; font-size: 13px; cursor: pointer; }
     .key-panel { display: none; max-width: 600px; margin: 0 auto 15px; background: #181825; padding: 15px; border-radius: 12px; border: 1px solid #89b4fa; }
     .key-panel input { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 10px; border-radius: 6px; border: none; background: #313244; color: white; }
     .ai-list { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
@@ -25,8 +26,9 @@
 <body>
   <h1>🚀 GD의 무료 AI 팩토리 허브</h1>
   <div class="top-bar">
-    <button class="settings-btn" onclick="toggleKeys()">🔑 AI 키 설정</button>
-    <button class="clear-btn" onclick="clearChat()">🗑️ 대화 비우기</button>
+    <button class="settings-btn" onclick="toggleKeys()">🔑 키 설정</button>
+    <button class="export-btn" onclick="exportChat()">📥 대화록 저장</button>
+    <button class="clear-btn" onclick="clearChat()">🗑️ 비우기</button>
   </div>
 
   <div class="key-panel" id="keyPanel">
@@ -38,8 +40,8 @@
 
   <div class="ai-list">
     <span class="ai-badge active" id="btn-gemini" onclick="selectAI('gemini')">🟢 Gemini</span>
-    <span class="ai-badge" id="btn-qwen" onclick="selectAI('qwen')">🦊 Qwen (기획)</span>
-    <span class="ai-badge" id="btn-gemma" onclick="selectAI('gemma')">🔮 Gemma (분석)</span>
+    <span class="ai-badge" id="btn-ai2" onclick="selectAI('ai2')">🦊 기획 친구</span>
+    <span class="ai-badge" id="btn-ai3" onclick="selectAI('ai3')">🐋 분석 친구</span>
     <span class="ai-badge" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
   </div>
 
@@ -63,7 +65,7 @@
         box.innerHTML = savedChat;
         box.scrollTop = box.scrollHeight;
       } else {
-        addMsg('시스템', '한국어 특화 AI 친구들로 교체 완료! 이제 말투가 훨씬 자연스러울 거야.');
+        addMsg('시스템', '404 오류 복구 & 📥 대화록 저장 버튼 추가 완료!');
       }
     };
 
@@ -71,11 +73,21 @@
       localStorage.setItem('gdChatHistory', document.getElementById('chatBox').innerHTML);
     }
 
+    function exportChat() {
+      const msgs = Array.from(document.querySelectorAll('#chatBox .msg')).map(el => el.innerText).join('\n\n');
+      if (!msgs) return alert('저장할 대화 내용이 없어!');
+      const blob = new Blob([msgs], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'GD_AI_회의록_' + new Date().toISOString().slice(0, 10) + '.txt';
+      a.click();
+    }
+
     function clearChat() {
       if (!confirm('지금까지의 대화 내역을 모두 지울까?')) return;
       localStorage.removeItem('gdChatHistory');
       document.getElementById('chatBox').innerHTML = '';
-      addMsg('시스템', '대화 내역이 깔끔하게 초기화되었어!');
+      addMsg('시스템', '대화 내역이 초기화되었어!');
     }
 
     function toggleKeys() {
@@ -111,16 +123,16 @@
       input.value = '';
       addMsg('나', text, true);
 
-      const korRule = '반드시 자연스러운 한국어 반말(친구처럼 편한 말투)로만 대답하고, 영어 단어 남발이나 번역투를 쓰지 마. ';
+      const korRule = '너는 한국인 개발자 친구야. 반드시 자연스러운 한국어 구어체 반말로만 대답해. 번역투나 어색한 한자어, 영어 단어 남발은 절대 금지야. ';
 
       if (currentAI === 'gemini' || currentAI === 'all') askGemini(text);
-      if (currentAI === 'qwen' || currentAI === 'all') {
-        askOR(text, '🦊 Qwen (기획/아이디어)', 'qwen/qwen-2.5-72b-instruct:free', korRule + '너는 센스 있는 한국인 게임 기획자 친구야. 핵심 아이디어를 짧고 재치 있게 말해줘.');
+      if (currentAI === 'ai2' || currentAI === 'all') {
+        askOR(text, '🦊 기획 친구', korRule + '유쾌하고 아이디어 넘치는 게임 기획자 역할로 짧고 센스 있게 대답해.');
       }
-      if (currentAI === 'gemma' || currentAI === 'all') {
+      if (currentAI === 'ai3' || currentAI === 'all') {
         setTimeout(() => {
-          askOR(text, '🔮 Gemma (시스템/밸런스)', 'google/gemma-3-27b-it:free', korRule + '너는 꼼꼼한 한국인 게임 개발자 친구야. 현실적인 조언과 핵심만 간결하게 말해줘.');
-        }, 1500);
+          askOR(text, '🐋 분석 친구', korRule + '꼼꼼하고 현실적인 게임 시스템/밸런스 분석가 역할로 핵심만 간결하게 대답해.');
+        }, 1800);
       }
     }
 
@@ -144,7 +156,7 @@
       } catch (e) { addMsg('🟢 Gemini', '연결 실패: ' + e.message); }
     }
 
-    async function askOR(prompt, name, modelId, rolePrompt) {
+    async function askOR(prompt, name, rolePrompt) {
       const key = localStorage.getItem('orKey');
       if (!key) return addMsg(name, '⚠️ OpenRouter API 키를 입력해 줘!');
       try {
@@ -154,7 +166,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({
-            model: modelId,
+            model: 'openrouter/free',
             messages: [
               { role: 'system', content: rolePrompt },
               { role: 'user', content: prompt }

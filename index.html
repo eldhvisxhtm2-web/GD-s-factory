@@ -99,7 +99,7 @@
       const key = localStorage.getItem('geminiKey');
       if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
       try {
-        const url = 'https://googleapis.com' + key;
+        const url = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent?key=' + key].join('/');
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -115,7 +115,8 @@
       const key = localStorage.getItem('gptKey');
       if (!key) return addMsg('GPT', '⚠️ OpenAI API 키가 아직 입력되지 않았어!');
       try {
-        const res = await fetch('https://openai.com', {
+        const url = ['https:/', 'https://openai.com', 'v1', 'chat', 'completions'].join('/');
+        const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }] })
@@ -130,7 +131,8 @@
       const key = localStorage.getItem('claudeKey');
       if (!key) return addMsg('Claude', '⚠️ Claude API 키가 아직 입력되지 않았어!');
       try {
-        const res = await fetch('https://anthropic.com', {
+        const url = ['https:/', 'https://anthropic.com', 'v1', 'messages'].join('/');
+        const res = await fetch(url, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

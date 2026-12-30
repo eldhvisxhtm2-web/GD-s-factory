@@ -101,7 +101,7 @@
       if (!key) return addMsg('Gemini', '⚠️ API 키가 아직 입력되지 않았어!');
       try {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-        const url = proto + host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
+        const url = proto + host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>메이플 키우기 웹</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{background:#111;display:flex;justify-content:center;height:100vh;font-family:sans-serif;color:#fff;overflow:hidden}
+#app{width:100%;max-width:430px;height:100vh;background:#1e222d;display:flex;flex-direction:column}
+.hud{background:#252b3b;padding:10px;border-bottom:2px solid #4a5568}
+.row{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.lv{background:#ff9800;color:#000;font-weight:900;padding:2px 6px;border-radius:4px}
+.slots{display:flex;gap:4px;margin-top:6px}
+.sbtn{flex:1;padding:4px;font-size:11px;background:#1a1e29;color:#ccc;border:1px solid #444;border-radius:4px}
+.sbtn.on{background:#3b82f6;color:#fff;font-weight:bold}
+.stage{position:relative;flex:1;background:#87ceeb}
+canvas{width:100%;height:100%;display:block}
+.banner{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:4px 12px;border-radius:12px;font-size:12px;color:#ffd700}
+.auto{position:absolute;top:8px;right:8px;background:#10b981;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:bold}
+.auto.off{background:#64748b}
+.pad{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between}
+.grp{display:flex;gap:8px}
+.btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid #fff;color:#fff;font-weight:bold;display:flex;justify-content:center;align-items:center}
+.sk{background:rgba(239,68,68,.8)}
+.exp{height:14px;background:#111;position:relative}
+.bar{height:100%;background:#84cc16;width:0%}
+.etxt{position:absolute;inset:0;text-align:center;font-size:10px;line-height:14px}
+.panel{height:230px;background:#1a1e29;display:flex;flex-direction:column}
+.tabs{display:flex;background:#13161f}
+.tab{flex:1;padding:9px;text-align:center;font-size:13px;color:#94a3b8}
+.tab.on{color:#ffd700;border-bottom:2px solid #ffd700;font-weight:bold}
+.list{flex:1;padding:8px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.card{background:#252b3b;padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+.ubtn{background:#f59e0b;color:#000;border:none;padding:7px 10px;border-radius:5px;font-weight:bold;font-size:12px}
+.ubtn:disabled{background:#4b5563;color:#999}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hud">
+    <div class="row"><div><span class="lv" id="lv">Lv.1</span> <b id="nm">궁수 #1</b></div><div style="color:#ffd700">전투력 <b id="cp">0</b></div></div>
+    <div class="row"><div>메소: <b style="color:#ffca28" id="ms">0</b></div><div>루비: <b style="color:#ff5252" id="rb">0</b></div></div>
+    <div class="slots" id="slots"></div>
+  </div>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="banner" id="st">Stage 1</div>
+    <button class="auto" id="abtn">AUTO ON</button>
+    <div class="pad">
+      <div class="grp"><div class="btn" id="bl">◀</div><div class="btn" id="br">▶</div></div>
+      <div class="grp"><div class="btn" id="bj">점프</div><div class="btn sk" id="bs">스킬</div></div>
+    </div>
+  </div>
+  <div class="exp"><div class="bar" id="ebar"></div><div class="etxt" id="etxt">0%</div></div>
+  <div class="panel">
+    <div class="tabs">
+      <div class="tab on" onclick="setTab('stat')">스탯</div>
+      <div class="tab" onclick="setTab('eq')">장비강화</div>
+      <div class="tab" onclick="setTab('sk')">스킬</div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function rs(){cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight}
+window.onresize=rs;rs();
+const slots=Array.from({length:5},(_,i)=>({nm:`궁수 #${i+1}`,lv:1,exp:0,max:100,ms:200,rb:500,atk:1,crt:1,spd:1,bow:0,sk:1,stg:1,kl:0}));
+let cur=0,tab='stat',auto=true,bg=0;
+const p={x:70,y:0,vx:0,vy:0,dir:1,g:false,at:0,st:0},k={l:false,r:false};
+let arr=[],mob=[],dmg=[];
+function stat(){const s=slots[cur],a=Math.floor((15+s.atk*8)*(1+s.bow*.25)),c=Math.min(80,5+s.crt*2),sp=Math.max(15,45-s.spd*2);return{a,c,sp,cp:Math.floor(a*(1+c/100)*(60/sp)*10)}}
+function spawn(){const s=slots[cur],bs=s.kl>0&&s.kl%10===0,hp=Math.floor((40+s.stg*35)*(bs?4:1));mob.push({x:cv.width+20,y:0,hp,max:hp,bs,fl:0,tp:Math.random()>.4?0:1})}
+function shoot(sk){const st=stat(),s=slots[cur],cnt=sk?5:1;for(let i=0;i<cnt;i++)arr.push({x:p.x+p.dir*15,y:p.y-20+(sk?(i-2)*8:0),vx:p.dir*9,d:sk?Math.floor(st.a*(1.5+s.sk*.3)):st.a,sk,hit:false})}
+function upd(){
+  const gy=cv.height-40,s=slots[cur],st=stat();
+  if(auto){if(mob.length){const d=mob[0].x-p.x;p.dir=d>=0?1:-1;if(Math.abs(d)>150)p.vx=p.dir*2.5;else{p.vx=0;if(p.at<=0){shoot(false);p.at=st.sp}if(p.st<=0){shoot(true);p.st=180}}}else{p.vx=1.5;p.dir=1}}
+  else{p.vx=k.l?-3:(k.r?3:0);if(p.vx)p.dir=Math.sign(p.vx)}
+  p.x=Math.max(20,Math.min(cv.width-20,p.x+p.vx));bg+=p.vx*.5;p.vy+=.6;p.y+=p.vy;if(p.y>=gy){p.y=gy;p.vy=0;p.g=true}
+  if(p.at>0)p.at--;if(p.st>0)p.st--;if(mob.length<3&&Math.random()<.04)spawn();
+  mob.forEach(m=>{m.y=gy;const dx=p.x-m.x;if(Math.abs(dx)>30)m.x+=Math.sign(dx)*(m.bs?.7:1.1);if(m.fl>0)m.fl--});
+  arr.forEach(a=>{a.x+=a.vx;mob.forEach(m=>{if(!a.hit&&Math.abs(a.x-m.x)<22&&Math.abs(a.y-(m.y-18))<28){a.hit=true;const cr=Math.random()*100<st.c,v=cr?Math.floor(a.d*1.8):a.d;m.hp-=v;m.fl=4;dmg.push({x:m.x,y:m.y-40,t:v+(cr?'!':''),cr,l:25})}})});
+  arr=arr.filter(a=>!a.hit&&a.x>0&&a.x<cv.width);
+  mob=mob.filter(m=>{if(m.hp<=0){s.ms+=Math.floor((12+s.stg*6)*(m.bs?5:1));s.exp+=Math.floor((20+s.stg*10)*(m.bs?4:1));s.kl++;if(s.kl%10===0)s.stg++;if(s.exp>=s.max){s.exp-=s.max;s.lv++;s.max=Math.floor(s.max*1.35);s.rb+=20}ui();return false}return true});
+  dmg.forEach(d=>{d.y-=.8;d.l--});dmg=dmg.filter(d=>d.l>0);
+}
+function drw(){
+  const gy=cv.height-40;ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#bae6fd';ctx.fillRect(0,0,cv.width,gy);
+  ctx.fillStyle='#86efac';for(let i=-1;i<4;i++){ctx.beginPath();ctx.arc((i*180-bg*.3)%(cv.width+180),gy,100,Math.PI,0);ctx.fill()}
+  ctx.fillStyle='#65a30d';ctx.fillRect(0,gy,cv.width,8);ctx.fillStyle='#78350f';ctx.fillRect(0,gy+8,cv.width,32);
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.dir,1);ctx.fillStyle='#16a34a';ctx.fillRect(-9,-26,18,18);ctx.fillStyle='#fde047';ctx.fillRect(-10,-40,20,14);ctx.strokeStyle='#d97706';ctx.lineWidth=3;ctx.beginPath();ctx.arc(8,-18,12,-1.5,1.5);ctx.stroke();ctx.restore();
+  mob.forEach(m=>{ctx.save();ctx.translate(m.x,m.y);if(m.bs)ctx.scale(1.5,1.5);ctx.fillStyle=m.fl?'#fff':(m.tp?'#4ade80':'#fb923c');ctx.beginPath();ctx.arc(0,-16,16,Math.PI,0);ctx.fill();ctx.fillStyle=m.fl?'#fff':'#fef3c7';ctx.fillRect(-10,-16,20,16);ctx.fillStyle='#333';ctx.fillRect(-16,-38,32,4);ctx.fillStyle='#ef4444';ctx.fillRect(-16,-38,32*Math.max(0,m.hp/m.max),4);ctx.restore()});
+  arr.forEach(a=>{ctx.fillStyle=a.sk?'#f43f5e':'#fef08a';ctx.fillRect(a.x-8,a.y-2,16,a.sk?4:2)});
+  dmg.forEach(d=>{ctx.font='bold 14px sans-serif';ctx.fillStyle=d.cr?'#ff3d00':'#fff';ctx.fillText(d.t,d.x-10,d.y)});
+}
+function loop(){upd();drw();requestAnimationFrame(loop)}
+function ui(){
+  const s=slots[cur],st=stat();document.getElementById('lv').innerText='Lv.'+s.lv;document.getElementById('nm').innerText=s.nm;document.getElementById('cp').innerText=st.cp.toLocaleString();document.getElementById('ms').innerText=s.ms.toLocaleString();document.getElementById('rb').innerText=s.rb.toLocaleString();document.getElementById('st').innerText='Stage '+s.stg;
+  const pc=Math.min(100,Math.floor(s.exp/s.max*100));document.getElementById('ebar').style.width=pc+'%';document.getElementById('etxt').innerText=`${s.exp}/${s.max} (${pc}%)`;
+  document.getElementById('slots').innerHTML=slots.map((v,i)=>`<button class="sbtn ${i===cur?'on':''}" onclick="cur=${i};mob.length=0;ui()">슬롯${i+1}(Lv.${v.lv})</button>`).join('');rtab();
+}
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',(t=='stat'&&i==0)||(t=='eq'&&i==1)||(t=='sk'&&i==2)));rtab()}
+function rtab(){
+  const s=slots[cur],b=document.getElementById('list');
+  if(tab=='stat'){const c1=s.atk*50,c2=s.crt*80,c3=s.spd*100;b.innerHTML=`<div class="card"><div><b>공격력 Lv.${s.atk}</b></div><button class="ubtn" ${s.ms<c1?'disabled':''} onclick="up('atk',${c1})">${c1}메소</button></div><div class="card"><div><b>치명타 Lv.${s.crt}</b></div><button class="ubtn" ${s.ms<c2?'disabled':''} onclick="up('crt',${c2})">${c2}메소</button></div><div class="card"><div><b>공격속도 Lv.${s.spd}</b></div><button class="ubtn" ${s.ms<c3?'disabled':''} onclick="up('spd',${c3})">${c3}메소</button></div>`}
+  else if(tab=='eq'){const c=(s.bow+1)*150;b.innerHTML=`<div class="card"><div><b>사냥꾼의 활 +${s.bow}강</b> (70%)</div><button class="ubtn" ${s.ms<c?'disabled':''} onclick="up('bow',${c})">${c}메소</button></div>`}
+  else{const c=s.sk*100;b.innerHTML=`<div class="card"><div><b>폭풍의 시 Lv.${s.sk}</b></div><button class="ubtn" ${s.rb<c?'disabled':''} onclick="up('sk',${c})">${c}루비</button></div>`}
+}
+function up(t,c){const s=slots[cur];if(t=='sk'){if(s.rb<c)return;s.rb-=c;s.sk++}else{if(s.ms<c)return;s.ms-=c;if(t=='atk')s.atk++;if(t=='crt')s.crt++;if(t=='spd')s.spd++;if(t=='bow'&&Math.random()<.7)s.bow++}ui()}
+document.getElementById('abtn').onclick=function(){auto=!auto;this.innerText=auto?'AUTO ON':'AUTO OFF';this.classList.toggle('off',!auto)};
+const bnd=(id,dn,upF)=>{const e=document.getElementById(id);e.ontouchstart=v=>{v.preventDefault();dn()};e.ontouchend=v=>{v.preventDefault();if(upF)upF()};e.onmousedown=dn;e.onmouseup=()=>{if(upF)upF()}};
+bnd('bl',()=>{auto=false;k.l=true},()=>k.l=false);bnd('br',()=>{auto=false;k.r=true},()=>k.r=false);bnd('bj',()=>{if(p.g){p.vy=-10;p.g=false}});bnd('bs',()=>shoot(true));
+ui();loop();
+</script>
+</body>
+</html>
 

@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>멍멍 아일랜드 카페 3D</title>
+<title>멍멍 아일랜드 카페</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
   body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; background: #6ec6ff; }
-  #game-canvas { display: block; width: 100%; height: 100%; }
+  canvas { display: block; width: 100%; height: 100%; }
   #hud-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; z-index: 10; pointer-events: none; }
-  .stats-box { background: rgba(255,255,255,0.9); padding: 8px 14px; border-radius: 16px; display: flex; gap: 14px; font-weight: 800; font-size: 15px; pointer-events: auto; }
-  .btn-top { background: #ff8a65; color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-weight: 800; font-size: 14px; pointer-events: auto; }
+  .stats-box { background: rgba(255,255,255,0.92); padding: 8px 14px; border-radius: 16px; display: flex; gap: 14px; font-weight: 800; font-size: 15px; pointer-events: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+  .btn-top { background: #ff8a65; color: #fff; border: none; padding: 10px 14px; border-radius: 14px; font-weight: 800; font-size: 14px; pointer-events: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
   #weather-badge { position: absolute; top: 60px; left: 12px; background: rgba(0,0,0,0.45); color: #fff; padding: 5px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 10; }
-  #toast { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(30,30,30,0.85); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 15px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 20; white-space: nowrap; }
+  #toast { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(30,30,30,0.88); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 15px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 20; white-space: nowrap; }
   #controls-right { position: absolute; bottom: 28px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; z-index: 10; }
   .action-btn { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,0.35); color: #fff; font-weight: 900; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  #btn-interact { width: 82px; height: 82px; background: rgba(255,167,38,0.9); font-size: 14px; }
-  #joystick-base { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.5); display: none; pointer-events: none; z-index: 9; transform: translate(-50%, -50%); }
-  #joystick-stick { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.8); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  #btn-interact { width: 82px; height: 82px; background: rgba(255,167,38,0.92); font-size: 14px; }
+  #joystick-base { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,0.25); border: 2px solid rgba(255,255,255,0.6); display: none; pointer-events: none; z-index: 9; transform: translate(-50%, -50%); }
+  #joystick-stick { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.85); top: 50%; left: 50%; transform: translate(-50%, -50%); }
   #dog-modal { position: absolute; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: center; align-items: center; z-index: 30; padding: 20px; }
   .modal-card { background: #fff; width: 100%; max-width: 400px; max-height: 75vh; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
   .dog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: auto; touch-action: pan-y; margin-top: 10px; }
-  .dog-item { border: 2px solid #eee; border-radius: 12px; padding: 10px; text-align: center; font-weight: 800; font-size: 14px; }
+  .dog-item { border: 2px solid #eee; border-radius: 12px; padding: 12px; text-align: center; font-weight: 800; font-size: 14px; }
   .dog-item.selected { border-color: #ff8a65; background: #fff3e0; }
 </style>
 </head>
 <body>
-<canvas id="game-canvas"></canvas>
+<canvas id="game"></canvas>
 <div id="hud-top">
   <div class="stats-box"><div>💰 <span id="ui-gold">50</span></div><div>🐟 <span id="ui-fish">0</span></div></div>
   <button class="btn-top" id="btn-open-dogs">🐕 강아지 변경</button>
@@ -41,7 +41,7 @@
 <div id="dog-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
-      <span>🐕 강아지 선택 (10종)</span>
+      <span>🐕 파트너 강아지 (10종)</span>
       <button id="btn-close-dogs" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
     <div class="dog-grid" id="dog-list"></div>
@@ -49,251 +49,287 @@
 </div>
 
 <script>
-window.onerror = function(msg) {
-  document.getElementById('weather-badge').textContent = '오류: ' + msg;
-};
-const s = document.createElement('script');
-s.src = 'https://' + 'https://cloudflare.com' + '/ajax/libs/three.js/r128/three.min.js';
-s.onload = startApp;
-document.head.appendChild(s);
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
 
-function startApp() {
-  const DOGS = new Array(
-    { name: '포메라니안', c: 0xffffff, e: 0xffe0b2, s: 0.75, len: 1 },
-    { name: '골든 리트리버', c: 0xf4c465, e: 0xd99b38, s: 1.15, len: 1.1 },
-    { name: '시바견', c: 0xe68a3e, e: 0xffffff, s: 0.95, len: 1 },
-    { name: '비숑 프리제', c: 0xfdfdfd, e: 0xf0f0f0, s: 0.85, len: 1 },
-    { name: '웰시코기', c: 0xd97d34, e: 0xffffff, s: 0.85, len: 1.4 },
-    { name: '허스키', c: 0x607d8b, e: 0x263238, s: 1.15, len: 1.1 },
-    { name: '달마시안', c: 0xf5f5f5, e: 0x212121, s: 1.1, len: 1.1 },
-    { name: '토이 푸들', c: 0x8d5524, e: 0x6d3e17, s: 0.75, len: 1 },
-    { name: '닥스훈트', c: 0x4e342e, e: 0x3e2723, s: 0.75, len: 1.5 },
-    { name: '프렌치 불독', c: 0xd7ccc8, e: 0x5d4037, s: 0.85, len: 1 }
-  );
-  let gold = 50, fish = 0, dogIdx = 0;
-  const canvas = document.getElementById('game-canvas');
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x6ec6ff);
-  scene.fog = new THREE.FogExp2(0x9be7ff, 0.011);
+const DOGS = new Array(
+  { name: '포메라니안', body: '#ffffff', ear: '#ffe0b2', size: 16, len: 1.0 },
+  { name: '골든 리트리버', body: '#f4c465', ear: '#d99b38', size: 22, len: 1.2 },
+  { name: '시바견', body: '#e68a3e', ear: '#ffffff', size: 19, len: 1.1 },
+  { name: '비숑 프리제', body: '#fdfdfd', ear: '#eeeeee', size: 17, len: 1.0 },
+  { name: '웰시코기', body: '#d97d34', ear: '#ffffff', size: 17, len: 1.4 },
+  { name: '시베리안 허스키', body: '#607d8b', ear: '#263238', size: 22, len: 1.2 },
+  { name: '달마시안', body: '#f5f5f5', ear: '#212121', size: 21, len: 1.2 },
+  { name: '토이 푸들', body: '#8d5524', ear: '#6d3e17', size: 15, len: 1.0 },
+  { name: '닥스훈트', body: '#4e342e', ear: '#3e2723', size: 15, len: 1.5 },
+  { name: '프렌치 불독', body: '#d7ccc8', ear: '#5d4037', size: 18, len: 1.0 }
+);
 
-  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 300);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
+const WEATHERS = new Array(
+  { name: '☀️ 맑고 푸른 하늘', sky: '#6ec6ff', tint: 'rgba(0,0,0,0)', rain: false },
+  { name: '🌤️ 산들바람 구름', sky: '#81d4fa', tint: 'rgba(255,255,255,0.05)', rain: false },
+  { name: '🌦️ 촉촉한 여우비', sky: '#78909c', tint: 'rgba(30,50,70,0.22)', rain: true },
+  { name: '🌅 따뜻한 해질녘 노을', sky: '#ff8a65', tint: 'rgba(255,110,60,0.18)', rain: false }
+);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-  const dir = new THREE.DirectionalLight(0xffffff, 1.0);
-  dir.position.set(20, 40, 20);
-  scene.add(dir);
+let gold = 50, fish = 0, dogIdx = 0, weatherIdx = 0, weatherTimer = 0;
+const player = { x: 0, y: 80, z: 0, vz: 0, dir: 1, walk: 0 };
+const dog = { x: 45, y: 95, z: 0, dir: 1 };
 
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: 0x29b6f6 }));
-  sea.rotation.x = -Math.PI / 2; sea.position.y = -0.5; scene.add(sea);
+const pads = new Array(
+  { name: '야외 테이블 1', cost: 30, x: -160, y: 20, built: false, color: '#ff7043' },
+  { name: '야외 테이블 2', cost: 60, x: 160, y: 20, built: false, color: '#26c6da' },
+  { name: '에스프레소 바', cost: 100, x: -110, y: -110, built: false, color: '#d32f2f' },
+  { name: '강아지 하우스', cost: 150, x: 130, y: -110, built: false, color: '#ef5350' }
+);
+const raindrops = new Array();
+for (let i = 0; i < 80; i++) raindrops.push({ x: Math.random() * 1000, y: Math.random() * 800, s: 8 + Math.random() * 6 });
 
-  const island = new THREE.Mesh(new THREE.CylinderGeometry(35, 39, 2, 32), new THREE.MeshLambertMaterial({ color: 0x8bc34a }));
-  island.position.y = -1; scene.add(island);
+let joyX = 0, joyY = 0, joyId = null, joyOx = 0, joyOy = 0;
+const joyBase = document.getElementById('joystick-base');
+const joyStick = document.getElementById('joystick-stick');
 
-  const dock = new THREE.Mesh(new THREE.BoxGeometry(5, 0.4, 12), new THREE.MeshLambertMaterial({ color: 0x8d6e63 }));
-  dock.position.set(0, 0.1, 37); scene.add(dock);
-
-  function addMountain(x, z, r, h) {
-    const b = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), new THREE.MeshLambertMaterial({ color: 0x78909c }));
-    b.position.set(x, h / 2 - 0.5, z);
-    const sn = new THREE.Mesh(new THREE.ConeGeometry(r * 0.48, h * 0.48, 7), new THREE.MeshLambertMaterial({ color: 0xffffff }));
-    sn.position.set(x, h * 0.76 - 0.5, z);
-    scene.add(b, sn);
+canvas.addEventListener('touchstart', e => {
+  const t = e.changedTouches.item(0);
+  if (joyId === null) {
+    joyId = t.identifier; joyOx = t.clientX; joyOy = t.clientY;
+    joyBase.style.left = t.clientX + 'px'; joyBase.style.top = t.clientY + 'px';
+    joyBase.style.display = 'block';
   }
-  addMountain(-16, -26, 12, 24); addMountain(0, -30, 16, 32); addMountain(17, -25, 11, 22);
-
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 12), new THREE.MeshLambertMaterial({ color: 0xd7ccc8 }));
-  deck.position.set(0, 0.12, -2); scene.add(deck);
-
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(6, 1.3, 1.8), new THREE.MeshLambertMaterial({ color: 0x6d4c41 }));
-  counter.position.set(0, 0.85, -6); scene.add(counter);
-
-  const sellPad = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.1, 24), new THREE.MeshBasicMaterial({ color: 0xffca28 }));
-  sellPad.position.set(0, 0.26, -3.5); scene.add(sellPad);
-  const player = new THREE.Group();
-  const skin = new THREE.MeshLambertMaterial({ color: 0xffccbc });
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.85, 0.85), skin);
-  head.position.y = 2.15;
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.0, 0.55), new THREE.MeshLambertMaterial({ color: 0xff7043 }));
-  torso.position.y = 1.2;
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.95, 0.45), skin); armL.position.set(-0.75, 1.2, 0);
-  const armR = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.95, 0.45), skin); armR.position.set(0.75, 1.2, 0);
-  const pants = new THREE.MeshLambertMaterial({ color: 0x37474f });
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.8, 0.48), pants); legL.position.set(-0.26, 0.4, 0);
-  const legR = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.8, 0.48), pants); legR.position.set(0.26, 0.4, 0);
-  player.add(head, torso, armL, armR, legL, legR);
-  player.position.set(0, 0.25, 4);
-  scene.add(player);
-
-  let dogMesh = new THREE.Group();
-  let dogTail = null;
-  function setDog(b) {
-    scene.remove(dogMesh);
-    dogMesh = new THREE.Group();
-    const bm = new THREE.MeshLambertMaterial({ color: b.c });
-    const em = new THREE.MeshLambertMaterial({ color: b.e });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 0.95 * b.len), bm); body.position.y = 0.55;
-    const dHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.55, 0.6), bm); dHead.position.set(0, 0.95, 0.45 * b.len);
-    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.15), em); earL.position.set(-0.22, 1.28, 0.42 * b.len);
-    const earR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.15), em); earR.position.set(0.22, 1.28, 0.42 * b.len);
-    dogTail = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.35, 0.16), em); dogTail.position.set(0, 0.85, -0.52 * b.len);
-    dogMesh.add(body, dHead, earL, earR, dogTail);
-    dogMesh.scale.setScalar(b.s);
-    dogMesh.position.set(player.position.x + 1.5, 0.25, player.position.z + 1.5);
-    scene.add(dogMesh);
-  }
-  setDog(DOGS.at(0));
-
-  const pads = new Array(
-    { name: '야외 테이블 1', cost: 30, x: -5, z: 0, built: false, c: 0xff7043 },
-    { name: '야외 테이블 2', cost: 60, x: 5, z: 0, built: false, c: 0x26c6da }
-  );
-  pads.forEach(p => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.12, 20), new THREE.MeshBasicMaterial({ color: 0x66bb6a }));
-    m.position.set(p.x, 0.26, p.z); scene.add(m); p.mesh = m;
-  });
-
-  let moveX = 0, moveZ = 0, camYaw = 0, camPitch = 0.45;
-  let joyId = null, camId = null, joyOx = 0, joyOy = 0, camLx = 0, camLy = 0;
-  const joyBase = document.getElementById('joystick-base');
-  const joyStick = document.getElementById('joystick-stick');
-
-  canvas.addEventListener('touchstart', e => {
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches.item(i);
-      if (t.clientX < window.innerWidth * 0.5 && joyId === null) {
-        joyId = t.identifier; joyOx = t.clientX; joyOy = t.clientY;
-        joyBase.style.left = t.clientX + 'px'; joyBase.style.top = t.clientY + 'px';
-        joyBase.style.display = 'block';
-      } else if (t.clientX >= window.innerWidth * 0.5 && camId === null) {
-        camId = t.identifier; camLx = t.clientX; camLy = t.clientY;
-      }
-    }
-  });
-  canvas.addEventListener('touchmove', e => {
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches.item(i);
-      if (t.identifier === joyId) {
-        const dx = t.clientX - joyOx, dy = t.clientY - joyOy;
-        const dist = Math.min(Math.hypot(dx, dy), 45), ang = Math.atan2(dy, dx);
-        const sx = Math.cos(ang) * dist, sy = Math.sin(ang) * dist;
-        joyStick.style.transform = 'translate(calc(-50% + ' + sx + 'px), calc(-50% + ' + sy + 'px))';
-        moveX = sx / 45; moveZ = sy / 45;
-      } else if (t.identifier === camId) {
-        camYaw -= (t.clientX - camLx) * 0.007;
-        camPitch = Math.max(0.15, Math.min(1.2, camPitch + (t.clientY - camLy) * 0.006));
-        camLx = t.clientX; camLy = t.clientY;
-      }
-    }
-  });
-  function clearTouch(e) {
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches.item(i);
-      if (t.identifier === joyId) { joyId = null; moveX = 0; moveZ = 0; joyBase.style.display = 'none'; }
-      if (t.identifier === camId) camId = null;
+});
+canvas.addEventListener('touchmove', e => {
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    const t = e.changedTouches.item(i);
+    if (t.identifier === joyId) {
+      const dx = t.clientX - joyOx, dy = t.clientY - joyOy;
+      const dist = Math.min(Math.hypot(dx, dy), 45), ang = Math.atan2(dy, dx);
+      const sx = Math.cos(ang) * dist, sy = Math.sin(ang) * dist;
+      joyStick.style.transform = 'translate(calc(-50% + ' + sx + 'px), calc(-50% + ' + sy + 'px))';
+      joyX = sx / 45; joyY = sy / 45;
     }
   }
-  canvas.addEventListener('touchend', clearTouch);
-  canvas.addEventListener('touchcancel', clearTouch);
-
-  let velY = 0, grounded = true;
-  document.getElementById('btn-jump').onclick = () => { if (grounded) { velY = 0.24; grounded = false; } };
-
-  function toast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg; el.style.opacity = 1;
-    setTimeout(() => el.style.opacity = 0, 1600);
+});
+function endJoy(e) {
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    if (e.changedTouches.item(i).identifier === joyId) {
+      joyId = null; joyX = 0; joyY = 0; joyBase.style.display = 'none';
+    }
   }
-
-  document.getElementById('btn-interact').onclick = () => {
-    if (player.position.z > 30) {
-      fish++; document.getElementById('ui-fish').textContent = fish;
-      toast('🐟 싱싱한 물고기를 낚았습니다!');
-    } else {
-      toast('❤️ ' + DOGS.at(dogIdx).name + '가 기뻐하며 점프합니다!');
-      dogMesh.position.y += 0.5;
-    }
-  };
-
-  const modal = document.getElementById('dog-modal');
-  document.getElementById('btn-open-dogs').onclick = () => {
-    const list = document.getElementById('dog-list');
-    list.innerHTML = '';
-    DOGS.forEach((b, i) => {
-      const d = document.createElement('div');
-      d.className = 'dog-item' + (i === dogIdx ? ' selected' : '');
-      d.textContent = b.name;
-      d.onclick = () => { dogIdx = i; setDog(b); modal.style.display = 'none'; toast('🐕 ' + b.name + ' 선택 완료!'); };
-      list.appendChild(d);
-    });
-    modal.style.display = 'flex';
-  };
-  document.getElementById('btn-close-dogs').onclick = () => modal.style.display = 'none';
-
-  const clock = new THREE.Clock();
-  function loop() {
-    requestAnimationFrame(loop);
-    const t = clock.getElapsedTime();
-
-    if (Math.hypot(moveX, moveZ) > 0.05) {
-      const ang = Math.atan2(moveX, moveZ) + camYaw;
-      const nx = player.position.x + Math.sin(ang) * 0.16;
-      const nz = player.position.z + Math.cos(ang) * 0.16;
-      if (Math.hypot(nx, nz) < 35 || (Math.abs(nx) < 2.2 && nz >= 32 && nz <= 43)) {
-        player.position.x = nx; player.position.z = nz;
-      }
-      player.rotation.y = ang;
-      const sw = Math.sin(t * 14) * 0.65;
-      armL.rotation.x = sw; armR.rotation.x = -sw; legL.rotation.x = -sw; legR.rotation.x = sw;
-    } else {
-      armL.rotation.x *= 0.8; armR.rotation.x *= 0.8; legL.rotation.x *= 0.8; legR.rotation.x *= 0.8;
-    }
-
-    player.position.y += velY;
-    if (player.position.y > 0.25) velY -= 0.014; else { player.position.y = 0.25; velY = 0; grounded = true; }
-
-    const tx = player.position.x - Math.sin(player.rotation.y) * 1.6 + 0.8;
-    const tz = player.position.z - Math.cos(player.rotation.y) * 1.6 + 0.8;
-    const dx = tx - dogMesh.position.x, dz = tz - dogMesh.position.z;
-    if (Math.hypot(dx, dz) > 0.3) {
-      dogMesh.position.x += dx * 0.08; dogMesh.position.z += dz * 0.08;
-      dogMesh.rotation.y = Math.atan2(dx, dz);
-      dogMesh.position.y = 0.25 + Math.abs(Math.sin(t * 16)) * 0.12;
-    }
-    if (dogTail) dogTail.rotation.z = Math.sin(t * 15) * 0.4;
-
-    document.getElementById('btn-interact').innerHTML = (player.position.z > 30) ? '🎣<br>낚시하기' : '🐾<br>쓰다듬기';
-
-    if (Math.hypot(player.position.x - sellPad.position.x, player.position.z - sellPad.position.z) < 1.8 && fish > 0) {
-      gold += fish * 25; fish = 0;
-      document.getElementById('ui-gold').textContent = gold;
-      document.getElementById('ui-fish').textContent = 0;
-      toast('💰 물고기 판매 완료! 골드 획득!');
-    }
-
-    pads.forEach(p => {
-      if (!p.built && Math.hypot(player.position.x - p.x, player.position.z - p.z) < 1.5 && gold >= p.cost) {
-        gold -= p.cost; p.built = true; scene.remove(p.mesh);
-        document.getElementById('ui-gold').textContent = gold;
-        const top = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.15, 16), new THREE.MeshLambertMaterial({ color: 0xffffff }));
-        top.position.set(p.x, 1.25, p.z);
-        const para = new THREE.Mesh(new THREE.ConeGeometry(2.2, 0.9, 8), new THREE.MeshLambertMaterial({ color: p.c }));
-        para.position.set(p.x, 2.85, p.z);
-        scene.add(top, para);
-        toast('✨ ' + p.name + ' 건설 완료!');
-      }
-    });
-
-    camera.position.x = player.position.x + Math.sin(camYaw) * Math.cos(camPitch) * 11;
-    camera.position.y = player.position.y + Math.sin(camPitch) * 11 + 1.5;
-    camera.position.z = player.position.z + Math.cos(camYaw) * Math.cos(camPitch) * 11;
-    camera.lookAt(player.position.x, player.position.y + 1.3, player.position.z);
-
-    renderer.render(scene, camera);
-  }
-  loop();
 }
+canvas.addEventListener('touchend', endJoy);
+canvas.addEventListener('touchcancel', endJoy);
+
+document.getElementById('btn-jump').onclick = () => { if (player.z === 0) player.vz = 9.5; };
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.opacity = 1;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.style.opacity = 0, 1600);
+}
+
+document.getElementById('btn-interact').onclick = () => {
+  if (player.y > 260) {
+    fish++;
+    document.getElementById('ui-fish').textContent = fish;
+    toast('🐟 싱싱한 물고기를 낚았습니다!');
+  } else {
+    dog.z = 22;
+    toast('❤️ ' + DOGS.at(dogIdx).name + '가 기뻐하며 폴짝 뜁니다!');
+  }
+};
+
+const modal = document.getElementById('dog-modal');
+document.getElementById('btn-open-dogs').onclick = () => {
+  const list = document.getElementById('dog-list');
+  list.innerHTML = '';
+  DOGS.forEach((b, i) => {
+    const d = document.createElement('div');
+    d.className = 'dog-item' + (i === dogIdx ? ' selected' : '');
+    d.textContent = b.name;
+    d.onclick = () => {
+      dogIdx = i; modal.style.display = 'none';
+      toast('🐕 ' + b.name + ' 파트너 변경 완료!');
+    };
+    list.appendChild(d);
+  });
+  modal.style.display = 'flex';
+};
+document.getElementById('btn-close-dogs').onclick = () => modal.style.display = 'none';
+
+function drawMountain(cx, cy, w, h) {
+  ctx.fillStyle = '#78909c';
+  ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.lineTo(cx, cy - h); ctx.lineTo(cx + w, cy); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.moveTo(cx - w * 0.42, cy - h * 0.58); ctx.lineTo(cx, cy - h); ctx.lineTo(cx + w * 0.42, cy - h * 0.58);
+  ctx.lineTo(cx + w * 0.2, cy - h * 0.48); ctx.lineTo(cx, cy - h * 0.56); ctx.lineTo(cx - w * 0.2, cy - h * 0.48); ctx.fill();
+}
+
+function drawRobloxChar(sx, sy, z, walk, dir) {
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.ellipse(sx, sy + 4, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+  const py = sy - z;
+  const swing = Math.sin(walk) * 6;
+  ctx.fillStyle = '#37474f';
+  ctx.fillRect(sx - 10, py - 20 + swing, 8, 20);
+  ctx.fillRect(sx + 2, py - 20 - swing, 8, 20);
+  ctx.fillStyle = '#ff7043';
+  ctx.fillRect(sx - 14, py - 44, 28, 25);
+  ctx.fillStyle = '#ffccbc';
+  ctx.fillRect(sx - 21, py - 43 - swing, 6, 22);
+  ctx.fillRect(sx + 15, py - 43 + swing, 6, 22);
+  ctx.fillRect(sx - 12, py - 66, 24, 21);
+  ctx.fillStyle = '#212121';
+  const eyeOff = dir * 3;
+  ctx.fillRect(sx - 7 + eyeOff, py - 58, 4, 5);
+  ctx.fillRect(sx + 3 + eyeOff, py - 58, 4, 5);
+}
+
+function drawDog(sx, sy, z, b, time, dir) {
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(sx, sy + 3, b.size * 0.9, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+  const py = sy - z;
+  const bw = b.size * b.len * 1.4;
+  const bh = b.size * 0.85;
+  const tailWag = Math.sin(time * 0.018) * 6;
+
+  ctx.strokeStyle = b.ear; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(sx - dir * (bw * 0.45), py - bh * 0.8);
+  ctx.lineTo(sx - dir * (bw * 0.7), py - bh * 1.3 + tailWag);
+  ctx.stroke();
+
+  ctx.fillStyle = b.body;
+  ctx.fillRect(sx - bw * 0.4, py - 10, 5, 10);
+  ctx.fillRect(sx + bw * 0.25, py - 10, 5, 10);
+  ctx.fillRect(sx - bw * 0.5, py - bh - 6, bw, bh);
+
+  const hx = sx + dir * (bw * 0.42);
+  const hy = py - bh - 14;
+  ctx.fillRect(hx - b.size * 0.45, hy - b.size * 0.45, b.size * 0.9, b.size * 0.85);
+  ctx.fillStyle = b.ear;
+  ctx.fillRect(hx - b.size * 0.35, hy - b.size * 0.7, 6, 10);
+  ctx.fillRect(hx + b.size * 0.15, hy - b.size * 0.7, 6, 10);
+  ctx.fillStyle = '#111';
+  ctx.fillRect(hx + dir * (b.size * 0.35), hy - 2, 4, 4);
+}
+
+let lastTime = 0;
+function loop(time) {
+  requestAnimationFrame(loop);
+  const dt = (time - lastTime) / 1000 || 0.016;
+  lastTime = time;
+
+  weatherTimer += dt;
+  if (weatherTimer > 20) {
+    weatherTimer = 0;
+    weatherIdx = (weatherIdx + 1) % WEATHERS.length;
+    document.getElementById('weather-badge').textContent = WEATHERS.at(weatherIdx).name;
+  }
+  const w = WEATHERS.at(weatherIdx);
+
+  if (Math.hypot(joyX, joyY) > 0.05) {
+    const nx = player.x + joyX * 3.6;
+    const ny = player.y + joyY * 3.6;
+    if (Math.hypot(nx, ny) < 330 || (Math.abs(nx) < 40 && ny >= 240 && ny <= 390)) {
+      player.x = nx; player.y = ny;
+    }
+    if (Math.abs(joyX) > 0.1) player.dir = joyX > 0 ? 1 : -1;
+    player.walk += 0.28;
+  }
+
+  player.z += player.vz;
+  if (player.z > 0) player.vz -= 0.55; else { player.z = 0; player.vz = 0; }
+
+  const tx = player.x - player.dir * 38;
+  const ty = player.y + 14;
+  const dx = tx - dog.x, dy = ty - dog.y;
+  if (Math.hypot(dx, dy) > 4) {
+    dog.x += dx * 0.08; dog.y += dy * 0.08;
+    if (Math.abs(dx) > 1) dog.dir = dx > 0 ? 1 : -1;
+  }
+  if (dog.z > 0) dog.z = Math.max(0, dog.z - 1.2);
+
+  document.getElementById('btn-interact').innerHTML = (player.y > 260) ? '🎣<br>낚시하기' : '🐾<br>쓰다듬기';
+
+  if (Math.hypot(player.x, player.y + 50) < 38 && fish > 0) {
+    gold += fish * 25; fish = 0;
+    document.getElementById('ui-gold').textContent = gold;
+    document.getElementById('ui-fish').textContent = 0;
+    toast('💰 물고기 판매 완료! 골드 획득!');
+  }
+
+  pads.forEach(p => {
+    if (!p.built && Math.hypot(player.x - p.x, player.y - p.y) < 36 && gold >= p.cost) {
+      gold -= p.cost; p.built = true;
+      document.getElementById('ui-gold').textContent = gold;
+      toast('✨ ' + p.name + ' 건설 완료!');
+    }
+  });
+
+  const camX = W * 0.5 - player.x;
+  const camY = H * 0.52 - player.y;
+
+  ctx.fillStyle = w.sky; ctx.fillRect(0, 0, W, H);
+  drawMountain(camX - 180, camY - 220, 140, 210);
+  drawMountain(camX + 10, camY - 230, 180, 270);
+  drawMountain(camX + 210, camY - 210, 130, 190);
+
+  ctx.fillStyle = '#29b6f6'; ctx.fillRect(0, camY + 180, W, H);
+
+  ctx.fillStyle = '#ffe082';
+  ctx.beginPath(); ctx.ellipse(camX, camY + 20, 380, 280, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#8bc34a';
+  ctx.beginPath(); ctx.ellipse(camX, camY + 10, 345, 250, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#8d6e63';
+  ctx.fillRect(camX - 32, camY + 230, 64, 160);
+
+  ctx.fillStyle = '#d7ccc8';
+  ctx.fillRect(camX - 210, camY - 150, 420, 230);
+  ctx.fillStyle = '#6d4c41';
+  ctx.fillRect(camX - 90, camY - 135, 180, 34);
+
+  ctx.fillStyle = '#ffca28';
+  ctx.beginPath(); ctx.ellipse(camX, camY - 50, 34, 22, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#333'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('물고기 판매', camX, camY - 46);
+
+  pads.forEach(p => {
+    const px = camX + p.x, py = camY + p.y;
+    if (!p.built) {
+      ctx.fillStyle = '#66bb6a';
+      ctx.beginPath(); ctx.ellipse(px, py, 32, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(p.name, px, py - 2);
+      ctx.fillText(p.cost + 'G', px, py + 11);
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(px, py - 12, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.moveTo(px - 36, py - 38); ctx.lineTo(px, py - 62); ctx.lineTo(px + 36, py - 38); ctx.fill();
+    }
+  });
+
+  drawDog(camX + dog.x, camY + dog.y, dog.z, DOGS.at(dogIdx), time, dog.dir);
+  drawRobloxChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir);
+
+  if (w.rain) {
+    ctx.strokeStyle = 'rgba(220,240,255,0.6)'; ctx.lineWidth = 2;
+    raindrops.forEach(r => {
+      r.y += r.s; r.x -= 2;
+      if (r.y > H) { r.y = 0; r.x = Math.random() * W; }
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 4, r.y + 12); ctx.stroke();
+    });
+  }
+  ctx.fillStyle = w.tint; ctx.fillRect(0, 0, W, H);
+}
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>

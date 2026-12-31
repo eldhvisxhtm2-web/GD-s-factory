@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HYUIN PUPPY CAFE 6.0 - 설산 온천 & 힐링 아일랜드</title>
+<title>HYUIN PUPPY CAFE 7.0 - 최종 선물용 완성판</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
   body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; background: #6ec6ff; touch-action: none; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
-  #title-screen { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110,198,255,0.92), rgba(255,248,225,0.96)); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 50; text-align: center; padding: 20px; }
+  #title-screen { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110,198,255,0.94), rgba(255,248,225,0.97)); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 50; text-align: center; padding: 20px; }
   .title-badge { background: #fff; color: #ff7043; padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 10px; }
   .title-main { font-size: 28px; font-weight: 900; color: #4e342e; text-shadow: 0 2px 0 #fff; margin-bottom: 8px; }
   .title-sub { font-size: 14px; color: #6d4c41; margin-bottom: 24px; line-height: 1.5; }
   .start-btn { background: linear-gradient(135deg, #ff7043, #ffca28); color: #fff; border: none; padding: 15px 36px; border-radius: 30px; font-size: 18px; font-weight: 900; box-shadow: 0 8px 20px rgba(255,112,67,0.4); }
-
   #hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 10; pointer-events: none; gap: 6px; }
   .left-hud { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; pointer-events: auto; }
   .stats-box { background: rgba(255,255,255,0.95); padding: 7px 11px; border-radius: 15px; display: flex; flex-direction: column; gap: 3px; font-weight: 800; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
@@ -22,6 +21,7 @@
   .mini-badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
   #weather-badge, #zone-badge { background: rgba(0,0,0,0.55); color: #fff; padding: 4px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
   #zone-badge { background: rgba(2, 136, 209, 0.85); }
+
   .top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; pointer-events: auto; }
   .btn-top { background: #ff8a65; color: #fff; border: none; padding: 6px 8px; border-radius: 10px; font-weight: 800; font-size: 11px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); text-align: center; }
   .btn-staff { background: linear-gradient(135deg, #26a69a, #00897b); }
@@ -29,21 +29,20 @@
   .btn-rebirth { background: linear-gradient(135deg, #ab47bc, #7b1fa2); }
   .btn-deco { background: linear-gradient(135deg, #ec407a, #d81b60); }
   .btn-quest { background: linear-gradient(135deg, #5c6bc0, #3949ab); }
+  .btn-party { background: linear-gradient(135deg, #ff5252, #ff4081); }
   .btn-util { background: #607d8b; }
 
-  #toast { position: absolute; top: 125px; left: 50%; transform: translateX(-50%); background: rgba(25,25,25,0.92); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 25; white-space: nowrap; pointer-events: none; }
+  #toast { position: absolute; top: 130px; left: 50%; transform: translateX(-50%); background: rgba(25,25,25,0.92); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 25; white-space: nowrap; pointer-events: none; }
+  #fishing-panel { position: absolute; top: 165px; left: 50%; transform: translateX(-50%); width: 250px; background: rgba(255,255,255,0.97); padding: 14px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: none; flex-direction: column; align-items: center; z-index: 15; border: 3px solid #29b6f6; }
+  #fish-guide { font-weight: 900; font-size: 12px; color: #0277bd; margin-bottom: 8px; text-align: center; }
+  #circle-arena { width: 110px; height: 110px; border-radius: 50%; background: #e1f5fe; position: relative; display: none; justify-content: center; align-items: center; margin: 4px 0; }
+  #target-ring { width: 64px; height: 64px; border-radius: 50%; border: 10px solid rgba(76, 175, 80, 0.65); position: absolute; }
+  #shrink-ring { width: 105px; height: 105px; border-radius: 50%; border: 4px solid #ff1744; position: absolute; }
 
-  #fishing-panel { position: absolute; top: 165px; left: 50%; transform: translateX(-50%); width: 270px; background: rgba(255,255,255,0.97); padding: 12px 14px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: none; flex-direction: column; align-items: center; z-index: 15; border: 3px solid #29b6f6; }
-  #fish-guide { font-weight: 900; font-size: 12px; color: #0277bd; margin-bottom: 6px; text-align: center; }
-  .bar-bg { width: 100%; height: 20px; background: #e0e0e0; border-radius: 10px; position: relative; overflow: hidden; margin-top: 5px; }
-  #fish-zone { position: absolute; top: 0; height: 100%; background: rgba(76, 175, 80, 0.75); border-left: 2px solid #2e7d32; border-right: 2px solid #2e7d32; }
-  #fish-pin { position: absolute; top: 0; width: 10px; height: 100%; background: #ff1744; border-radius: 5px; }
-  #fish-prog-wrap { width: 100%; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-top: 6px; display: none; }
-  #fish-prog-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #29b6f6, #00e676); }
-
-  #controls-right { position: absolute; bottom: 24px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 10; }
-  .action-btn { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,0.35); color: #fff; font-weight: 900; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  #btn-interact { width: 86px; height: 86px; background: rgba(255,167,38,0.96); font-size: 13px; }
+  #controls-right { position: absolute; bottom: 24px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 10; }
+  .action-btn { width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,0.35); color: #fff; font-weight: 900; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  #btn-interact { width: 84px; height: 84px; background: rgba(255,167,38,0.96); font-size: 13px; }
+  #btn-dig { background: rgba(141, 110, 99, 0.9); }
 
   #joystick-base { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,0.25); border: 2px solid rgba(255,255,255,0.6); display: none; pointer-events: none; z-index: 9; transform: translate(-50%, -50%); }
   #joystick-stick { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.85); top: 50%; left: 50%; transform: translate(-50%, -50%); }
@@ -59,17 +58,17 @@
   .rename-btn { margin-top: 5px; background: #ffe0b2; border: none; border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #5d4037; }
   .gacha-btn { background: linear-gradient(135deg, #ff7043, #ffca28); color: #fff; border: none; padding: 12px; border-radius: 14px; font-weight: 900; font-size: 14px; margin-top: 8px; width: 100%; flex-shrink: 0; }
   .list-card { border: 2px solid #eee; border-radius: 14px; padding: 11px; margin-bottom: 8px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; }
-  .act-small-btn { background: #00897b; color: #fff; border: none; padding: 8px 11px; border-radius: 10px; font-weight: 800; font-size: 12px; }
-  .sec-title { font-weight: 900; font-size: 13px; color: #4e342e; margin: 10px 0 6px; }
+  .act-small-btn { background: #00897b; color: #fff; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 800; font-size: 12px; min-width: 76px; }
+  .sec-title { font-weight: 900; font-size: 13px; color: #4e342e; margin: 12px 0 6px; }
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="title-screen">
-  <div class="title-badge">🐾 SNOW HOT SPRING & CAFE 6.0</div>
-  <div class="title-main">HYUIN PUPPY CAFE</div>
-  <div class="title-sub">설산 온천과 빙어 낚시터, 나만의 카페 꾸미기까지!<br>귀여운 강아지들과 함께 힐링 섬을 완성해보세요.</div>
-  <button class="start-btn" id="btn-start-game">☕ 카페 & 온천 입장하기</button>
+  <div class="title-badge">🐾 SPECIAL GIFT EDITION 7.0</div>
+  <div class="title-main" id="title-main-text">HYUIN PUPPY CAFE</div>
+  <div class="title-sub" id="title-sub-text">귀여운 강아지들과 함께하는 힐링 아일랜드!<br>설산 온천과 보물찾기, 불꽃놀이 파티까지 즐겨보세요.</div>
+  <button class="start-btn" id="btn-start-game">☕ 카페 문 열기</button>
 </div>
 
 <div id="hud-top">
@@ -95,24 +94,24 @@
     <button class="btn-top btn-quest" id="btn-open-quest">🏆 업적·미션</button>
     <button class="btn-top btn-staff" id="btn-open-staff">🧑‍🍳 알바·자동화</button>
     <button class="btn-top btn-rebirth" id="btn-open-rebirth">👑 환생하기</button>
-    <button class="btn-top btn-util" id="btn-toggle-bgm">🔊 음악 ON</button>
-    <button class="btn-top btn-util" id="btn-open-backup">💾 백업</button>
+    <button class="btn-top btn-party" id="btn-firework">🎆 불꽃놀이</button>
+    <button class="btn-top btn-util" id="btn-open-backup">💾 백업·음악</button>
   </div>
 </div>
 
 <div id="toast">알림</div>
 
 <div id="fishing-panel">
-  <div id="fish-guide">🎣 버튼을 [꾹 누르고] 떼어서 초록 구역을 유지하세요!</div>
-  <div class="bar-bg" id="fish-bar-wrap">
-    <div id="fish-zone"></div>
-    <div id="fish-pin"></div>
+  <div id="fish-guide">🎣 찌를 던졌습니다... 입질을 기다리는 중!</div>
+  <div id="circle-arena">
+    <div id="target-ring"></div>
+    <div id="shrink-ring"></div>
   </div>
-  <div id="fish-prog-wrap"><div id="fish-prog-bar"></div></div>
 </div>
 
 <div id="joystick-base"><div id="joystick-stick"></div></div>
 <div id="controls-right">
+  <button class="action-btn" id="btn-dig">💎<br>보물찾기</button>
   <button class="action-btn" id="btn-interact">🐾<br>쓰다듬기</button>
   <button class="action-btn" id="btn-jump">⬆️<br>점프</button>
 </div>
@@ -200,10 +199,12 @@
 <div class="modal-bg" id="backup-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
-      <span>💾 기기 이동용 세이브 백업</span>
+      <span>💾 설정 · 사운드 · 데이터 백업</span>
       <button id="btn-close-backup" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
-    <p style="font-size:13px; color:#555; margin:12px 0;">현재까지 키운 골드, 강아지, 환생 기록을 코드로 복사해 다른 폰에서도 이어할 수 있습니다.</p>
+    <button class="gacha-btn" id="btn-toggle-bgm" style="background:#00897b; margin-top:12px;">🔊 오르골 배경음악: ON</button>
+    <button class="gacha-btn" id="btn-edit-title" style="background:#ff7043;">✏️ 타이틀 간판 문구 수정</button>
+    <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
     <div style="display:flex; gap:8px;">
       <button class="act-small-btn" id="btn-export-save" style="flex:1; background:#546e7a; padding:12px;">내 데이터 복사</button>
       <button class="act-small-btn" id="btn-import-save" style="flex:1; background:#546e7a; padding:12px;">데이터 불러오기</button>
@@ -217,12 +218,13 @@
       <span>💌 비밀 우체통 편지</span>
       <button id="btn-close-letter" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
-    <p style="font-size:14px; color:#4e342e; line-height:1.7; margin: 18px 6px; font-weight:600;">
-      "네가 좋아하는 강아지, 낚시, 카페, 설산 온천까지<br>
-      전부 한 섬에 담아보고 싶어서 직접 만들어봤어!<br>
-      이곳의 강아지들처럼 언제나 네 곁에서<br>
-      행복하게 해줄게. 사랑해 ❤️"
+    <p id="letter-body" style="font-size:14px; color:#4e342e; line-height:1.7; margin: 16px 6px; font-weight:600; white-space: pre-line;">
+      네가 좋아하는 강아지, 낚시, 카페, 설산 온천까지
+      전부 한 섬에 담아보고 싶어서 직접 만들어봤어!
+      이곳의 강아지들처럼 언제나 네 곁에서
+      행복하게 해줄게. 사랑해 ❤️
     </p>
+    <button class="act-small-btn" id="btn-edit-letter" style="background:#ec407a; align-self:center;">✏️ 편지 내용 수정하기</button>
   </div>
 </div>
 
@@ -270,7 +272,7 @@ function startAudio() {
 document.getElementById('btn-start-game').onclick = () => { document.getElementById('title-screen').style.display = 'none'; startAudio(); };
 document.getElementById('btn-toggle-bgm').onclick = () => {
   bgmOn = !bgmOn;
-  document.getElementById('btn-toggle-bgm').textContent = bgmOn ? '🔊 음악 ON' : '🔇 음악 OFF';
+  document.getElementById('btn-toggle-bgm').textContent = bgmOn ? '🔊 오르골 배경음악: ON' : '🔇 오르골 배경음악: OFF';
   if (bgmOn) startAudio();
 };
 const ALL_DOGS = new Array(
@@ -306,21 +308,21 @@ const ALL_DOGS = new Array(
   { name: '티베탄 마스티프', customName: '', body: '#4e342e', ear: '#bf360c', size: 28, len: 1.3, bonus: 12.0, unlocked: false, reqRebirth: 10, style: 'fluffy' }
 );
 const FISH_TYPES = new Array(
-  { name: '🐟 은빛 송어', price: 25, chance: 0.40, moveSpd: 0.7, zone: 34, caught: 0, menu: '송어 허브 스테이크', menuCost: 150, cooked: false, menuBonus: 0.3, ice: false },
-  { name: '🐠 무지개 연어', price: 45, chance: 0.30, moveSpd: 1.0, zone: 30, caught: 0, menu: '훈제 연어 크림 베이글', menuCost: 300, cooked: false, menuBonus: 0.5, ice: false },
-  { name: '🐡 황금 복어', price: 80, chance: 0.16, moveSpd: 1.3, zone: 26, caught: 0, menu: '황금 복어 유자 에이드', menuCost: 600, cooked: false, menuBonus: 0.8, ice: false },
-  { name: '🐙 대왕 문어', price: 140, chance: 0.09, moveSpd: 1.6, zone: 22, caught: 0, menu: '통문어 먹물 파스타', menuCost: 1200, cooked: false, menuBonus: 1.2, ice: false },
-  { name: '🦈 전설의 고래상어', price: 300, chance: 0.05, moveSpd: 1.9, zone: 19, caught: 0, menu: '고래상어 로열 파르페', menuCost: 2500, cooked: false, menuBonus: 2.0, ice: false },
-  { name: '❄️ 수정 빙어', price: 180, chance: 0.50, moveSpd: 1.2, zone: 28, caught: 0, menu: '눈꽃 빙어 튀김 플래터', menuCost: 1800, cooked: false, menuBonus: 1.5, ice: true },
-  { name: '🦀 설산 대왕 킹크랩', price: 450, chance: 0.35, moveSpd: 1.6, zone: 23, caught: 0, menu: '온천 킹크랩 버터구이', menuCost: 4000, cooked: false, menuBonus: 2.5, ice: true },
-  { name: '🐉 신비의 얼음 빙룡', price: 1000, chance: 0.15, moveSpd: 2.0, zone: 18, caught: 0, menu: '빙룡의 눈물 엘릭서', menuCost: 9000, cooked: false, menuBonus: 4.0, ice: true }
+  { name: '🐟 은빛 송어', price: 25, chance: 0.40, spd: 1.1, caught: 0, menu: '송어 허브 스테이크', menuCost: 150, cooked: false, menuBonus: 0.3, ice: false },
+  { name: '🐠 무지개 연어', price: 45, chance: 0.30, spd: 1.3, caught: 0, menu: '훈제 연어 크림 베이글', menuCost: 300, cooked: false, menuBonus: 0.5, ice: false },
+  { name: '🐡 황금 복어', price: 80, chance: 0.16, spd: 1.5, caught: 0, menu: '황금 복어 유자 에이드', menuCost: 600, cooked: false, menuBonus: 0.8, ice: false },
+  { name: '🐙 대왕 문어', price: 140, chance: 0.09, spd: 1.7, caught: 0, menu: '통문어 먹물 파스타', menuCost: 1200, cooked: false, menuBonus: 1.2, ice: false },
+  { name: '🦈 전설의 고래상어', price: 300, chance: 0.05, spd: 1.9, caught: 0, menu: '고래상어 로열 파르페', menuCost: 2500, cooked: false, menuBonus: 2.0, ice: false },
+  { name: '❄️ 수정 빙어', price: 180, chance: 0.50, spd: 1.4, caught: 0, menu: '눈꽃 빙어 튀김 플래터', menuCost: 1800, cooked: false, menuBonus: 1.5, ice: true },
+  { name: '🦀 설산 대왕 킹크랩', price: 450, chance: 0.35, spd: 1.7, caught: 0, menu: '온천 킹크랩 버터구이', menuCost: 4000, cooked: false, menuBonus: 2.5, ice: true },
+  { name: '🐉 신비의 얼음 빙룡', price: 1000, chance: 0.15, spd: 2.0, caught: 0, menu: '빙룡의 눈물 엘릭서', menuCost: 9000, cooked: false, menuBonus: 4.0, ice: true }
 );
 
 const RODS = new Array(
-  { name: '🪵 초보 나무 낚싯대', cost: 0, zoneBonus: 0, rareBonus: 0 },
-  { name: '🎣 카본 프로 낚싯대', cost: 500, zoneBonus: 6, rareBonus: 0.08 },
-  { name: '✨ 황금 장인 낚싯대', cost: 2500, zoneBonus: 12, rareBonus: 0.16 },
-  { name: '💎 다이아몬드 신화 낚싯대', cost: 10000, zoneBonus: 18, rareBonus: 0.25 }
+  { name: '🪵 초보 나무 낚싯대', cost: 0, ringBonus: 0, rareBonus: 0 },
+  { name: '🎣 카본 프로 낚싯대', cost: 500, ringBonus: 8, rareBonus: 0.08 },
+  { name: '✨ 황금 장인 낚싯대', cost: 2500, ringBonus: 16, rareBonus: 0.16 },
+  { name: '💎 다이아몬드 신화 낚싯대', cost: 10000, ringBonus: 24, rareBonus: 0.25 }
 );
 
 const THEMES = new Array(
@@ -337,6 +339,13 @@ const ACCS = new Array(
   { name: '👼 천사 날개', cost: 6000, id: 'wings', bonus: 1.5 }
 );
 
+const OUTFITS = new Array(
+  { name: '🧡 오렌지 카페 앞치마', cost: 0, color: '#ff7043', bonus: 0 },
+  { name: '🩷 러블리 핑크 니트', cost: 600, color: '#f06292', bonus: 0.3 },
+  { name: '🩵 스카이 블루 가디건', cost: 1500, color: '#29b6f6', bonus: 0.6 },
+  { name: '💜 로열 퍼플 파티복', cost: 4000, color: '#ab47bc', bonus: 1.2 }
+);
+
 const WEATHERS = new Array(
   { name: '☀️ 맑고 푸른 하늘', sky: '#6ec6ff', tint: 'rgba(0,0,0,0)', rain: false },
   { name: '🌤️ 산들바람 구름', sky: '#81d4fa', tint: 'rgba(255,255,255,0.05)', rain: false },
@@ -348,17 +357,21 @@ let dogIdx = 0, rebirthCount = 0, adoptCost = 80;
 let fisherLv = 0, baristaLv = 0;
 let fisherTimer = 0, baristaTimer = 0;
 let weatherIdx = 0, weatherTimer = 0;
-let rodIdx = 0, themeIdx = 0, accIdx = 0, outfitColor = '#ff7043';
+let rodIdx = 0, themeIdx = 0, accIdx = 0, outfitIdx = 0;
 let ownedThemes = [true, false, false];
 let ownedAccs = [true, false, false, false, false];
-let stats = { totalFish: 0, vipServed: 0, buskCount: 0, forageCount: 0 };
-let claimedQuests = [false, false, false, false];
+let ownedOutfits = [true, false, false, false];
+let stats = { totalFish: 0, vipServed: 0, buskCount: 0, forageCount: 0, digCount: 0 };
+let claimedQuests = [false, false, false, false, false];
+let cafeSignText = '🐾 HYUIN PUPPY CAFE';
+let customLetterText = '네가 좋아하는 강아지, 낚시, 카페, 설산 온천까지\n전부 한 섬에 담아보고 싶어서 직접 만들어봤어!\n이곳의 강아지들처럼 언제나 네 곁에서\n행복하게 해줄게. 사랑해 ❤️';
 
 const QUESTS = new Array(
   { title: '🐟 강태공의 시작', desc: '누적 물고기 20마리 낚기', req: () => stats.totalFish >= 20, prog: () => Math.min(20, stats.totalFish) + '/20', bonus: 0.5 },
   { title: '👑 VIP 전담 매니저', desc: 'VIP 황금사자 5명 접대하기', req: () => stats.vipServed >= 5, prog: () => Math.min(5, stats.vipServed) + '/5', bonus: 0.8 },
   { title: '🎵 아일랜드 아이돌', desc: '야외 버스킹 공연 5회 진행', req: () => stats.buskCount >= 5, prog: () => Math.min(5, stats.buskCount) + '/5', bonus: 0.6 },
-  { title: '🌿 숲속의 보물사냥꾼', desc: '야생 과일·트러플 10회 채집', req: () => stats.forageCount >= 10, prog: () => Math.min(10, stats.forageCount) + '/10', bonus: 0.7 }
+  { title: '🌿 숲속의 보물사냥꾼', desc: '야생 과일·트러플 10회 채집', req: () => stats.forageCount >= 10, prog: () => Math.min(10, stats.forageCount) + '/10', bonus: 0.7 },
+  { title: '💎 멍멍 고고학자', desc: '강아지 보물찾기 5회 성공', req: () => stats.digCount >= 5, prog: () => Math.min(5, stats.digCount) + '/5', bonus: 1.0 }
 );
 
 const player = { x: 0, y: 80, z: 0, vz: 0, dir: 1, walk: 0 };
@@ -388,7 +401,8 @@ const FORAGE_ITEMS = new Array(
 function getSavePayload() {
   return JSON.stringify({
     gold, fishCount, fishValue, dogIdx, rebirthCount, adoptCost, fisherLv, baristaLv,
-    rodIdx, themeIdx, accIdx, outfitColor, ownedThemes, ownedAccs, stats, claimedQuests,
+    rodIdx, themeIdx, accIdx, outfitIdx, ownedThemes, ownedAccs, ownedOutfits, stats, claimedQuests,
+    cafeSignText, customLetterText,
     unlockedDogs: ALL_DOGS.map(d => d.unlocked),
     customNames: ALL_DOGS.map(d => d.customName),
     builtPads: pads.map(p => p.built),
@@ -402,12 +416,17 @@ function applySavePayload(raw) {
   gold = d.gold ?? 50; fishCount = d.fishCount ?? 0; fishValue = d.fishValue ?? 0;
   dogIdx = d.dogIdx ?? 0; rebirthCount = d.rebirthCount ?? 0; adoptCost = d.adoptCost ?? 80;
   fisherLv = d.fisherLv ?? 0; baristaLv = d.baristaLv ?? 0;
-  rodIdx = d.rodIdx ?? 0; themeIdx = d.themeIdx ?? 0; accIdx = d.accIdx ?? 0;
-  outfitColor = d.outfitColor || '#ff7043';
+  rodIdx = d.rodIdx ?? 0; themeIdx = d.themeIdx ?? 0; accIdx = d.accIdx ?? 0; outfitIdx = d.outfitIdx ?? 0;
   if (d.ownedThemes) ownedThemes = d.ownedThemes;
   if (d.ownedAccs) ownedAccs = d.ownedAccs;
+  if (d.ownedOutfits) ownedOutfits = d.ownedOutfits;
   if (d.stats) stats = { ...stats, ...d.stats };
   if (d.claimedQuests) claimedQuests = d.claimedQuests;
+  if (d.cafeSignText) cafeSignText = d.cafeSignText;
+  if (d.customLetterText) {
+    customLetterText = d.customLetterText;
+    document.getElementById('letter-body').textContent = customLetterText;
+  }
   if (d.unlockedDogs) d.unlockedDogs.forEach((u, i) => { if (ALL_DOGS.at(i)) ALL_DOGS.at(i).unlocked = u; });
   if (d.customNames) d.customNames.forEach((n, i) => { if (ALL_DOGS.at(i)) ALL_DOGS.at(i).customName = n || ''; });
   if (d.builtPads) d.builtPads.forEach((b, i) => { if (pads.at(i)) pads.at(i).built = b; });
@@ -419,6 +438,8 @@ function saveGame() { try { localStorage.setItem('hyuin_cafe_save', getSavePaylo
 function loadGame() { try { const r = localStorage.getItem('hyuin_cafe_save'); if (r) applySavePayload(r); } catch (e) {} }
 loadGame();
 let customers = new Array(), customerSpawnTimer = 0, hotSpringTimer = 0;
+let fireworks = new Array(), fireworkMode = false, fireworkTimer = 0, digCooldown = 0;
+
 const CUSTOMER_TYPES = new Array(
   { name: '토끼 손님', color: '#ffffff', ear: '#f8bbd0', longEar: true, vip: false },
   { name: '치즈냥 손님', color: '#ffb74d', ear: '#ef6c00', longEar: false, vip: false },
@@ -432,7 +453,8 @@ function getTotalMultiplier() {
   const questBonus = QUESTS.reduce((sum, q, i) => sum + (claimedQuests.at(i) ? q.bonus : 0), 0);
   const themeBonus = THEMES.at(themeIdx).bonus;
   const accBonus = ACCS.at(accIdx).bonus;
-  return Number((1.0 + rebirthCount * 0.5 + ALL_DOGS.at(dogIdx).bonus + baristaLv * 0.1 + menuBonus + questBonus + themeBonus + accBonus).toFixed(1));
+  const outBonus = OUTFITS.at(outfitIdx).bonus;
+  return Number((1.0 + rebirthCount * 0.5 + ALL_DOGS.at(dogIdx).bonus + baristaLv * 0.1 + menuBonus + questBonus + themeBonus + accBonus + outBonus).toFixed(1));
 }
 
 function updateHUD() {
@@ -459,25 +481,24 @@ function toast(msg) {
   el._t = setTimeout(() => el.style.opacity = 0, 2000);
 }
 
+// 초간단 원터치 서클 낚시 시스템
 let fishState = 'idle', targetFish = null, biteTimer = null;
-let pinPos = 20, pinVel = 0, zoneStart = 35, zoneDir = 1, reelProg = 0, isHoldingReel = false;
+let ringRadius = 52, ringDir = -1, targetMin = 22, targetMax = 42;
 
 const fishPanel = document.getElementById('fishing-panel');
 const fishGuide = document.getElementById('fish-guide');
-const fishBarWrap = document.getElementById('fish-bar-wrap');
-const fishZoneEl = document.getElementById('fish-zone');
-const fishPinEl = document.getElementById('fish-pin');
-const fishProgWrap = document.getElementById('fish-prog-wrap');
-const fishProgBar = document.getElementById('fish-prog-bar');
+const circleArena = document.getElementById('circle-arena');
+const targetRingEl = document.getElementById('target-ring');
+const shrinkRingEl = document.getElementById('shrink-ring');
 
 function resetFishing() {
-  fishState = 'idle'; isHoldingReel = false; clearTimeout(biteTimer);
-  fishPanel.style.display = 'none'; fishBarWrap.style.display = 'none'; fishProgWrap.style.display = 'none';
+  fishState = 'idle'; clearTimeout(biteTimer);
+  fishPanel.style.display = 'none'; circleArena.style.display = 'none';
 }
 
 function startFishing(isIce) {
   fishState = 'casting';
-  fishPanel.style.display = 'flex'; fishBarWrap.style.display = 'none'; fishProgWrap.style.display = 'none';
+  fishPanel.style.display = 'flex'; circleArena.style.display = 'none';
   fishGuide.style.color = '#0277bd';
   fishGuide.textContent = isIce ? '❄️ 얼음 구멍에 찌를 넣었습니다...' : '🎣 찌를 던졌습니다... 입질을 기다리는 중!';
   biteTimer = setTimeout(() => {
@@ -492,19 +513,40 @@ function startFishing(isIce) {
       acc += pool.at(i).chance;
       if (r <= acc) { targetFish = pool.at(i); break; }
     }
-    const finalZone = Math.min(55, targetFish.zone + rod.zoneBonus);
-    zoneStart = 30; zoneDir = 1; pinPos = 35; pinVel = 0; reelProg = 35;
-    fishZoneEl.style.width = finalZone + '%';
-    targetFish._curZone = finalZone;
-    fishBarWrap.style.display = 'block'; fishProgWrap.style.display = 'block';
+    const bonusSpan = rod.ringBonus * 0.4;
+    targetMin = Math.max(10, 22 - bonusSpan);
+    targetMax = Math.min(48, 40 + bonusSpan);
+    const outerPx = targetMax * 2;
+    const borderPx = Math.max(8, (targetMax - targetMin));
+    targetRingEl.style.width = outerPx + 'px';
+    targetRingEl.style.height = outerPx + 'px';
+    targetRingEl.style.borderWidth = borderPx + 'px';
+
+    ringRadius = 52; ringDir = -1;
+    circleArena.style.display = 'flex';
     fishGuide.style.color = '#2e7d32';
-    fishGuide.textContent = '🔥 버튼을 [꾹 누르고] 떼어서 초록 구역을 따라가세요!';
-  }, 1200 + Math.random() * 1200);
+    fishGuide.textContent = '🔥 빨간 원이 초록 고리에 닿을 때 [낚아채기!] 터치!';
+  }, 1100 + Math.random() * 1000);
+}
+
+function tryHookCircleFish() {
+  if (fishState !== 'reeling') return;
+  if (ringRadius >= targetMin - 4 && ringRadius <= targetMax + 4) {
+    const caught = targetFish;
+    resetFishing();
+    caught.caught++; stats.totalFish++;
+    fishCount++; fishValue += caught.price;
+    playTone(1046, 0.25, 0.08); updateHUD(); saveGame();
+    toast('🎉 나이스 타이밍! ' + caught.name + ' (+' + caught.price + 'G 가치) 낚음!');
+  } else {
+    playTone(300, 0.15, 0.06);
+    toast('⚠️ 타이밍이 살짝 빗나갔어요! 다시 초록 고리를 노려보세요!');
+  }
 }
 const btnInt = document.getElementById('btn-interact');
 btnInt.addEventListener('touchstart', e => {
   e.preventDefault(); startAudio();
-  if (fishState === 'reeling') { isHoldingReel = true; return; }
+  if (fishState === 'reeling') { tryHookCircleFish(); return; }
   if (fishState === 'casting') { resetFishing(); toast('🎣 찌를 거두었습니다.'); return; }
   if (Math.hypot(player.x + 175, player.y + 80) < 45) {
     document.getElementById('letter-modal').style.display = 'flex';
@@ -525,11 +567,47 @@ btnInt.addEventListener('touchstart', e => {
     toast('❤️ ' + dName + '가 꼬리를 흔들며 애교를 부립니다!');
   }
 });
-btnInt.addEventListener('touchend', e => { e.preventDefault(); isHoldingReel = false; });
-btnInt.addEventListener('touchcancel', e => { isHoldingReel = false; });
-btnInt.addEventListener('mousedown', () => { if (fishState === 'reeling') isHoldingReel = true; });
-btnInt.addEventListener('mouseup', () => { isHoldingReel = false; });
+btnInt.addEventListener('mousedown', () => {
+  startAudio();
+  if (fishState === 'reeling') tryHookCircleFish();
+});
 
+document.getElementById('btn-dig').onclick = () => {
+  startAudio();
+  if (digCooldown > 0) { toast('🐾 강아지가 코를 킁킁거리며 다음 보물을 찾는 중! (' + Math.ceil(digCooldown) + '초)'); return; }
+  digCooldown = 8;
+  dog.z = 28; stats.digCount++;
+  const treasures = new Array(
+    { name: '🦴 황금 뼈다귀', val: 80 },
+    { name: '💎 반짝이는 사파이어', val: 160 },
+    { name: '👑 고대 왕실 티아라', val: 300 }
+  );
+  const pick = treasures.at(Math.floor(Math.random() * treasures.length));
+  const earned = Math.round(pick.val * getTotalMultiplier());
+  gold += earned; playTone(1046, 0.25, 0.08);
+  updateHUD(); saveGame();
+  toast('🐶 멍멍! 땅을 파서 [' + pick.name + '] 발견! +' + earned + 'G!');
+};
+
+function spawnFireworkBurst(bx, by) {
+  const colors = ['#ff4081', '#ffd740', '#40c4ff', '#69f0ae', '#ea80fc', '#ff6e40'];
+  const c = colors.at(Math.floor(Math.random() * colors.length));
+  for (let i = 0; i < 24; i++) {
+    const ang = (Math.PI * 2 * i) / 24;
+    const spd = 2.2 + Math.random() * 2.5;
+    fireworks.push({ x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1.0, color: c });
+  }
+  playTone(1174, 0.2, 0.05);
+}
+
+document.getElementById('btn-firework').onclick = () => {
+  startAudio();
+  fireworkMode = true;
+  fireworkTimer = 10;
+  spawnFireworkBurst(W * 0.3, H * 0.28);
+  spawnFireworkBurst(W * 0.7, H * 0.25);
+  toast('🎆 밤하늘 하트 & 별 불꽃놀이 파티 시작!');
+};
 const dogModal = document.getElementById('dog-modal');
 const decoModal = document.getElementById('deco-modal');
 const cookModal = document.getElementById('cook-modal');
@@ -539,6 +617,114 @@ const rebirthModal = document.getElementById('rebirth-modal');
 const backupModal = document.getElementById('backup-modal');
 const letterModal = document.getElementById('letter-modal');
 
+function makeActionCard(titleText, subText, btnText, btnColor, onClickFn) {
+  const card = document.createElement('div');
+  card.className = 'list-card';
+  const info = document.createElement('div');
+  const tDiv = document.createElement('div');
+  tDiv.style.fontWeight = '900'; tDiv.style.fontSize = '13px'; tDiv.textContent = titleText;
+  const sDiv = document.createElement('div');
+  sDiv.style.fontSize = '11px'; sDiv.style.color = '#666'; sDiv.style.marginTop = '2px'; sDiv.textContent = subText;
+  info.appendChild(tDiv); info.appendChild(sDiv);
+  card.appendChild(info);
+
+  const btn = document.createElement('button');
+  btn.className = 'act-small-btn';
+  btn.style.background = btnColor;
+  btn.textContent = btnText;
+  btn.addEventListener('click', (e) => { e.stopPropagation(); onClickFn(); });
+  card.appendChild(btn);
+  return card;
+}
+
+function renderDecoModal() {
+  const list = document.getElementById('deco-list');
+  list.innerHTML = '';
+
+  const t1 = document.createElement('div'); t1.className = 'sec-title'; t1.textContent = '🎣 낚싯대 등급 업그레이드';
+  list.appendChild(t1);
+  const curRod = RODS.at(rodIdx);
+  const nextRod = RODS.at(rodIdx + 1);
+  list.appendChild(makeActionCard(
+    '현재: ' + curRod.name,
+    '초록 고리 확대 +' + curRod.ringBonus + '% · 희귀확률 +' + Math.round(curRod.rareBonus * 100) + '%',
+    nextRod ? '강화 (' + nextRod.cost + 'G)' : 'MAX 등급',
+    nextRod ? '#00897b' : '#90a4ae',
+    () => {
+      if (!nextRod) { toast('이미 최고 등급 다이아몬드 낚싯대입니다!'); return; }
+      if (gold < nextRod.cost) { toast('💰 골드가 부족합니다! (' + nextRod.cost + 'G 필요)'); return; }
+      gold -= nextRod.cost; rodIdx++; playTone(1046, 0.25, 0.08);
+      updateHUD(); renderDecoModal(); saveGame();
+      toast('✨ ' + nextRod.name + ' 강화 완료!');
+    }
+  ));
+
+  const t2 = document.createElement('div'); t2.className = 'sec-title'; t2.textContent = '🐾 강아지 액세서리 옷장';
+  list.appendChild(t2);
+  ACCS.forEach((a, i) => {
+    const isEq = (accIdx === i); const isOwn = ownedAccs.at(i);
+    list.appendChild(makeActionCard(
+      a.name,
+      '수익 보너스 +' + Math.round(a.bonus * 100) + '%',
+      isEq ? '착용 중' : (isOwn ? '착용하기' : a.cost + 'G'),
+      isEq ? '#ff7043' : '#00897b',
+      () => {
+        if (!isOwn) {
+          if (gold < a.cost) { toast('💰 골드가 부족합니다! (' + a.cost + 'G 필요)'); return; }
+          gold -= a.cost; ownedAccs[i] = true;
+        }
+        accIdx = i; playTone(987, 0.2, 0.07);
+        updateHUD(); renderDecoModal(); saveGame();
+        toast('🎀 [' + a.name + '] 착용 완료!');
+      }
+    ));
+  });
+
+  const t3 = document.createElement('div'); t3.className = 'sec-title'; t3.textContent = '👕 캐릭터 의상 옷장';
+  list.appendChild(t3);
+  OUTFITS.forEach((o, i) => {
+    const isEq = (outfitIdx === i); const isOwn = ownedOutfits.at(i);
+    list.appendChild(makeActionCard(
+      o.name,
+      '수익 보너스 +' + Math.round(o.bonus * 100) + '%',
+      isEq ? '착용 중' : (isOwn ? '갈아입기' : o.cost + 'G'),
+      isEq ? '#ab47bc' : '#00897b',
+      () => {
+        if (!isOwn) {
+          if (gold < o.cost) { toast('💰 골드가 부족합니다! (' + o.cost + 'G 필요)'); return; }
+          gold -= o.cost; ownedOutfits[i] = true;
+        }
+        outfitIdx = i; playTone(987, 0.2, 0.07);
+        updateHUD(); renderDecoModal(); saveGame();
+        toast('👗 [' + o.name + '] 착용 완료!');
+      }
+    ));
+  });
+
+  const t4 = document.createElement('div'); t4.className = 'sec-title'; t4.textContent = '🏠 카페 바닥 인테리어 테마';
+  list.appendChild(t4);
+  THEMES.forEach((t, i) => {
+    const isEq = (themeIdx === i); const isOwn = ownedThemes.at(i);
+    list.appendChild(makeActionCard(
+      t.name,
+      '수익 보너스 +' + Math.round(t.bonus * 100) + '%',
+      isEq ? '적용 중' : (isOwn ? '적용하기' : t.cost + 'G'),
+      isEq ? '#ec407a' : '#00897b',
+      () => {
+        if (!isOwn) {
+          if (gold < t.cost) { toast('💰 골드가 부족합니다! (' + t.cost + 'G 필요)'); return; }
+          gold -= t.cost; ownedThemes[i] = true;
+        }
+        themeIdx = i; playTone(987, 0.2, 0.07);
+        updateHUD(); renderDecoModal(); saveGame();
+        toast('🌸 [' + t.name + '] 인테리어 적용!');
+      }
+    ));
+  });
+}
+
+document.getElementById('btn-open-deco').onclick = () => { renderDecoModal(); decoModal.style.display = 'flex'; };
+document.getElementById('btn-close-deco').onclick = () => decoModal.style.display = 'none';
 function renderDogModal() {
   const list = document.getElementById('dog-list');
   list.innerHTML = '';
@@ -584,83 +770,26 @@ document.getElementById('btn-adopt-dog').onclick = () => {
   toast('🎊 새 가족 [' + ALL_DOGS.at(pickIdx).name + '] 입양 성공!');
 };
 
-function renderDecoModal() {
-  const list = document.getElementById('deco-list');
-  list.innerHTML = '<div class="sec-title">🎣 낚싯대 등급 업그레이드</div>';
-  const curRod = RODS.at(rodIdx);
-  const nextRod = RODS.at(rodIdx + 1);
-  const rodCard = document.createElement('div');
-  rodCard.className = 'list-card';
-  rodCard.innerHTML = '<div><div style="font-weight:900;font-size:13px;">현재: ' + curRod.name + '</div><div style="font-size:11px;color:#666;">게이지 폭 +' + curRod.zoneBonus + '% · 희귀확률 +' + Math.round(curRod.rareBonus * 100) + '%</div></div>' +
-    (nextRod ? '<button class="act-small-btn" id="btn-up-rod">강화 (' + nextRod.cost + 'G)</button>' : '<span style="color:#2e7d32;font-weight:800;font-size:12px;">MAX 등급</span>');
-  list.appendChild(rodCard);
-  if (nextRod) {
-    rodCard.querySelector('#btn-up-rod').onclick = () => {
-      if (gold < nextRod.cost) { toast('💰 골드가 부족합니다!'); return; }
-      gold -= nextRod.cost; rodIdx++; updateHUD(); renderDecoModal(); saveGame();
-      toast('✨ ' + nextRod.name + ' 장착 완료!');
-    };
-  }
-
-  list.innerHTML += '<div class="sec-title">🐾 강아지 액세서리 옷장</div>';
-  ACCS.forEach((a, i) => {
-    const c = document.createElement('div'); c.className = 'list-card';
-    const isEq = (accIdx === i); const isOwn = ownedAccs.at(i);
-    c.innerHTML = '<div><div style="font-weight:900;font-size:13px;">' + a.name + '</div><div style="font-size:11px;color:#666;">수익 보너스 +' + Math.round(a.bonus * 100) + '%</div></div>' +
-      '<button class="act-small-btn" style="background:' + (isEq ? '#ff7043' : '#00897b') + '">' + (isEq ? '착용 중' : (isOwn ? '착용하기' : a.cost + 'G')) + '</button>';
-    c.querySelector('button').onclick = () => {
-      if (!isOwn) {
-        if (gold < a.cost) { toast('💰 골드가 부족합니다!'); return; }
-        gold -= a.cost; ownedAccs[i] = true;
-      }
-      accIdx = i; updateHUD(); renderDecoModal(); saveGame();
-      toast('🎀 [' + a.name + '] 착용 완료!');
-    };
-    list.appendChild(c);
-  });
-
-  list.innerHTML += '<div class="sec-title">🏠 카페 바닥 인테리어 테마</div>';
-  THEMES.forEach((t, i) => {
-    const c = document.createElement('div'); c.className = 'list-card';
-    const isEq = (themeIdx === i); const isOwn = ownedThemes.at(i);
-    c.innerHTML = '<div><div style="font-weight:900;font-size:13px;">' + t.name + '</div><div style="font-size:11px;color:#666;">수익 보너스 +' + Math.round(t.bonus * 100) + '%</div></div>' +
-      '<button class="act-small-btn" style="background:' + (isEq ? '#ec407a' : '#00897b') + '">' + (isEq ? '적용 중' : (isOwn ? '적용하기' : t.cost + 'G')) + '</button>';
-    c.querySelector('button').onclick = () => {
-      if (!isOwn) {
-        if (gold < t.cost) { toast('💰 골드가 부족합니다!'); return; }
-        gold -= t.cost; ownedThemes[i] = true;
-      }
-      themeIdx = i; updateHUD(); renderDecoModal(); saveGame();
-      toast('🌸 [' + t.name + '] 인테리어 적용!');
-    };
-    list.appendChild(c);
-  });
-}
-document.getElementById('btn-open-deco').onclick = () => { renderDecoModal(); decoModal.style.display = 'flex'; };
-document.getElementById('btn-close-deco').onclick = () => decoModal.style.display = 'none';
-
 function renderCookModal() {
   const list = document.getElementById('cook-list');
   list.innerHTML = '';
   FISH_TYPES.forEach(f => {
-    const card = document.createElement('div'); card.className = 'list-card';
     const areaTag = f.ice ? '❄️설산' : '🏝️해변';
     const status = f.caught > 0 ? areaTag + ' · 누적 ' + f.caught + '마리' : areaTag + ' · 미발견';
-    const btnHtml = f.cooked
-      ? '<span style="color:#2e7d32;font-weight:800;font-size:12px;">✅ 개발완료 (+' + Math.round(f.menuBonus * 100) + '%)</span>'
-      : '<button class="act-small-btn">요리 개발 (' + f.menuCost + 'G)</button>';
-    card.innerHTML = '<div><div style="font-weight:900;font-size:13px;">' + f.name + ' → ' + f.menu + '</div><div style="font-size:11px;color:#666;margin-top:2px;">' + status + ' · 영구 수익 +' + Math.round(f.menuBonus * 100) + '%</div></div>' + btnHtml;
-    const btn = card.querySelector('button');
-    if (btn) {
-      btn.onclick = () => {
+    list.appendChild(makeActionCard(
+      f.name + ' → ' + f.menu,
+      status + ' · 영구 수익 +' + Math.round(f.menuBonus * 100) + '%',
+      f.cooked ? '✅ 개발완료' : '요리 (' + f.menuCost + 'G)',
+      f.cooked ? '#2e7d32' : '#00897b',
+      () => {
+        if (f.cooked) return;
         if (f.caught <= 0) { toast('🎣 먼저 해당 물고기를 1마리 이상 낚아야 해요!'); return; }
         if (gold < f.menuCost) { toast('💰 골드가 부족합니다! (' + f.menuCost + 'G 필요)'); return; }
         gold -= f.menuCost; f.cooked = true;
         playTone(987, 0.3, 0.08); updateHUD(); renderCookModal(); saveGame();
         toast('🍽️ 시그니처 메뉴 [' + f.menu + '] 개발 완료!');
-      };
-    }
-    list.appendChild(card);
+      }
+    ));
   });
 }
 
@@ -671,22 +800,20 @@ function renderQuestModal() {
   const list = document.getElementById('quest-list');
   list.innerHTML = '';
   QUESTS.forEach((q, i) => {
-    const card = document.createElement('div'); card.className = 'list-card';
     const done = q.req(); const claimed = claimedQuests.at(i);
-    const btnHtml = claimed
-      ? '<span style="color:#2e7d32;font-weight:800;font-size:12px;">🏆 달성완료 (+' + Math.round(q.bonus * 100) + '%)</span>'
-      : '<button class="act-small-btn" style="background:' + (done ? '#ff7043' : '#90a4ae') + '">' + (done ? '보상 받기' : q.prog()) + '</button>';
-    card.innerHTML = '<div><div style="font-weight:900;font-size:13px;">' + q.title + '</div><div style="font-size:11px;color:#666;margin-top:2px;">' + q.desc + ' · 영구 +' + Math.round(q.bonus * 100) + '%</div></div>' + btnHtml;
-    const btn = card.querySelector('button');
-    if (btn) {
-      btn.onclick = () => {
+    list.appendChild(makeActionCard(
+      q.title,
+      q.desc + ' · 영구 +' + Math.round(q.bonus * 100) + '%',
+      claimed ? '🏆 달성완료' : (done ? '보상 받기' : q.prog()),
+      claimed ? '#2e7d32' : (done ? '#ff7043' : '#90a4ae'),
+      () => {
+        if (claimed) return;
         if (!done) { toast('아직 미션 조건을 달성하지 못했어요! (' + q.prog() + ')'); return; }
         claimedQuests[i] = true; playTone(1046, 0.35, 0.09);
         updateHUD(); renderQuestModal(); saveGame();
         toast('🏆 업적 달성! 영구 수익 배수 +' + Math.round(q.bonus * 100) + '% 획득!');
-      };
-    }
-    list.appendChild(card);
+      }
+    ));
   });
 }
 
@@ -704,9 +831,7 @@ document.getElementById('btn-auto-build').onclick = () => {
   if (builtAny > 0) {
     playTone(1046, 0.3, 0.08); updateHUD(); saveGame();
     toast('⚡ 총 ' + builtAny + '개 시설이 한 번에 건설되었습니다!');
-  } else {
-    toast('건설 가능한 시설이 없거나 골드가 부족합니다!');
-  }
+  } else { toast('건설 가능한 시설이 없거나 골드가 부족합니다!'); }
 };
 
 document.getElementById('btn-hire-fisher').onclick = () => {
@@ -740,6 +865,26 @@ document.getElementById('btn-open-backup').onclick = () => { backupModal.style.d
 document.getElementById('btn-close-backup').onclick = () => backupModal.style.display = 'none';
 document.getElementById('btn-close-letter').onclick = () => letterModal.style.display = 'none';
 
+document.getElementById('btn-edit-letter').onclick = () => {
+  const nextTxt = prompt('비밀 우체통 편지 내용을 자유롭게 적어주세요:', customLetterText);
+  if (nextTxt !== null && nextTxt.trim() !== '') {
+    customLetterText = nextTxt.trim();
+    document.getElementById('letter-body').textContent = customLetterText;
+    saveGame();
+    toast('💌 비밀 편지 내용이 저장되었습니다!');
+  }
+};
+
+document.getElementById('btn-edit-title').onclick = () => {
+  const nextSign = prompt('카페 간판 이름을 입력해주세요:', cafeSignText);
+  if (nextSign !== null && nextSign.trim() !== '') {
+    cafeSignText = nextSign.trim();
+    document.getElementById('title-main-text').textContent = cafeSignText;
+    saveGame();
+    toast('✨ 카페 간판 이름이 변경되었습니다!');
+  }
+};
+
 document.getElementById('btn-export-save').onclick = () => {
   const code = btoa(encodeURIComponent(getSavePayload()));
   prompt('아래 백업 코드를 전체 복사해 두세요:', code);
@@ -761,6 +906,7 @@ const joyStick = document.getElementById('joystick-stick');
 
 canvas.addEventListener('touchstart', e => {
   startAudio();
+  if (fishState === 'reeling') { tryHookCircleFish(); return; }
   const t = e.changedTouches.item(0);
   if (joyId === null) {
     joyId = t.identifier; joyOx = t.clientX; joyOy = t.clientY;
@@ -843,7 +989,6 @@ function drawRealisticChar(sx, sy, z, walk, dir, shirtColor) {
   ctx.beginPath(); ctx.arc(sx - 5 + eyeOff, py - 57, 0.8, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(sx + 4 + eyeOff, py - 57, 0.8, 0, Math.PI * 2); ctx.fill();
 }
-
 function drawRealisticDog(sx, sy, z, b, time, dir, accId) {
   ctx.fillStyle = 'rgba(0,0,0,0.2)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, b.size * 0.9, 6, 0, 0, Math.PI * 2); ctx.fill();
@@ -922,6 +1067,7 @@ function drawRealisticDog(sx, sy, z, b, time, dir, accId) {
     ctx.fillRect(hx + dir * (b.size * 0.05) - 4, hy - 5, 10, 4);
   }
 }
+
 function drawCustomer(sx, sy, c) {
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
@@ -961,7 +1107,6 @@ function drawStaff(sx, sy, color, label) {
   ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, sx, sy - 52);
 }
-
 let lastTime = 0, saveTimer = 0;
 function loop(time) {
   requestAnimationFrame(loop);
@@ -970,6 +1115,13 @@ function loop(time) {
 
   saveTimer += dt;
   if (saveTimer > 5) { saveTimer = 0; saveGame(); }
+  if (digCooldown > 0) digCooldown = Math.max(0, digCooldown - dt);
+
+  if (fireworkMode) {
+    fireworkTimer -= dt;
+    if (Math.random() < 0.08) spawnFireworkBurst(W * (0.2 + Math.random() * 0.6), H * (0.15 + Math.random() * 0.3));
+    if (fireworkTimer <= 0) fireworkMode = false;
+  }
 
   weatherTimer += dt;
   if (weatherTimer > 22) {
@@ -982,7 +1134,6 @@ function loop(time) {
   const inSnowZone = (player.y < -260);
   document.getElementById('zone-badge').textContent = inSnowZone ? '🏔️ 설산 온천 캠핑장' : '🏝️ 해변 카페';
 
-  // 설산 노천 온천 자동 힐링 수익
   const hasHotSpring = pads.some(p => p.type === 'hotspring' && p.built);
   if (hasHotSpring) {
     hotSpringTimer += dt;
@@ -1025,6 +1176,7 @@ function loop(time) {
       gold += earned; fishCount = 0; fishValue = 0; updateHUD();
     }
   }
+
   const bridgeBuilt = pads.some(p => p.type === 'bridge' && p.built);
   if (Math.hypot(joyX, joyY) > 0.05 && fishState === 'idle') {
     const nx = player.x + joyX * 3.6;
@@ -1053,7 +1205,7 @@ function loop(time) {
   if (dog.z > 0) dog.z = Math.max(0, dog.z - 1.2);
 
   if (fishState === 'casting') btnInt.innerHTML = '⏳<br>거두기';
-  else if (fishState === 'reeling') btnInt.innerHTML = isHoldingReel ? '🔥<br>감는 중!' : '🎣<br>꾹 누르기!';
+  else if (fishState === 'reeling') btnInt.innerHTML = '🔥<br>낚아채기!';
   else if (Math.hypot(player.x + 175, player.y + 80) < 45) btnInt.innerHTML = '💌<br>편지 읽기';
   else if (Math.hypot(player.x + 155, player.y - 120) < 45) btnInt.innerHTML = '🎵<br>거리 공연';
   else if (player.y > 260) btnInt.innerHTML = '🎣<br>해변 낚시';
@@ -1061,36 +1213,12 @@ function loop(time) {
   else btnInt.innerHTML = '🐾<br>쓰다듬기';
 
   if (fishState === 'reeling') {
-    const zWidth = targetFish._curZone || targetFish.zone;
-    zoneStart += zoneDir * targetFish.moveSpd;
-    if (zoneStart <= 5 || zoneStart + zWidth >= 95) zoneDir *= -1;
-    if (Math.random() < 0.02) zoneDir *= -1;
-
-    pinVel += isHoldingReel ? 0.55 : -0.48;
-    pinVel *= 0.86;
-    pinPos = Math.max(0, Math.min(96, pinPos + pinVel));
-
-    const inZone = (pinPos + 4 >= zoneStart && pinPos <= zoneStart + zWidth);
-    reelProg += inZone ? 0.85 : -0.45;
-
-    fishZoneEl.style.left = zoneStart + '%';
-    fishPinEl.style.left = pinPos + '%';
-    fishProgBar.style.width = Math.max(0, Math.min(100, reelProg)) + '%';
-
-    if (reelProg >= 100) {
-      const caught = targetFish;
-      resetFishing();
-      caught.caught++; stats.totalFish++;
-      fishCount++; fishValue += caught.price;
-      playTone(1046, 0.25, 0.08); updateHUD(); saveGame();
-      toast('🎉 대성공! ' + caught.name + ' (+' + caught.price + 'G 가치) 낚음!');
-    } else if (reelProg <= 0) {
-      const lost = targetFish;
-      resetFishing();
-      toast('💨 앗, ' + lost.name + '가 줄을 끊고 도망갔어요!');
-    }
+    ringRadius += ringDir * targetFish.spd;
+    if (ringRadius <= 10) { ringRadius = 10; ringDir = 1; }
+    else if (ringRadius >= 52) { ringRadius = 52; ringDir = -1; }
+    shrinkRingEl.style.width = (ringRadius * 2) + 'px';
+    shrinkRingEl.style.height = (ringRadius * 2) + 'px';
   }
-
   if (Math.hypot(player.x, player.y + 50) < 38 && fishCount > 0) {
     const mult = getTotalMultiplier();
     const earned = Math.round(fishValue * mult);
@@ -1142,27 +1270,26 @@ function loop(time) {
       if (c.y > 180) customers.splice(i, 1);
     }
   }
+
   const camX = W * 0.5 - player.x;
   const camY = H * 0.52 - player.y;
 
-  ctx.fillStyle = w.sky; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = fireworkMode ? '#1a237e' : w.sky;
+  ctx.fillRect(0, 0, W, H);
   drawMountain(camX - 180, camY - 520, 160, 220);
   drawMountain(camX + 20, camY - 540, 210, 280);
   drawMountain(camX + 210, camY - 510, 150, 200);
 
-  // 설산 온천 캠핑장 고지대
   ctx.fillStyle = '#eceff1';
   ctx.beginPath(); ctx.ellipse(camX, camY - 440, 240, 170, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.ellipse(camX, camY - 445, 215, 145, 0, 0, Math.PI * 2); ctx.fill();
 
-  // 설산 얼음 빙어 낚시터 (110, -420)
   ctx.fillStyle = '#81d4fa';
   ctx.beginPath(); ctx.ellipse(camX + 110, camY - 420, 46, 30, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#01579b'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('❄️ 빙어 얼음낚시', camX + 110, camY - 416);
 
-  // 바다 & 해변 섬
   ctx.fillStyle = '#29b6f6'; ctx.fillRect(0, camY + 180, W, H);
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
   for (let wx = -300; wx <= 300; wx += 90) {
@@ -1194,7 +1321,6 @@ function loop(time) {
   ctx.fillStyle = '#8d6e63';
   ctx.fillRect(camX - 32, camY + 230, 64, 160);
 
-  // 인테리어 테마가 반영된 카페 데크
   const curTheme = THEMES.at(themeIdx);
   ctx.fillStyle = curTheme.deck;
   ctx.beginPath(); ctx.roundRect(camX - 215, camY - 150, 430, 240, 16); ctx.fill();
@@ -1203,11 +1329,10 @@ function loop(time) {
   ctx.fillStyle = '#4e342e';
   ctx.beginPath(); ctx.roundRect(camX - 85, camY - 205, 170, 30, 8); ctx.fill();
   ctx.fillStyle = '#ffe082'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('🐾 HYUIN PUPPY CAFE', camX, camY - 185);
+  ctx.fillText(cafeSignText, camX, camY - 185);
 
   ctx.fillStyle = '#6d4c41';
   ctx.beginPath(); ctx.roundRect(camX - 90, camY - 135, 180, 34, 6); ctx.fill();
-
   ctx.fillStyle = '#5d4037'; ctx.fillRect(camX - 177, camY - 95, 4, 22);
   ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.roundRect(camX - 186, camY - 110, 22, 16, 4); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif';
@@ -1259,7 +1384,7 @@ function loop(time) {
 
   customers.forEach(c => drawCustomer(camX + c.x, camY + c.y, c));
   drawRealisticDog(camX + dog.x, camY + dog.y, dog.z, ALL_DOGS.at(dogIdx), time, dog.dir, ACCS.at(accIdx).id);
-  drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, outfitColor);
+  drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, OUTFITS.at(outfitIdx).color);
 
   if (fishState !== 'idle') {
     const px = camX + player.x, py = camY + player.y - 35;
@@ -1279,6 +1404,17 @@ function loop(time) {
     });
   }
   ctx.fillStyle = w.tint; ctx.fillRect(0, 0, W, H);
+
+  for (let i = fireworks.length - 1; i >= 0; i--) {
+    const fw = fireworks.at(i);
+    fw.x += fw.vx; fw.y += fw.vy; fw.vy += 0.04; fw.life -= 0.018;
+    if (fw.life <= 0) { fireworks.splice(i, 1); continue; }
+    ctx.globalAlpha = fw.life;
+    ctx.fillStyle = fw.color;
+    ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('❤️', fw.x, fw.y);
+    ctx.globalAlpha = 1;
+  }
 }
 
 updateHUD();

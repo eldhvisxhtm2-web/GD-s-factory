@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HYUIN PUPPY CAFE 7.0 - 최종 선물용 완성판</title>
+<title>HYUIN PUPPY CAFE 8.0 - 3D 힐링 리마스터</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-  body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; background: #6ec6ff; touch-action: none; }
+  body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; background: #4fc3f7; touch-action: none; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
-  #title-screen { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110,198,255,0.94), rgba(255,248,225,0.97)); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 50; text-align: center; padding: 20px; }
-  .title-badge { background: #fff; color: #ff7043; padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 10px; }
-  .title-main { font-size: 28px; font-weight: 900; color: #4e342e; text-shadow: 0 2px 0 #fff; margin-bottom: 8px; }
+  #title-screen { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(79,195,247,0.92), rgba(255,248,225,0.97)); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 50; text-align: center; padding: 20px; }
+  .title-badge { background: #fff; color: #ff7043; padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); margin-bottom: 10px; }
+  .title-main { font-size: 28px; font-weight: 900; color: #4e342e; text-shadow: 0 3px 0 #fff; margin-bottom: 8px; }
   .title-sub { font-size: 14px; color: #6d4c41; margin-bottom: 24px; line-height: 1.5; }
   .start-btn { background: linear-gradient(135deg, #ff7043, #ffca28); color: #fff; border: none; padding: 15px 36px; border-radius: 30px; font-size: 18px; font-weight: 900; box-shadow: 0 8px 20px rgba(255,112,67,0.4); }
   #hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 10; pointer-events: none; gap: 6px; }
   .left-hud { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; pointer-events: auto; }
-  .stats-box { background: rgba(255,255,255,0.95); padding: 7px 11px; border-radius: 15px; display: flex; flex-direction: column; gap: 3px; font-weight: 800; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .stats-box { background: rgba(255,255,255,0.95); padding: 7px 11px; border-radius: 15px; display: flex; flex-direction: column; gap: 3px; font-weight: 800; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
   .stat-row { display: flex; gap: 8px; align-items: center; }
   .mini-badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
   #weather-badge, #zone-badge { background: rgba(0,0,0,0.55); color: #fff; padding: 4px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
   #zone-badge { background: rgba(2, 136, 209, 0.85); }
 
   .top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; pointer-events: auto; }
-  .btn-top { background: #ff8a65; color: #fff; border: none; padding: 6px 8px; border-radius: 10px; font-weight: 800; font-size: 11px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); text-align: center; }
+  .btn-top { background: #ff8a65; color: #fff; border: none; padding: 6px 8px; border-radius: 10px; font-weight: 800; font-size: 11px; box-shadow: 0 3px 8px rgba(0,0,0,0.22); text-align: center; }
   .btn-staff { background: linear-gradient(135deg, #26a69a, #00897b); }
   .btn-cook { background: linear-gradient(135deg, #ffa726, #fb8c00); }
   .btn-rebirth { background: linear-gradient(135deg, #ab47bc, #7b1fa2); }
@@ -40,7 +40,7 @@
   #shrink-ring { width: 105px; height: 105px; border-radius: 50%; border: 4px solid #ff1744; position: absolute; }
 
   #controls-right { position: absolute; bottom: 24px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 10; }
-  .action-btn { width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,0.35); color: #fff; font-weight: 900; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .action-btn { width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,0.35); color: #fff; font-weight: 900; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
   #btn-interact { width: 84px; height: 84px; background: rgba(255,167,38,0.96); font-size: 13px; }
   #btn-dig { background: rgba(141, 110, 99, 0.9); }
 
@@ -65,10 +65,10 @@
 <body>
 <canvas id="game"></canvas>
 <div id="title-screen">
-  <div class="title-badge">🐾 SPECIAL GIFT EDITION 7.0</div>
+  <div class="title-badge">🐾 3D HEALING REMASTER 8.0</div>
   <div class="title-main" id="title-main-text">HYUIN PUPPY CAFE</div>
-  <div class="title-sub" id="title-sub-text">귀여운 강아지들과 함께하는 힐링 아일랜드!<br>설산 온천과 보물찾기, 불꽃놀이 파티까지 즐겨보세요.</div>
-  <button class="start-btn" id="btn-start-game">☕ 카페 문 열기</button>
+  <div class="title-sub" id="title-sub-text">어종 60종 도감과 입체 3D 힐링 아일랜드!<br>설산 온천과 강아지들과 함께 여유로운 시간을 보내세요 ❤️</div>
+  <button class="start-btn" id="btn-start-game">☕ 3D 힐링 섬 입장</button>
 </div>
 
 <div id="hud-top">
@@ -79,7 +79,7 @@
         <div>🐟 <span id="ui-fish">0</span> (<span id="ui-fval">0</span>G)</div>
       </div>
       <div class="stat-row">
-        <div>👑 환생 <span id="ui-rebirth">0</span> (x<span id="ui-mult">1.1</span>)</div>
+        <div>👑 환생 <span id="ui-rebirth">0</span> (x<span id="ui-mult">1.0</span>)</div>
       </div>
     </div>
     <div class="mini-badges">
@@ -90,7 +90,7 @@
   <div class="top-btns">
     <button class="btn-top" id="btn-open-dogs">🐕 강아지 (<span id="ui-dogcnt">1/10</span>)</button>
     <button class="btn-top btn-deco" id="btn-open-deco">👗 꾸미기·장비</button>
-    <button class="btn-top btn-cook" id="btn-open-cook">📖 도감·요리</button>
+    <button class="btn-top btn-cook" id="btn-open-cook">📖 어종(<span id="ui-fishcnt">0/60</span>)</button>
     <button class="btn-top btn-quest" id="btn-open-quest">🏆 업적·미션</button>
     <button class="btn-top btn-staff" id="btn-open-staff">🧑‍🍳 알바·자동화</button>
     <button class="btn-top btn-rebirth" id="btn-open-rebirth">👑 환생하기</button>
@@ -118,7 +118,7 @@
 <div class="modal-bg" id="dog-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
-      <span>🐕 세계 강아지 도감 (총 30종)</span>
+      <span>🐕 세계 강아지 도감 (마리당 +2%)</span>
       <button id="btn-close-dogs" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
     <button class="gacha-btn" id="btn-adopt-dog">🎁 새 강아지 입양 뽑기 (<span id="adopt-cost">80</span>G)</button>
@@ -139,7 +139,7 @@
 <div class="modal-bg" id="cook-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
-      <span>📖 어종 도감(8종) & 시그니처 메뉴</span>
+      <span>📖 세계 어종 도감 (총 60종) & 요리</span>
       <button id="btn-close-cook" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
     <div class="scroll-area" id="cook-list"></div>
@@ -172,7 +172,7 @@
     <div class="list-card">
       <div>
         <div style="font-weight:900; font-size:14px;">🐶 바리스타 리트리버 (Lv.<span id="lv-barista">0</span>)</div>
-        <div style="font-size:12px; color:#555;">자동으로 물고기를 판매하고 카페 팁을 올립니다!</div>
+        <div style="font-size:12px; color:#555;">자동으로 물고기를 판매하고 팁(+1%)을 올립니다!</div>
       </div>
       <button class="act-small-btn" id="btn-hire-barista">고용 (<span id="cost-barista">150</span>G)</button>
     </div>
@@ -187,7 +187,7 @@
     </div>
     <p style="font-size:14px; color:#444; line-height:1.5; margin: 14px 0;">
       목표 골드를 달성하면 새로운 지점을 오픈합니다!<br>
-      • <b>영구 수익 배수 +0.5배 증가</b><br>
+      • <b>영구 수익 배수 +10% (0.1배) 증가</b><br>
       • <b>전 세계 희귀 견종 2종씩 추가 해금 (최대 30종)!</b>
     </p>
     <button class="gacha-btn" id="btn-do-rebirth" style="background:linear-gradient(135deg,#ab47bc,#7b1fa2);">
@@ -202,7 +202,7 @@
       <span>💾 설정 · 사운드 · 데이터 백업</span>
       <button id="btn-close-backup" style="border:none; background:none; font-size:20px;">✕</button>
     </div>
-    <button class="gacha-btn" id="btn-toggle-bgm" style="background:#00897b; margin-top:12px;">🔊 오르골 배경음악: ON</button>
+    <button class="gacha-btn" id="btn-toggle-bgm" style="background:#00897b; margin-top:12px;">🔊 엉뚱 힐링 BGM: ON</button>
     <button class="gacha-btn" id="btn-edit-title" style="background:#ff7043;">✏️ 타이틀 간판 문구 수정</button>
     <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
     <div style="display:flex; gap:8px;">
@@ -241,16 +241,22 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
+// 유튜브 '지능 떨어지는 음악' 스타일의 엉뚱·경쾌한 8비트 마림바 루프
 let audioCtx = null, bgmOn = true, bgmInterval = null;
-const MELODY = new Array(523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33);
+const DERP_MELODY = new Array(
+  261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23,
+  261.63, 261.63, 523.25, 392.00, 329.63, 293.66, 246.94, 196.00,
+  261.63, 392.00, 329.63, 440.00, 392.00, 493.88, 523.25, 392.00,
+  349.23, 293.66, 329.63, 261.63, 293.66, 246.94, 261.63, 0
+);
 let noteIdx = 0;
 
-function playTone(freq, dur, vol) {
-  if (!bgmOn || !audioCtx) return;
+function playTone(freq, dur, vol, waveType) {
+  if (!bgmOn || !audioCtx || freq <= 0) return;
   try {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = 'sine';
+    osc.type = waveType || 'triangle';
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     gain.gain.setValueAtTime(vol, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
@@ -264,93 +270,157 @@ function startAudio() {
   if (audioCtx.state === 'suspended') audioCtx.resume();
   if (!bgmInterval) {
     bgmInterval = setInterval(() => {
-      if (bgmOn) { playTone(MELODY.at(noteIdx % MELODY.length), 0.7, 0.04); noteIdx++; }
-    }, 520);
+      if (bgmOn) {
+        const f = DERP_MELODY.at(noteIdx % DERP_MELODY.length);
+        playTone(f, 0.24, 0.055, 'triangle');
+        if (noteIdx % 2 === 0 && f > 0) playTone(f * 0.5, 0.2, 0.03, 'sine');
+        noteIdx++;
+      }
+    }, 260);
   }
 }
 
 document.getElementById('btn-start-game').onclick = () => { document.getElementById('title-screen').style.display = 'none'; startAudio(); };
 document.getElementById('btn-toggle-bgm').onclick = () => {
   bgmOn = !bgmOn;
-  document.getElementById('btn-toggle-bgm').textContent = bgmOn ? '🔊 오르골 배경음악: ON' : '🔇 오르골 배경음악: OFF';
+  document.getElementById('btn-toggle-bgm').textContent = bgmOn ? '🔊 엉뚱 힐링 BGM: ON' : '🔇 엉뚱 힐링 BGM: OFF';
   if (bgmOn) startAudio();
 };
 const ALL_DOGS = new Array(
-  { name: '포메라니안', customName: '', body: '#ffffff', ear: '#ffe0b2', size: 16, len: 1.0, bonus: 0.1, unlocked: true, reqRebirth: 0, style: 'fluffy' },
-  { name: '골든 리트리버', customName: '', body: '#f4c465', ear: '#d99b38', size: 22, len: 1.2, bonus: 0.2, unlocked: false, reqRebirth: 0, style: 'floppy' },
-  { name: '시바견', customName: '', body: '#e68a3e', ear: '#ffffff', size: 19, len: 1.1, bonus: 0.25, unlocked: false, reqRebirth: 0, style: 'pointy' },
-  { name: '비숑 프리제', customName: '', body: '#fdfdfd', ear: '#eeeeee', size: 17, len: 1.0, bonus: 0.3, unlocked: false, reqRebirth: 0, style: 'afro' },
-  { name: '웰시코기', customName: '', body: '#d97d34', ear: '#ffffff', size: 17, len: 1.45, bonus: 0.35, unlocked: false, reqRebirth: 0, style: 'pointy' },
-  { name: '시베리안 허스키', customName: '', body: '#607d8b', ear: '#263238', size: 22, len: 1.2, bonus: 0.4, unlocked: false, reqRebirth: 0, style: 'mask' },
-  { name: '달마시안', customName: '', body: '#f5f5f5', ear: '#212121', size: 21, len: 1.2, bonus: 0.45, unlocked: false, reqRebirth: 0, style: 'spots' },
-  { name: '토이 푸들', customName: '', body: '#8d5524', ear: '#6d3e17', size: 15, len: 1.0, bonus: 0.5, unlocked: false, reqRebirth: 0, style: 'afro' },
-  { name: '닥스훈트', customName: '', body: '#4e342e', ear: '#3e2723', size: 15, len: 1.6, bonus: 0.55, unlocked: false, reqRebirth: 0, style: 'floppy' },
-  { name: '프렌치 불독', customName: '', body: '#d7ccc8', ear: '#5d4037', size: 18, len: 1.0, bonus: 0.6, unlocked: false, reqRebirth: 0, style: 'bat' },
-  { name: '사모예드', customName: '', body: '#ffffff', ear: '#fff8e1', size: 23, len: 1.2, bonus: 0.8, unlocked: false, reqRebirth: 1, style: 'fluffy' },
-  { name: '보더콜리', customName: '', body: '#212121', ear: '#ffffff', size: 21, len: 1.2, bonus: 0.9, unlocked: false, reqRebirth: 1, style: 'mask' },
-  { name: '말티즈', customName: '', body: '#ffffff', ear: '#fce4ec', size: 14, len: 1.0, bonus: 1.1, unlocked: false, reqRebirth: 2, style: 'floppy' },
-  { name: '도베르만', customName: '', body: '#263238', ear: '#8d6e63', size: 23, len: 1.2, bonus: 1.2, unlocked: false, reqRebirth: 2, style: 'pointy' },
-  { name: '치와와', customName: '', body: '#ffe082', ear: '#ffb300', size: 13, len: 1.0, bonus: 1.4, unlocked: false, reqRebirth: 3, style: 'bat' },
-  { name: '차우차우', customName: '', body: '#d84315', ear: '#bf360c', size: 22, len: 1.1, bonus: 1.6, unlocked: false, reqRebirth: 3, style: 'fluffy' },
-  { name: '알래스칸 말라뮤트', customName: '', body: '#546e7a', ear: '#eceff1', size: 25, len: 1.25, bonus: 1.9, unlocked: false, reqRebirth: 4, style: 'mask' },
-  { name: '파피용', customName: '', body: '#fffde7', ear: '#6d4c41', size: 15, len: 1.0, bonus: 2.2, unlocked: false, reqRebirth: 4, style: 'bat' },
-  { name: '진돗개 (백구)', customName: '', body: '#fffdf7', ear: '#ffe0b2', size: 21, len: 1.15, bonus: 2.6, unlocked: false, reqRebirth: 5, style: 'pointy' },
-  { name: '세인트 버나드', customName: '', body: '#8d6e63', ear: '#ffffff', size: 26, len: 1.3, bonus: 3.0, unlocked: false, reqRebirth: 5, style: 'floppy' },
-  { name: '골든두들', customName: '', body: '#f7d08a', ear: '#e0a952', size: 22, len: 1.15, bonus: 3.5, unlocked: false, reqRebirth: 6, style: 'afro' },
-  { name: '아키타견', customName: '', body: '#d98a4e', ear: '#ffffff', size: 23, len: 1.2, bonus: 4.0, unlocked: false, reqRebirth: 6, style: 'pointy' },
-  { name: '그레이트 피레니즈', customName: '', body: '#ffffff', ear: '#f5f5f5', size: 27, len: 1.3, bonus: 4.6, unlocked: false, reqRebirth: 7, style: 'fluffy' },
-  { name: '비글', customName: '', body: '#8d5524', ear: '#4e342e', size: 17, len: 1.1, bonus: 5.2, unlocked: false, reqRebirth: 7, style: 'floppy' },
-  { name: '슈나우저', customName: '', body: '#78909c', ear: '#455a64', size: 18, len: 1.1, bonus: 6.0, unlocked: false, reqRebirth: 8, style: 'pointy' },
-  { name: '파그 (퍼그)', customName: '', body: '#e0c097', ear: '#3e2723', size: 16, len: 1.0, bonus: 6.8, unlocked: false, reqRebirth: 8, style: 'bat' },
-  { name: '코커 스패니얼', customName: '', body: '#c68642', ear: '#8d5524', size: 18, len: 1.15, bonus: 7.8, unlocked: false, reqRebirth: 9, style: 'floppy' },
-  { name: '아프간 하운드', customName: '', body: '#ffe082', ear: '#d7ccc8', size: 24, len: 1.25, bonus: 8.8, unlocked: false, reqRebirth: 9, style: 'floppy' },
-  { name: '버니즈 마운틴 독', customName: '', body: '#212121', ear: '#8d5524', size: 25, len: 1.25, bonus: 10.0, unlocked: false, reqRebirth: 10, style: 'mask' },
-  { name: '티베탄 마스티프', customName: '', body: '#4e342e', ear: '#bf360c', size: 28, len: 1.3, bonus: 12.0, unlocked: false, reqRebirth: 10, style: 'fluffy' }
+  { name: '포메라니안', customName: '', body: '#ffffff', ear: '#ffe0b2', size: 16, len: 1.0, unlocked: true, reqRebirth: 0, style: 'fluffy' },
+  { name: '골든 리트리버', customName: '', body: '#f4c465', ear: '#d99b38', size: 22, len: 1.2, unlocked: false, reqRebirth: 0, style: 'floppy' },
+  { name: '시바견', customName: '', body: '#e68a3e', ear: '#ffffff', size: 19, len: 1.1, unlocked: false, reqRebirth: 0, style: 'pointy' },
+  { name: '비숑 프리제', customName: '', body: '#fdfdfd', ear: '#eeeeee', size: 17, len: 1.0, unlocked: false, reqRebirth: 0, style: 'afro' },
+  { name: '웰시코기', customName: '', body: '#d97d34', ear: '#ffffff', size: 17, len: 1.45, unlocked: false, reqRebirth: 0, style: 'pointy' },
+  { name: '시베리안 허스키', customName: '', body: '#607d8b', ear: '#263238', size: 22, len: 1.2, unlocked: false, reqRebirth: 0, style: 'mask' },
+  { name: '달마시안', customName: '', body: '#f5f5f5', ear: '#212121', size: 21, len: 1.2, unlocked: false, reqRebirth: 0, style: 'spots' },
+  { name: '토이 푸들', customName: '', body: '#8d5524', ear: '#6d3e17', size: 15, len: 1.0, unlocked: false, reqRebirth: 0, style: 'afro' },
+  { name: '닥스훈트', customName: '', body: '#4e342e', ear: '#3e2723', size: 15, len: 1.6, unlocked: false, reqRebirth: 0, style: 'floppy' },
+  { name: '프렌치 불독', customName: '', body: '#d7ccc8', ear: '#5d4037', size: 18, len: 1.0, unlocked: false, reqRebirth: 0, style: 'bat' },
+  { name: '사모예드', customName: '', body: '#ffffff', ear: '#fff8e1', size: 23, len: 1.2, unlocked: false, reqRebirth: 1, style: 'fluffy' },
+  { name: '보더콜리', customName: '', body: '#212121', ear: '#ffffff', size: 21, len: 1.2, unlocked: false, reqRebirth: 1, style: 'mask' },
+  { name: '말티즈', customName: '', body: '#ffffff', ear: '#fce4ec', size: 14, len: 1.0, unlocked: false, reqRebirth: 2, style: 'floppy' },
+  { name: '도베르만', customName: '', body: '#263238', ear: '#8d6e63', size: 23, len: 1.2, unlocked: false, reqRebirth: 2, style: 'pointy' },
+  { name: '치와와', customName: '', body: '#ffe082', ear: '#ffb300', size: 13, len: 1.0, unlocked: false, reqRebirth: 3, style: 'bat' },
+  { name: '차우차우', customName: '', body: '#d84315', ear: '#bf360c', size: 22, len: 1.1, unlocked: false, reqRebirth: 3, style: 'fluffy' },
+  { name: '알래스칸 말라뮤트', customName: '', body: '#546e7a', ear: '#eceff1', size: 25, len: 1.25, unlocked: false, reqRebirth: 4, style: 'mask' },
+  { name: '파피용', customName: '', body: '#fffde7', ear: '#6d4c41', size: 15, len: 1.0, unlocked: false, reqRebirth: 4, style: 'bat' },
+  { name: '진돗개 (백구)', customName: '', body: '#fffdf7', ear: '#ffe0b2', size: 21, len: 1.15, unlocked: false, reqRebirth: 5, style: 'pointy' },
+  { name: '세인트 버나드', customName: '', body: '#8d6e63', ear: '#ffffff', size: 26, len: 1.3, unlocked: false, reqRebirth: 5, style: 'floppy' },
+  { name: '골든두들', customName: '', body: '#f7d08a', ear: '#e0a952', size: 22, len: 1.15, unlocked: false, reqRebirth: 6, style: 'afro' },
+  { name: '아키타견', customName: '', body: '#d98a4e', ear: '#ffffff', size: 23, len: 1.2, unlocked: false, reqRebirth: 6, style: 'pointy' },
+  { name: '그레이트 피레니즈', customName: '', body: '#ffffff', ear: '#f5f5f5', size: 27, len: 1.3, unlocked: false, reqRebirth: 7, style: 'fluffy' },
+  { name: '비글', customName: '', body: '#8d5524', ear: '#4e342e', size: 17, len: 1.1, unlocked: false, reqRebirth: 7, style: 'floppy' },
+  { name: '슈나우저', customName: '', body: '#78909c', ear: '#455a64', size: 18, len: 1.1, unlocked: false, reqRebirth: 8, style: 'pointy' },
+  { name: '파그 (퍼그)', customName: '', body: '#e0c097', ear: '#3e2723', size: 16, len: 1.0, unlocked: false, reqRebirth: 8, style: 'bat' },
+  { name: '코커 스패니얼', customName: '', body: '#c68642', ear: '#8d5524', size: 18, len: 1.15, unlocked: false, reqRebirth: 9, style: 'floppy' },
+  { name: '아프간 하운드', customName: '', body: '#ffe082', ear: '#d7ccc8', size: 24, len: 1.25, unlocked: false, reqRebirth: 9, style: 'floppy' },
+  { name: '버니즈 마운틴 독', customName: '', body: '#212121', ear: '#8d5524', size: 25, len: 1.25, unlocked: false, reqRebirth: 10, style: 'mask' },
+  { name: '티베탄 마스티프', customName: '', body: '#4e342e', ear: '#bf360c', size: 28, len: 1.3, unlocked: false, reqRebirth: 10, style: 'fluffy' }
 );
-const FISH_TYPES = new Array(
-  { name: '🐟 은빛 송어', price: 25, chance: 0.40, spd: 1.1, caught: 0, menu: '송어 허브 스테이크', menuCost: 150, cooked: false, menuBonus: 0.3, ice: false },
-  { name: '🐠 무지개 연어', price: 45, chance: 0.30, spd: 1.3, caught: 0, menu: '훈제 연어 크림 베이글', menuCost: 300, cooked: false, menuBonus: 0.5, ice: false },
-  { name: '🐡 황금 복어', price: 80, chance: 0.16, spd: 1.5, caught: 0, menu: '황금 복어 유자 에이드', menuCost: 600, cooked: false, menuBonus: 0.8, ice: false },
-  { name: '🐙 대왕 문어', price: 140, chance: 0.09, spd: 1.7, caught: 0, menu: '통문어 먹물 파스타', menuCost: 1200, cooked: false, menuBonus: 1.2, ice: false },
-  { name: '🦈 전설의 고래상어', price: 300, chance: 0.05, spd: 1.9, caught: 0, menu: '고래상어 로열 파르페', menuCost: 2500, cooked: false, menuBonus: 2.0, ice: false },
-  { name: '❄️ 수정 빙어', price: 180, chance: 0.50, spd: 1.4, caught: 0, menu: '눈꽃 빙어 튀김 플래터', menuCost: 1800, cooked: false, menuBonus: 1.5, ice: true },
-  { name: '🦀 설산 대왕 킹크랩', price: 450, chance: 0.35, spd: 1.7, caught: 0, menu: '온천 킹크랩 버터구이', menuCost: 4000, cooked: false, menuBonus: 2.5, ice: true },
-  { name: '🐉 신비의 얼음 빙룡', price: 1000, chance: 0.15, spd: 2.0, caught: 0, menu: '빙룡의 눈물 엘릭서', menuCost: 9000, cooked: false, menuBonus: 4.0, ice: true }
+const RAW_FISH_LIST = new Array(
+  // 해변·바다 어종 40종
+  ['🐟 은빛 송어', 20, 1.0, '송어 허브 스테이크', 120, false],
+  ['🐟 민물 피라미', 18, 1.0, '바삭 피라미 튀김', 100, false],
+  ['🐠 무지개 연어', 35, 1.1, '훈제 연어 베이글', 220, false],
+  ['🐟 참돔', 40, 1.1, '참돔 유자 카르파쵸', 260, false],
+  ['🐠 흰동가리', 32, 1.1, '산호초 해초 샐러드', 200, false],
+  ['🐡 가시 복어', 55, 1.2, '복어 맑은 지리탕', 350, false],
+  ['🦑 화살 오징어', 45, 1.15, '버터구이 통오징어', 300, false],
+  ['🦐 꽃새우', 38, 1.1, '갈릭 버터 쉬림프', 240, false],
+  ['🦀 대게', 70, 1.25, '게살 크림 고로케', 450, false],
+  ['🐟 고등어', 28, 1.05, '고등어 로즈마리 구이', 180, false],
+  ['🐟 방어', 65, 1.2, '숙성 대방어 초밥', 420, false],
+  ['🐠 블루탱', 48, 1.15, '블루 하와이안 젤리', 320, false],
+  ['🐡 황금 복어', 85, 1.3, '황금 유자 에이드', 550, false],
+  ['🐙 돌문어', 90, 1.3, '문어 먹물 파스타', 600, false],
+  ['🦞 바닷가재(랍스터)', 130, 1.4, '치즈 랍스터 테르미도르', 850, false],
+  ['🐟 참치(다랑어)', 150, 1.45, '참치 뱃살 덮밥', 950, false],
+  ['🦈 귀상어', 170, 1.5, '상어지느러미 수프', 1100, false],
+  ['🐬 분홍 돌고래 인형어', 160, 1.45, '딸기 크림 파르페', 1050, false],
+  ['🐢 푸른 바다거북', 140, 1.4, '말차 거북이 메론빵', 900, false],
+  ['🪼 보라 해파리', 75, 1.25, '라벤더 해파리 냉채', 480, false],
+  ['🐟 황새치', 180, 1.55, '황새치 스테이크', 1200, false],
+  ['🐠 나비고기', 52, 1.15, '망고 나비 케이크', 340, false],
+  ['🐟 쏠배감펭', 95, 1.35, '매콤 해물 볶음면', 650, false],
+  ['🐙 대왕 문어', 190, 1.55, '왕문어 타코야끼 플래터', 1300, false],
+  ['🦈 백상아리', 240, 1.65, '오션 블루 스테이크', 1600, false],
+  ['🐋 혹등고래', 320, 1.75, '고래 구름 솜사탕 라떼', 2200, false],
+  ['🐟 개복치', 210, 1.5, '개복치 슈크림 파이', 1400, false],
+  ['🐠 만다린 피쉬', 110, 1.35, '오렌지 만다린 타르트', 720, false],
+  ['🦀 황금 왕게', 230, 1.6, '트러플 크랩 리조또', 1500, false],
+  ['🐟 전기뱀장어', 125, 1.4, '장어 데리야끼 덮밥', 800, false],
+  ['🐚 진주 조개', 145, 1.4, '진주 관자 버터구이', 920, false],
+  ['🦑 심해 대왕오징어', 280, 1.7, '심해 먹물 리조또', 1900, false],
+  ['🐟 실러캔스', 350, 1.8, '고대 화석 초코 브라우니', 2500, false],
+  ['🦈 전설의 고래상어', 400, 1.85, '고래상어 로열 파르페', 3000, false],
+  ['🐠 무지개 해마', 115, 1.35, '레인보우 마카롱 세트', 750, false],
+  ['🐟 앵무고기', 88, 1.3, '트로피칼 과일 펀치', 580, false],
+  ['🐡 별복어', 135, 1.4, '별빛 슈가 쿠키', 880, false],
+  ['🐋 일각고래', 380, 1.85, '유니콘 아이스크림 콘', 2800, false],
+  ['🐟 날치', 60, 1.2, '날치알 캘리포니아롤', 390, false],
+  ['🐉 바다의 수호룡 해룡', 500, 1.95, '해룡의 축복 샴페인', 4000, false],
+  // 설산 얼음낚시 어종 20종
+  ['❄️ 수정 빙어', 120, 1.3, '눈꽃 빙어 튀김', 800, true],
+  ['🐟 은빛 산천어', 140, 1.35, '산천어 소금구이', 950, true],
+  ['🐟 설산 열목어', 165, 1.4, '열목어 허브 찜', 1100, true],
+  ['🦐 북극 단새우', 150, 1.35, '단새우 아보카도 샐러드', 1000, true],
+  ['🦀 설산 대왕 킹크랩', 260, 1.55, '온천 킹크랩 버터구이', 1800, true],
+  ['🐟 얼음 송어', 155, 1.4, '아이스 송어 회덮밥', 1050, true],
+  ['🐙 북극 문어', 210, 1.5, '설원 문어 숙회', 1450, true],
+  ['🐟 빙하 대구', 175, 1.45, '대구 크림 차우더', 1200, true],
+  ['🐠 눈꽃 해마', 195, 1.45, '스노우 바닐라 라떼', 1350, true],
+  ['🦑 유빙 오징어', 185, 1.45, '눈송이 오징어링', 1280, true],
+  ['🐟 백야 연어', 230, 1.55, '백야 연어 스테이크', 1600, true],
+  ['🦀 털게', 245, 1.55, '설산 털게 된장전골', 1700, true],
+  ['🐟 철갑상어', 340, 1.7, '로열 캐비아 카나페', 2400, true],
+  ['🐡 눈사람 복어', 220, 1.5, '스노우맨 팥빙수', 1500, true],
+  ['🐋 흰돌고래 벨루가', 420, 1.8, '벨루가 밀크 푸딩', 3200, true],
+  ['🐟 빙하 넙치', 200, 1.5, '넙치 레몬 버터구이', 1400, true],
+  ['🐚 만년설 가리비', 250, 1.6, '가리비 치즈 그라탕', 1750, true],
+  ['🦈 그린란드 상어', 460, 1.85, '오로라 민트 칵테일', 3600, true],
+  ['🐟 오로라 인어어', 520, 1.9, '오로라 별빛 케이크', 4200, true],
+  ['🐉 신비의 얼음 빙룡', 650, 2.0, '빙룡의 눈물 엘릭서', 5500, true]
 );
+
+const FISH_TYPES = RAW_FISH_LIST.map((item, idx) => ({
+  name: item[0], price: item[1], spd: item[2], menu: item[3], menuCost: item[4], ice: item[5],
+  caught: 0, cooked: false, menuBonus: 0.02
+}));
 
 const RODS = new Array(
   { name: '🪵 초보 나무 낚싯대', cost: 0, ringBonus: 0, rareBonus: 0 },
-  { name: '🎣 카본 프로 낚싯대', cost: 500, ringBonus: 8, rareBonus: 0.08 },
-  { name: '✨ 황금 장인 낚싯대', cost: 2500, ringBonus: 16, rareBonus: 0.16 },
-  { name: '💎 다이아몬드 신화 낚싯대', cost: 10000, ringBonus: 24, rareBonus: 0.25 }
+  { name: '🎣 카본 프로 낚싯대', cost: 600, ringBonus: 8, rareBonus: 0.08 },
+  { name: '✨ 황금 장인 낚싯대', cost: 3000, ringBonus: 16, rareBonus: 0.16 },
+  { name: '💎 다이아몬드 신화 낚싯대', cost: 12000, ringBonus: 24, rareBonus: 0.25 }
 );
 
 const THEMES = new Array(
   { name: '🪵 클래식 우드 데크', cost: 0, deck: '#d7ccc8', trim: '#8d6e63', bonus: 0 },
-  { name: '🌸 로맨틱 핑크 대리석', cost: 800, deck: '#fce4ec', trim: '#f48fb1', bonus: 0.4 },
-  { name: '🌌 밤하늘 별빛 타일', cost: 3000, deck: '#37474f', trim: '#ffd54f', bonus: 1.0 }
+  { name: '🌸 로맨틱 핑크 대리석', cost: 1000, deck: '#fce4ec', trim: '#f48fb1', bonus: 0.03 },
+  { name: '🌌 밤하늘 별빛 타일', cost: 3500, deck: '#37474f', trim: '#ffd54f', bonus: 0.05 }
 );
 
 const ACCS = new Array(
   { name: '없음', cost: 0, id: 'none', bonus: 0 },
-  { name: '🎀 핑크 리본', cost: 300, id: 'ribbon', bonus: 0.2 },
-  { name: '🕶️ 힙합 선글라스', cost: 900, id: 'glasses', bonus: 0.4 },
-  { name: '👑 황금 왕관', cost: 2500, id: 'crown', bonus: 0.8 },
-  { name: '👼 천사 날개', cost: 6000, id: 'wings', bonus: 1.5 }
+  { name: '🎀 핑크 리본', cost: 400, id: 'ribbon', bonus: 0.02 },
+  { name: '🕶️ 힙합 선글라스', cost: 1000, id: 'glasses', bonus: 0.03 },
+  { name: '👑 황금 왕관', cost: 2500, id: 'crown', bonus: 0.04 },
+  { name: '👼 천사 날개', cost: 5000, id: 'wings', bonus: 0.05 }
 );
 
 const OUTFITS = new Array(
   { name: '🧡 오렌지 카페 앞치마', cost: 0, color: '#ff7043', bonus: 0 },
-  { name: '🩷 러블리 핑크 니트', cost: 600, color: '#f06292', bonus: 0.3 },
-  { name: '🩵 스카이 블루 가디건', cost: 1500, color: '#29b6f6', bonus: 0.6 },
-  { name: '💜 로열 퍼플 파티복', cost: 4000, color: '#ab47bc', bonus: 1.2 }
+  { name: '🩷 러블리 핑크 니트', cost: 800, color: '#f06292', bonus: 0.02 },
+  { name: '🩵 스카이 블루 가디건', cost: 1800, color: '#29b6f6', bonus: 0.03 },
+  { name: '💜 로열 퍼플 파티복', cost: 4000, color: '#ab47bc', bonus: 0.05 }
 );
 
 const WEATHERS = new Array(
-  { name: '☀️ 맑고 푸른 하늘', sky: '#6ec6ff', tint: 'rgba(0,0,0,0)', rain: false },
-  { name: '🌤️ 산들바람 구름', sky: '#81d4fa', tint: 'rgba(255,255,255,0.05)', rain: false },
-  { name: '🌦️ 촉촉한 여우비', sky: '#78909c', tint: 'rgba(30,50,70,0.22)', rain: true },
-  { name: '🌅 따뜻한 해질녘 노을', sky: '#ff8a65', tint: 'rgba(255,110,60,0.18)', rain: false }
+  { name: '☀️ 맑고 푸른 하늘', sky: '#4fc3f7', tint: 'rgba(0,0,0,0)', rain: false },
+  { name: '🌤️ 산들바람 구름', sky: '#81d4fa', tint: 'rgba(255,255,255,0.04)', rain: false },
+  { name: '🌦️ 촉촉한 여우비', sky: '#78909c', tint: 'rgba(30,50,70,0.2)', rain: true },
+  { name: '🌅 따뜻한 해질녘 노을', sky: '#ff8a65', tint: 'rgba(255,110,60,0.16)', rain: false }
 );
 let gold = 50, fishCount = 0, fishValue = 0;
 let dogIdx = 0, rebirthCount = 0, adoptCost = 80;
@@ -367,11 +437,11 @@ let cafeSignText = '🐾 HYUIN PUPPY CAFE';
 let customLetterText = '네가 좋아하는 강아지, 낚시, 카페, 설산 온천까지\n전부 한 섬에 담아보고 싶어서 직접 만들어봤어!\n이곳의 강아지들처럼 언제나 네 곁에서\n행복하게 해줄게. 사랑해 ❤️';
 
 const QUESTS = new Array(
-  { title: '🐟 강태공의 시작', desc: '누적 물고기 20마리 낚기', req: () => stats.totalFish >= 20, prog: () => Math.min(20, stats.totalFish) + '/20', bonus: 0.5 },
-  { title: '👑 VIP 전담 매니저', desc: 'VIP 황금사자 5명 접대하기', req: () => stats.vipServed >= 5, prog: () => Math.min(5, stats.vipServed) + '/5', bonus: 0.8 },
-  { title: '🎵 아일랜드 아이돌', desc: '야외 버스킹 공연 5회 진행', req: () => stats.buskCount >= 5, prog: () => Math.min(5, stats.buskCount) + '/5', bonus: 0.6 },
-  { title: '🌿 숲속의 보물사냥꾼', desc: '야생 과일·트러플 10회 채집', req: () => stats.forageCount >= 10, prog: () => Math.min(10, stats.forageCount) + '/10', bonus: 0.7 },
-  { title: '💎 멍멍 고고학자', desc: '강아지 보물찾기 5회 성공', req: () => stats.digCount >= 5, prog: () => Math.min(5, stats.digCount) + '/5', bonus: 1.0 }
+  { title: '🐟 강태공의 시작', desc: '누적 물고기 20마리 낚기', req: () => stats.totalFish >= 20, prog: () => Math.min(20, stats.totalFish) + '/20', bonus: 0.03 },
+  { title: '👑 VIP 전담 매니저', desc: 'VIP 황금사자 5명 접대하기', req: () => stats.vipServed >= 5, prog: () => Math.min(5, stats.vipServed) + '/5', bonus: 0.04 },
+  { title: '🎵 아일랜드 아이돌', desc: '야외 버스킹 공연 5회 진행', req: () => stats.buskCount >= 5, prog: () => Math.min(5, stats.buskCount) + '/5', bonus: 0.03 },
+  { title: '🌿 숲속의 보물사냥꾼', desc: '야생 과일·트러플 10회 채집', req: () => stats.forageCount >= 10, prog: () => Math.min(10, stats.forageCount) + '/10', bonus: 0.03 },
+  { title: '💎 멍멍 고고학자', desc: '강아지 보물찾기 5회 성공', req: () => stats.digCount >= 5, prog: () => Math.min(5, stats.digCount) + '/5', bonus: 0.05 }
 );
 
 const player = { x: 0, y: 80, z: 0, vz: 0, dir: 1, walk: 0 };
@@ -438,7 +508,9 @@ function saveGame() { try { localStorage.setItem('hyuin_cafe_save', getSavePaylo
 function loadGame() { try { const r = localStorage.getItem('hyuin_cafe_save'); if (r) applySavePayload(r); } catch (e) {} }
 loadGame();
 let customers = new Array(), customerSpawnTimer = 0, hotSpringTimer = 0;
-let fireworks = new Array(), fireworkMode = false, fireworkTimer = 0, digCooldown = 0;
+let fireworks = new Array(), fireworkMode = false, fireworkTimer = 0, fireworkCooldown = 0, digCooldown = 0;
+let clouds = new Array();
+for (let i = 0; i < 6; i++) clouds.push({ x: -350 + i * 140, y: -480 + (i % 3) * 180, spd: 8 + (i % 3) * 4, w: 65 + (i % 2) * 25 });
 
 const CUSTOMER_TYPES = new Array(
   { name: '토끼 손님', color: '#ffffff', ear: '#f8bbd0', longEar: true, vip: false },
@@ -449,12 +521,16 @@ const CUSTOMER_TYPES = new Array(
 );
 
 function getTotalMultiplier() {
+  const unlockedDogCnt = ALL_DOGS.filter(d => d.unlocked).length;
+  const dogBonus = unlockedDogCnt * 0.02;
+  const rebirthBonus = rebirthCount * 0.1;
+  const baristaBonus = baristaLv * 0.01;
   const menuBonus = FISH_TYPES.reduce((sum, f) => sum + (f.cooked ? f.menuBonus : 0), 0);
   const questBonus = QUESTS.reduce((sum, q, i) => sum + (claimedQuests.at(i) ? q.bonus : 0), 0);
   const themeBonus = THEMES.at(themeIdx).bonus;
   const accBonus = ACCS.at(accIdx).bonus;
   const outBonus = OUTFITS.at(outfitIdx).bonus;
-  return Number((1.0 + rebirthCount * 0.5 + ALL_DOGS.at(dogIdx).bonus + baristaLv * 0.1 + menuBonus + questBonus + themeBonus + accBonus + outBonus).toFixed(1));
+  return Number((1.0 + dogBonus + rebirthBonus + baristaBonus + menuBonus + questBonus + themeBonus + accBonus + outBonus).toFixed(2));
 }
 
 function updateHUD() {
@@ -462,10 +538,12 @@ function updateHUD() {
   document.getElementById('ui-fish').textContent = fishCount;
   document.getElementById('ui-fval').textContent = fishValue;
   document.getElementById('ui-rebirth').textContent = rebirthCount;
-  document.getElementById('ui-mult').textContent = getTotalMultiplier().toFixed(1);
+  document.getElementById('ui-mult').textContent = getTotalMultiplier().toFixed(2);
   const avail = ALL_DOGS.filter(d => d.reqRebirth <= rebirthCount);
   const unl = avail.filter(d => d.unlocked);
   document.getElementById('ui-dogcnt').textContent = unl.length + '/' + avail.length;
+  const caughtSpecies = FISH_TYPES.filter(f => f.caught > 0).length;
+  document.getElementById('ui-fishcnt').textContent = caughtSpecies + '/' + FISH_TYPES.length;
   document.getElementById('adopt-cost').textContent = adoptCost;
   document.getElementById('rebirth-cost').textContent = 500 + rebirthCount * 500;
   document.getElementById('lv-fisher').textContent = fisherLv;
@@ -481,7 +559,6 @@ function toast(msg) {
   el._t = setTimeout(() => el.style.opacity = 0, 2000);
 }
 
-// 초간단 원터치 서클 낚시 시스템
 let fishState = 'idle', targetFish = null, biteTimer = null;
 let ringRadius = 52, ringDir = -1, targetMin = 22, targetMax = 42;
 
@@ -504,15 +581,13 @@ function startFishing(isIce) {
   biteTimer = setTimeout(() => {
     if (fishState !== 'casting') return;
     fishState = 'reeling';
-    playTone(880, 0.2, 0.08);
+    playTone(880, 0.2, 0.08, 'sine');
     const pool = FISH_TYPES.filter(f => f.ice === isIce);
     const rod = RODS.at(rodIdx);
-    const r = Math.max(0, Math.random() - rod.rareBonus);
-    let acc = 0; targetFish = pool.at(0);
-    for (let i = 0; i < pool.length; i++) {
-      acc += pool.at(i).chance;
-      if (r <= acc) { targetFish = pool.at(i); break; }
-    }
+    const bias = Math.min(0.85, Math.pow(Math.random(), 1.35 - rod.rareBonus));
+    const idx = Math.min(pool.length - 1, Math.floor(bias * pool.length));
+    targetFish = pool.at(idx);
+
     const bonusSpan = rod.ringBonus * 0.4;
     targetMin = Math.max(10, 22 - bonusSpan);
     targetMax = Math.min(48, 40 + bonusSpan);
@@ -536,10 +611,10 @@ function tryHookCircleFish() {
     resetFishing();
     caught.caught++; stats.totalFish++;
     fishCount++; fishValue += caught.price;
-    playTone(1046, 0.25, 0.08); updateHUD(); saveGame();
+    playTone(1046, 0.25, 0.08, 'sine'); updateHUD(); saveGame();
     toast('🎉 나이스 타이밍! ' + caught.name + ' (+' + caught.price + 'G 가치) 낚음!');
   } else {
-    playTone(300, 0.15, 0.06);
+    playTone(300, 0.15, 0.06, 'sine');
     toast('⚠️ 타이밍이 살짝 빗나갔어요! 다시 초록 고리를 노려보세요!');
   }
 }
@@ -554,15 +629,23 @@ btnInt.addEventListener('touchstart', e => {
   }
   if (Math.hypot(player.x + 155, player.y - 120) < 45) {
     const tip = Math.round(35 * getTotalMultiplier());
-    gold += tip; dog.z = 26; stats.buskCount++; playTone(1046, 0.25, 0.08);
+    gold += tip; dog.z = 26; stats.buskCount++; playTone(1046, 0.25, 0.08, 'sine');
     updateHUD(); saveGame();
     toast('🎵 강아지와 신나는 거리 공연! 팁 +' + tip + 'G!');
+    return;
+  }
+  const hotSpringPad = pads.find(p => p.type === 'hotspring' && p.built);
+  if (hotSpringPad && Math.hypot(player.x - hotSpringPad.x, player.y - hotSpringPad.y) < 60) {
+    const spaBonus = Math.round(80 * getTotalMultiplier());
+    gold += spaBonus; dog.z = 20; playTone(880, 0.3, 0.07, 'sine');
+    updateHUD(); saveGame();
+    toast('♨️ 따뜻한 온천수로 피로 회복! 힐링 보너스 +' + spaBonus + 'G!');
     return;
   }
   if (player.y > 260) { startFishing(false); }
   else if (player.y < -360 && Math.hypot(player.x - 110, player.y + 420) < 55) { startFishing(true); }
   else {
-    dog.z = 24; playTone(784, 0.15, 0.06);
+    dog.z = 24; playTone(784, 0.15, 0.06, 'sine');
     const dName = ALL_DOGS.at(dogIdx).customName || ALL_DOGS.at(dogIdx).name;
     toast('❤️ ' + dName + '가 꼬리를 흔들며 애교를 부립니다!');
   }
@@ -575,38 +658,43 @@ btnInt.addEventListener('mousedown', () => {
 document.getElementById('btn-dig').onclick = () => {
   startAudio();
   if (digCooldown > 0) { toast('🐾 강아지가 코를 킁킁거리며 다음 보물을 찾는 중! (' + Math.ceil(digCooldown) + '초)'); return; }
-  digCooldown = 8;
+  digCooldown = 10;
   dog.z = 28; stats.digCount++;
   const treasures = new Array(
-    { name: '🦴 황금 뼈다귀', val: 80 },
-    { name: '💎 반짝이는 사파이어', val: 160 },
-    { name: '👑 고대 왕실 티아라', val: 300 }
+    { name: '🦴 황금 뼈다귀', val: 70 },
+    { name: '💎 반짝이는 사파이어', val: 140 },
+    { name: '👑 고대 왕실 티아라', val: 250 }
   );
   const pick = treasures.at(Math.floor(Math.random() * treasures.length));
   const earned = Math.round(pick.val * getTotalMultiplier());
-  gold += earned; playTone(1046, 0.25, 0.08);
+  gold += earned; playTone(1046, 0.25, 0.08, 'sine');
   updateHUD(); saveGame();
   toast('🐶 멍멍! 땅을 파서 [' + pick.name + '] 발견! +' + earned + 'G!');
 };
 
 function spawnFireworkBurst(bx, by) {
-  const colors = ['#ff4081', '#ffd740', '#40c4ff', '#69f0ae', '#ea80fc', '#ff6e40'];
+  const colors = ['#ff80ab', '#ffd54f', '#80d8ff', '#b9f6ca', '#ea80fc'];
   const c = colors.at(Math.floor(Math.random() * colors.length));
-  for (let i = 0; i < 24; i++) {
-    const ang = (Math.PI * 2 * i) / 24;
-    const spd = 2.2 + Math.random() * 2.5;
+  for (let i = 0; i < 16; i++) {
+    const ang = (Math.PI * 2 * i) / 16;
+    const spd = 1.6 + Math.random() * 1.6;
     fireworks.push({ x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1.0, color: c });
   }
-  playTone(1174, 0.2, 0.05);
+  playTone(1174, 0.2, 0.04, 'sine');
 }
 
 document.getElementById('btn-firework').onclick = () => {
   startAudio();
+  if (fireworkCooldown > 0) {
+    toast('🎆 불꽃놀이 준비 중입니다! (' + Math.ceil(fireworkCooldown) + '초 후 가능)');
+    return;
+  }
   fireworkMode = true;
-  fireworkTimer = 10;
-  spawnFireworkBurst(W * 0.3, H * 0.28);
-  spawnFireworkBurst(W * 0.7, H * 0.25);
-  toast('🎆 밤하늘 하트 & 별 불꽃놀이 파티 시작!');
+  fireworkTimer = 7;
+  fireworkCooldown = 30;
+  spawnFireworkBurst(W * 0.35, H * 0.26);
+  spawnFireworkBurst(W * 0.65, H * 0.24);
+  toast('🎆 밤하늘 은은한 불꽃놀이 파티가 시작됩니다!');
 };
 const dogModal = document.getElementById('dog-modal');
 const decoModal = document.getElementById('deco-modal');
@@ -653,7 +741,7 @@ function renderDecoModal() {
     () => {
       if (!nextRod) { toast('이미 최고 등급 다이아몬드 낚싯대입니다!'); return; }
       if (gold < nextRod.cost) { toast('💰 골드가 부족합니다! (' + nextRod.cost + 'G 필요)'); return; }
-      gold -= nextRod.cost; rodIdx++; playTone(1046, 0.25, 0.08);
+      gold -= nextRod.cost; rodIdx++; playTone(1046, 0.25, 0.08, 'sine');
       updateHUD(); renderDecoModal(); saveGame();
       toast('✨ ' + nextRod.name + ' 강화 완료!');
     }
@@ -673,7 +761,7 @@ function renderDecoModal() {
           if (gold < a.cost) { toast('💰 골드가 부족합니다! (' + a.cost + 'G 필요)'); return; }
           gold -= a.cost; ownedAccs[i] = true;
         }
-        accIdx = i; playTone(987, 0.2, 0.07);
+        accIdx = i; playTone(987, 0.2, 0.07, 'sine');
         updateHUD(); renderDecoModal(); saveGame();
         toast('🎀 [' + a.name + '] 착용 완료!');
       }
@@ -694,7 +782,7 @@ function renderDecoModal() {
           if (gold < o.cost) { toast('💰 골드가 부족합니다! (' + o.cost + 'G 필요)'); return; }
           gold -= o.cost; ownedOutfits[i] = true;
         }
-        outfitIdx = i; playTone(987, 0.2, 0.07);
+        outfitIdx = i; playTone(987, 0.2, 0.07, 'sine');
         updateHUD(); renderDecoModal(); saveGame();
         toast('👗 [' + o.name + '] 착용 완료!');
       }
@@ -715,7 +803,7 @@ function renderDecoModal() {
           if (gold < t.cost) { toast('💰 골드가 부족합니다! (' + t.cost + 'G 필요)'); return; }
           gold -= t.cost; ownedThemes[i] = true;
         }
-        themeIdx = i; playTone(987, 0.2, 0.07);
+        themeIdx = i; playTone(987, 0.2, 0.07, 'sine');
         updateHUD(); renderDecoModal(); saveGame();
         toast('🌸 [' + t.name + '] 인테리어 적용!');
       }
@@ -734,7 +822,7 @@ function renderDogModal() {
     if (d.unlocked) {
       div.className = 'dog-item unlocked' + (i === dogIdx ? ' selected' : '');
       const title = d.customName ? d.customName + ' (' + d.name + ')' : d.name;
-      div.innerHTML = '<div>' + title + '</div><div style="font-size:11px;color:#e65100;margin-top:2px;">수익 +' + Math.round(d.bonus * 100) + '%</div><button class="rename-btn">✏️ 이름 짓기</button>';
+      div.innerHTML = '<div>' + title + '</div><div style="font-size:11px;color:#e65100;margin-top:2px;">보유 보너스 +2%</div><button class="rename-btn">✏️ 이름 짓기</button>';
       div.onclick = (e) => {
         if (e.target.classList.contains('rename-btn')) {
           const newName = prompt(d.name + '의 새 애칭을 지어주세요:', d.customName || d.name);
@@ -749,7 +837,7 @@ function renderDogModal() {
       };
     } else {
       div.className = 'dog-item locked';
-      div.innerHTML = '❓ 미발견 견종<br><span style="font-size:11px;">입양 뽑기로 해금</span>';
+      div.innerHTML = '❓ 미발견 견종<br><span style="font-size:11px;">입양 뽑기로 해금 (+2%)</span>';
     }
     list.appendChild(div);
   });
@@ -766,8 +854,8 @@ document.getElementById('btn-adopt-dog').onclick = () => {
   gold -= adoptCost; adoptCost = Math.round(adoptCost * 1.35);
   const pickIdx = lockedPool.at(Math.floor(Math.random() * lockedPool.length));
   ALL_DOGS.at(pickIdx).unlocked = true; dogIdx = pickIdx;
-  playTone(1046, 0.3, 0.08); updateHUD(); renderDogModal(); saveGame();
-  toast('🎊 새 가족 [' + ALL_DOGS.at(pickIdx).name + '] 입양 성공!');
+  playTone(1046, 0.3, 0.08, 'sine'); updateHUD(); renderDogModal(); saveGame();
+  toast('🎊 새 가족 [' + ALL_DOGS.at(pickIdx).name + '] 입양! (영구 수익 +2%)');
 };
 
 function renderCookModal() {
@@ -778,7 +866,7 @@ function renderCookModal() {
     const status = f.caught > 0 ? areaTag + ' · 누적 ' + f.caught + '마리' : areaTag + ' · 미발견';
     list.appendChild(makeActionCard(
       f.name + ' → ' + f.menu,
-      status + ' · 영구 수익 +' + Math.round(f.menuBonus * 100) + '%',
+      status + ' · 영구 수익 +2%',
       f.cooked ? '✅ 개발완료' : '요리 (' + f.menuCost + 'G)',
       f.cooked ? '#2e7d32' : '#00897b',
       () => {
@@ -786,8 +874,8 @@ function renderCookModal() {
         if (f.caught <= 0) { toast('🎣 먼저 해당 물고기를 1마리 이상 낚아야 해요!'); return; }
         if (gold < f.menuCost) { toast('💰 골드가 부족합니다! (' + f.menuCost + 'G 필요)'); return; }
         gold -= f.menuCost; f.cooked = true;
-        playTone(987, 0.3, 0.08); updateHUD(); renderCookModal(); saveGame();
-        toast('🍽️ 시그니처 메뉴 [' + f.menu + '] 개발 완료!');
+        playTone(987, 0.3, 0.08, 'sine'); updateHUD(); renderCookModal(); saveGame();
+        toast('🍽️ 시그니처 메뉴 [' + f.menu + '] 개발 완료! (+2%)');
       }
     ));
   });
@@ -809,7 +897,7 @@ function renderQuestModal() {
       () => {
         if (claimed) return;
         if (!done) { toast('아직 미션 조건을 달성하지 못했어요! (' + q.prog() + ')'); return; }
-        claimedQuests[i] = true; playTone(1046, 0.35, 0.09);
+        claimedQuests[i] = true; playTone(1046, 0.35, 0.09, 'sine');
         updateHUD(); renderQuestModal(); saveGame();
         toast('🏆 업적 달성! 영구 수익 배수 +' + Math.round(q.bonus * 100) + '% 획득!');
       }
@@ -819,7 +907,6 @@ function renderQuestModal() {
 
 document.getElementById('btn-open-quest').onclick = () => { renderQuestModal(); questModal.style.display = 'flex'; };
 document.getElementById('btn-close-quest').onclick = () => questModal.style.display = 'none';
-
 document.getElementById('btn-open-staff').onclick = () => { updateHUD(); staffModal.style.display = 'flex'; };
 document.getElementById('btn-close-staff').onclick = () => staffModal.style.display = 'none';
 
@@ -829,7 +916,7 @@ document.getElementById('btn-auto-build').onclick = () => {
     if (!p.built && gold >= p.cost) { gold -= p.cost; p.built = true; builtAny++; }
   });
   if (builtAny > 0) {
-    playTone(1046, 0.3, 0.08); updateHUD(); saveGame();
+    playTone(1046, 0.3, 0.08, 'sine'); updateHUD(); saveGame();
     toast('⚡ 총 ' + builtAny + '개 시설이 한 번에 건설되었습니다!');
   } else { toast('건설 가능한 시설이 없거나 골드가 부족합니다!'); }
 };
@@ -858,7 +945,7 @@ document.getElementById('btn-do-rebirth').onclick = () => {
   gold = 50; fishCount = 0; fishValue = 0; fisherLv = 0; baristaLv = 0;
   customers = new Array(); resetPads();
   rebirthModal.style.display = 'none'; updateHUD(); saveGame();
-  toast('👑 ' + rebirthCount + '차 환생 완료! 영구 배수 증가 & 새 견종 2종 해금!');
+  toast('👑 ' + rebirthCount + '차 환생 완료! 영구 배수 +10% & 새 견종 2종 해금!');
 };
 
 document.getElementById('btn-open-backup').onclick = () => { backupModal.style.display = 'flex'; };
@@ -870,8 +957,7 @@ document.getElementById('btn-edit-letter').onclick = () => {
   if (nextTxt !== null && nextTxt.trim() !== '') {
     customLetterText = nextTxt.trim();
     document.getElementById('letter-body').textContent = customLetterText;
-    saveGame();
-    toast('💌 비밀 편지 내용이 저장되었습니다!');
+    saveGame(); toast('💌 비밀 편지 내용이 저장되었습니다!');
   }
 };
 
@@ -880,8 +966,7 @@ document.getElementById('btn-edit-title').onclick = () => {
   if (nextSign !== null && nextSign.trim() !== '') {
     cafeSignText = nextSign.trim();
     document.getElementById('title-main-text').textContent = cafeSignText;
-    saveGame();
-    toast('✨ 카페 간판 이름이 변경되었습니다!');
+    saveGame(); toast('✨ 카페 간판 이름이 변경되었습니다!');
   }
 };
 
@@ -936,39 +1021,57 @@ function endJoy(e) {
 canvas.addEventListener('touchend', endJoy);
 canvas.addEventListener('touchcancel', endJoy);
 
-document.getElementById('btn-jump').onclick = () => { if (player.z === 0) { player.vz = 9.5; playTone(600, 0.12, 0.05); } };
+document.getElementById('btn-jump').onclick = () => { if (player.z === 0) { player.vz = 9.5; playTone(600, 0.12, 0.05, 'sine'); } };
 
-function drawMountain(cx, cy, w, h) {
-  const grad = ctx.createLinearGradient(cx, cy - h, cx, cy);
-  grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.45, '#cfd8dc'); grad.addColorStop(1, '#546e7a');
-  ctx.fillStyle = grad;
-  ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.lineTo(cx, cy - h); ctx.lineTo(cx + w, cy); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.38, cy - h * 0.62); ctx.lineTo(cx, cy - h); ctx.lineTo(cx + w * 0.38, cy - h * 0.62);
-  ctx.lineTo(cx + w * 0.15, cy - h * 0.5); ctx.lineTo(cx, cy - h * 0.58); ctx.lineTo(cx - w * 0.15, cy - h * 0.5); ctx.fill();
+function draw3DMountain(cx, cy, w, h) {
+  // 왼쪽 밝은 사면 + 오른쪽 입체 그림자 사면
+  ctx.fillStyle = '#78909c';
+  ctx.beginPath(); ctx.moveTo(cx - w, cy); ctx.lineTo(cx, cy - h); ctx.lineTo(cx, cy); ctx.fill();
+  ctx.fillStyle = '#455a64';
+  ctx.beginPath(); ctx.moveTo(cx, cy - h); ctx.lineTo(cx + w, cy); ctx.lineTo(cx, cy); ctx.fill();
+  // 3D 만년설 봉우리
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.moveTo(cx - w * 0.38, cy - h * 0.62); ctx.lineTo(cx, cy - h); ctx.lineTo(cx, cy - h * 0.56); ctx.lineTo(cx - w * 0.16, cy - h * 0.48); ctx.fill();
+  ctx.fillStyle = '#cfd8dc';
+  ctx.beginPath(); ctx.moveTo(cx, cy - h); ctx.lineTo(cx + w * 0.38, cy - h * 0.62); ctx.lineTo(cx + w * 0.16, cy - h * 0.48); ctx.lineTo(cx, cy - h * 0.56); ctx.fill();
 }
 
-function drawRealisticChar(sx, sy, z, walk, dir, shirtColor) {
+function draw3DTree(tx, ty, isSnow) {
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(tx + 6, ty + 4, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#5d4037';
+  ctx.fillRect(tx - 4, ty - 18, 8, 20);
+  const c1 = isSnow ? '#b0bec5' : '#2e7d32';
+  const c2 = isSnow ? '#eceff1' : '#43a047';
+  const c3 = isSnow ? '#ffffff' : '#66bb6a';
+  ctx.fillStyle = c1; ctx.beginPath(); ctx.arc(tx, ty - 26, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(tx - 3, ty - 34, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = c3; ctx.beginPath(); ctx.arc(tx - 4, ty - 42, 11, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawRealisticChar(sx, sy, z, walk, dir, shirtColor, inBath) {
   ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 4, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
-  const py = sy - z;
-  const swing = Math.sin(walk) * 6;
+  const py = sy - z + (inBath ? 14 : 0);
+  const swing = inBath ? 0 : Math.sin(walk) * 6;
 
-  ctx.fillStyle = '#2c3e50';
-  ctx.beginPath(); ctx.roundRect(sx - 9, py - 22 + swing, 7, 20, 4); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(sx + 2, py - 22 - swing, 7, 20, 4); ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.roundRect(sx - 10, py - 5 + swing, 9, 5, 2); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(sx + 1, py - 5 - swing, 9, 5, 2); ctx.fill();
+  if (!inBath) {
+    ctx.fillStyle = '#2c3e50';
+    ctx.beginPath(); ctx.roundRect(sx - 9, py - 22 + swing, 7, 20, 4); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx + 2, py - 22 - swing, 7, 20, 4); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(sx - 10, py - 5 + swing, 9, 5, 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx + 1, py - 5 - swing, 9, 5, 2); ctx.fill();
 
-  ctx.fillStyle = shirtColor || '#ff7043';
-  ctx.beginPath(); ctx.roundRect(sx - 13, py - 45, 26, 25, 8); ctx.fill();
-  ctx.fillStyle = '#fff8e1';
-  ctx.beginPath(); ctx.roundRect(sx - 9, py - 39, 18, 18, 4); ctx.fill();
+    ctx.fillStyle = shirtColor || '#ff7043';
+    ctx.beginPath(); ctx.roundRect(sx - 13, py - 45, 26, 25, 8); ctx.fill();
+    ctx.fillStyle = '#fff8e1';
+    ctx.beginPath(); ctx.roundRect(sx - 9, py - 39, 18, 18, 4); ctx.fill();
 
-  ctx.fillStyle = '#ffe0bd';
-  ctx.beginPath(); ctx.roundRect(sx - 19, py - 43 - swing, 6, 20, 3); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(sx + 13, py - 43 + swing, 6, 20, 3); ctx.fill();
+    ctx.fillStyle = '#ffe0bd';
+    ctx.beginPath(); ctx.roundRect(sx - 19, py - 43 - swing, 6, 20, 3); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx + 13, py - 43 + swing, 6, 20, 3); ctx.fill();
+  }
 
   ctx.fillStyle = '#ffe0bd';
   ctx.beginPath(); ctx.arc(sx, py - 56, 12, 0, Math.PI * 2); ctx.fill();
@@ -978,9 +1081,9 @@ function drawRealisticChar(sx, sy, z, walk, dir, shirtColor) {
   ctx.beginPath(); ctx.roundRect(sx - 13, py - 60, 26, 7, 4); ctx.fill();
 
   const eyeOff = dir * 3.5;
-  ctx.fillStyle = 'rgba(255,112,67,0.35)';
-  ctx.beginPath(); ctx.arc(sx - 6 + eyeOff, py - 53, 2.5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(sx + 6 + eyeOff, py - 53, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,112,67,0.45)';
+  ctx.beginPath(); ctx.arc(sx - 6 + eyeOff, py - 53, 2.8, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(sx + 6 + eyeOff, py - 53, 2.8, 0, Math.PI * 2); ctx.fill();
 
   ctx.fillStyle = '#1b1b1b';
   ctx.beginPath(); ctx.arc(sx - 4.5 + eyeOff, py - 56, 2.2, 0, Math.PI * 2); ctx.fill();
@@ -989,43 +1092,45 @@ function drawRealisticChar(sx, sy, z, walk, dir, shirtColor) {
   ctx.beginPath(); ctx.arc(sx - 5 + eyeOff, py - 57, 0.8, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(sx + 4 + eyeOff, py - 57, 0.8, 0, Math.PI * 2); ctx.fill();
 }
-function drawRealisticDog(sx, sy, z, b, time, dir, accId) {
+function drawRealisticDog(sx, sy, z, b, time, dir, accId, inBath) {
   ctx.fillStyle = 'rgba(0,0,0,0.2)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, b.size * 0.9, 6, 0, 0, Math.PI * 2); ctx.fill();
-  const py = sy - z;
+  const py = sy - z + (inBath ? 10 : 0);
   const bw = b.size * b.len * 1.45;
   const bh = b.size * 0.85;
   const tailWag = Math.sin(time * 0.018) * 7;
 
-  if (accId === 'wings') {
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    const flap = Math.sin(time * 0.02) * 5;
-    ctx.beginPath(); ctx.ellipse(sx - 4, py - bh - 12 + flap, 12, 6, -0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(sx + 4, py - bh - 12 + flap, 12, 6, 0.4, 0, Math.PI * 2); ctx.fill();
-  }
+  if (!inBath) {
+    if (accId === 'wings') {
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      const flap = Math.sin(time * 0.02) * 5;
+      ctx.beginPath(); ctx.ellipse(sx - 4, py - bh - 12 + flap, 12, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(sx + 4, py - bh - 12 + flap, 12, 6, 0.4, 0, Math.PI * 2); ctx.fill();
+    }
 
-  ctx.strokeStyle = b.ear; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(sx - dir * (bw * 0.45), py - bh * 0.8);
-  ctx.quadraticCurveTo(sx - dir * (bw * 0.75), py - bh * 1.1, sx - dir * (bw * 0.7), py - bh * 1.45 + tailWag);
-  ctx.stroke();
+    ctx.strokeStyle = b.ear; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(sx - dir * (bw * 0.45), py - bh * 0.8);
+    ctx.quadraticCurveTo(sx - dir * (bw * 0.75), py - bh * 1.1, sx - dir * (bw * 0.7), py - bh * 1.45 + tailWag);
+    ctx.stroke();
 
-  ctx.fillStyle = b.body;
-  ctx.beginPath(); ctx.roundRect(sx - bw * 0.42, py - 11, 5.5, 11, 3); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(sx + bw * 0.25, py - 11, 5.5, 11, 3); ctx.fill();
-
-  const bodyGrad = ctx.createLinearGradient(sx, py - bh - 10, sx, py - 5);
-  bodyGrad.addColorStop(0, b.body); bodyGrad.addColorStop(1, b.ear);
-  ctx.fillStyle = bodyGrad;
-  ctx.beginPath(); ctx.roundRect(sx - bw * 0.5, py - bh - 7, bw, bh, bh * 0.45); ctx.fill();
-
-  if (b.style === 'spots') {
-    ctx.fillStyle = '#263238';
-    ctx.beginPath(); ctx.arc(sx - bw * 0.15, py - bh * 0.7, 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(sx + bw * 0.15, py - bh * 0.5, 3, 0, Math.PI * 2); ctx.fill();
-  } else if (b.style === 'fluffy' || b.style === 'afro') {
     ctx.fillStyle = b.body;
-    ctx.beginPath(); ctx.arc(sx, py - bh - 4, bh * 0.58, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx - bw * 0.42, py - 11, 5.5, 11, 3); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(sx + bw * 0.25, py - 11, 5.5, 11, 3); ctx.fill();
+
+    const bodyGrad = ctx.createLinearGradient(sx, py - bh - 10, sx, py - 5);
+    bodyGrad.addColorStop(0, b.body); bodyGrad.addColorStop(1, b.ear);
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath(); ctx.roundRect(sx - bw * 0.5, py - bh - 7, bw, bh, bh * 0.45); ctx.fill();
+
+    if (b.style === 'spots') {
+      ctx.fillStyle = '#263238';
+      ctx.beginPath(); ctx.arc(sx - bw * 0.15, py - bh * 0.7, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx + bw * 0.15, py - bh * 0.5, 3, 0, Math.PI * 2); ctx.fill();
+    } else if (b.style === 'fluffy' || b.style === 'afro') {
+      ctx.fillStyle = b.body;
+      ctx.beginPath(); ctx.arc(sx, py - bh - 4, bh * 0.58, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
   const hx = sx + dir * (bw * 0.42);
@@ -1069,7 +1174,7 @@ function drawRealisticDog(sx, sy, z, b, time, dir, accId) {
 }
 
 function drawCustomer(sx, sy, c) {
-  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = c.type.color;
   ctx.beginPath(); ctx.roundRect(sx - 11, sy - 32, 22, 24, 8); ctx.fill();
@@ -1094,7 +1199,7 @@ function drawCustomer(sx, sy, c) {
 }
 
 function drawStaff(sx, sy, color, label) {
-  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = color;
   ctx.beginPath(); ctx.roundRect(sx - 10, sy - 30, 20, 22, 7); ctx.fill();
@@ -1102,7 +1207,7 @@ function drawStaff(sx, sy, color, label) {
   ctx.fillStyle = '#222';
   ctx.beginPath(); ctx.arc(sx - 3.5, sy - 39, 1.8, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(sx + 3.5, sy - 39, 1.8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillStyle = 'rgba(0,0,0,0.65)';
   ctx.beginPath(); ctx.roundRect(sx - 34, sy - 63, 68, 15, 6); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, sx, sy - 52);
@@ -1116,10 +1221,11 @@ function loop(time) {
   saveTimer += dt;
   if (saveTimer > 5) { saveTimer = 0; saveGame(); }
   if (digCooldown > 0) digCooldown = Math.max(0, digCooldown - dt);
+  if (fireworkCooldown > 0) fireworkCooldown = Math.max(0, fireworkCooldown - dt);
 
   if (fireworkMode) {
     fireworkTimer -= dt;
-    if (Math.random() < 0.08) spawnFireworkBurst(W * (0.2 + Math.random() * 0.6), H * (0.15 + Math.random() * 0.3));
+    if (Math.random() < 0.04) spawnFireworkBurst(W * (0.25 + Math.random() * 0.5), H * (0.18 + Math.random() * 0.25));
     if (fireworkTimer <= 0) fireworkMode = false;
   }
 
@@ -1134,13 +1240,16 @@ function loop(time) {
   const inSnowZone = (player.y < -260);
   document.getElementById('zone-badge').textContent = inSnowZone ? '🏔️ 설산 온천 캠핑장' : '🏝️ 해변 카페';
 
-  const hasHotSpring = pads.some(p => p.type === 'hotspring' && p.built);
-  if (hasHotSpring) {
+  const hotSpringPad = pads.find(p => p.type === 'hotspring' && p.built);
+  const isBathing = Boolean(hotSpringPad && Math.hypot(player.x - hotSpringPad.x, player.y - hotSpringPad.y) < 52);
+
+  if (hotSpringPad) {
     hotSpringTimer += dt;
     if (hotSpringTimer >= 3.0) {
       hotSpringTimer = 0;
-      const spaGold = Math.round(60 * getTotalMultiplier());
+      const spaGold = Math.round((isBathing ? 90 : 45) * getTotalMultiplier());
       gold += spaGold; updateHUD();
+      if (isBathing) toast('♨️ 노천 온천 입욕 힐링 수익 +' + spaGold + 'G!');
     }
   }
 
@@ -1151,7 +1260,7 @@ function loop(time) {
     } else if (Math.hypot(player.x - item.x, player.y - item.y) < 32) {
       item.active = false; item.respawn = 12; stats.forageCount++;
       const earned = Math.round(item.val * getTotalMultiplier());
-      gold += earned; playTone(987, 0.15, 0.06);
+      gold += earned; playTone(987, 0.15, 0.06, 'sine');
       updateHUD(); saveGame();
       toast('🌿 ' + item.name + ' 채집 판매! +' + earned + 'G!');
     }
@@ -1162,7 +1271,7 @@ function loop(time) {
     const interval = Math.max(1.2, 5.0 - fisherLv * 0.5);
     if (fisherTimer >= interval) {
       fisherTimer = 0;
-      const autoFish = FISH_TYPES.at(Math.min(4, Math.floor(Math.random() * (2 + fisherLv * 0.5))));
+      const autoFish = FISH_TYPES.at(Math.floor(Math.random() * Math.min(FISH_TYPES.length, 10 + fisherLv)));
       autoFish.caught++; stats.totalFish++;
       fishCount++; fishValue += autoFish.price; updateHUD();
     }
@@ -1208,6 +1317,7 @@ function loop(time) {
   else if (fishState === 'reeling') btnInt.innerHTML = '🔥<br>낚아채기!';
   else if (Math.hypot(player.x + 175, player.y + 80) < 45) btnInt.innerHTML = '💌<br>편지 읽기';
   else if (Math.hypot(player.x + 155, player.y - 120) < 45) btnInt.innerHTML = '🎵<br>거리 공연';
+  else if (isBathing) btnInt.innerHTML = '♨️<br>온천 목욕';
   else if (player.y > 260) btnInt.innerHTML = '🎣<br>해변 낚시';
   else if (player.y < -360 && Math.hypot(player.x - 110, player.y + 420) < 55) btnInt.innerHTML = '❄️<br>빙어 낚시';
   else btnInt.innerHTML = '🐾<br>쓰다듬기';
@@ -1222,14 +1332,14 @@ function loop(time) {
   if (Math.hypot(player.x, player.y + 50) < 38 && fishCount > 0) {
     const mult = getTotalMultiplier();
     const earned = Math.round(fishValue * mult);
-    gold += earned; playTone(880, 0.2, 0.07);
+    gold += earned; playTone(880, 0.2, 0.07, 'sine');
     toast('💰 물고기 ' + fishCount + '마리 판매! (x' + mult + '배) +' + earned + 'G!');
     fishCount = 0; fishValue = 0; updateHUD(); saveGame();
   }
 
   pads.forEach(p => {
     if (!p.built && Math.hypot(player.x - p.x, player.y - p.y) < 36 && gold >= p.cost) {
-      gold -= p.cost; p.built = true; playTone(1046, 0.25, 0.07);
+      gold -= p.cost; p.built = true; playTone(1046, 0.25, 0.07, 'sine');
       updateHUD(); saveGame();
       toast('✨ ' + p.name + ' 건설 완료!');
     }
@@ -1276,31 +1386,50 @@ function loop(time) {
 
   ctx.fillStyle = fireworkMode ? '#1a237e' : w.sky;
   ctx.fillRect(0, 0, W, H);
-  drawMountain(camX - 180, camY - 520, 160, 220);
-  drawMountain(camX + 20, camY - 540, 210, 280);
-  drawMountain(camX + 210, camY - 510, 150, 200);
+  draw3DMountain(camX - 180, camY - 520, 160, 220);
+  draw3DMountain(camX + 20, camY - 540, 210, 280);
+  draw3DMountain(camX + 210, camY - 510, 150, 200);
 
+  // 3D 설산 온천 캠핑장 입체 절벽 & 설원
+  ctx.fillStyle = '#b0bec5';
+  ctx.beginPath(); ctx.ellipse(camX, camY - 425, 244, 174, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#eceff1';
   ctx.beginPath(); ctx.ellipse(camX, camY - 440, 240, 170, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.ellipse(camX, camY - 445, 215, 145, 0, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = '#81d4fa';
-  ctx.beginPath(); ctx.ellipse(camX + 110, camY - 420, 46, 30, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#01579b'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('❄️ 빙어 얼음낚시', camX + 110, camY - 416);
+  draw3DTree(camX - 195, camY - 470, true);
+  draw3DTree(camX + 190, camY - 460,
+  draw3DTree(camX + 190, camY - 460, true);
 
-  ctx.fillStyle = '#29b6f6'; ctx.fillRect(0, camY + 180, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,0.22)';
-  for (let wx = -300; wx <= 300; wx += 90) {
-    const waveOff = Math.sin(time * 0.004 + wx) * 8;
-    ctx.beginPath(); ctx.roundRect(camX + wx + waveOff, camY + 290, 45, 5, 3); ctx.fill();
+  ctx.fillStyle = '#4fc3f7';
+  ctx.beginPath(); ctx.ellipse(camX + 110, camY - 420, 48, 32, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#b3e5fc';
+  ctx.beginPath(); ctx.ellipse(camX + 110, camY - 422, 42, 26, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#01579b'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('❄️ 빙어 얼음낚시', camX + 110, camY - 418);
+
+  ctx.fillStyle = '#0288d1'; ctx.fillRect(0, camY + 180, W, H);
+  ctx.fillStyle = '#29b6f6'; ctx.fillRect(0, camY + 195, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  for (let wx = -320; wx <= 320; wx += 85) {
+    const waveOff = Math.sin(time * 0.004 + wx) * 10;
+    ctx.beginPath(); ctx.roundRect(camX + wx + waveOff, camY + 290, 50, 6, 3); ctx.fill();
   }
 
+  ctx.fillStyle = '#d4a359';
+  ctx.beginPath(); ctx.ellipse(camX, camY + 34, 384, 282, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffe082';
   ctx.beginPath(); ctx.ellipse(camX, camY + 20, 380, 280, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#689f38';
+  ctx.beginPath(); ctx.ellipse(camX, camY + 18, 347, 252, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#8bc34a';
   ctx.beginPath(); ctx.ellipse(camX, camY + 10, 345, 250, 0, 0, Math.PI * 2); ctx.fill();
+
+  draw3DTree(camX - 295, camY - 40, false);
+  draw3DTree(camX + 295, camY - 30, false);
+  draw3DTree(camX - 270, camY + 150, false);
+  draw3DTree(camX + 275, camY + 145, false);
 
   ctx.fillStyle = '#ffab91';
   ctx.beginPath(); ctx.ellipse(camX - 155, camY + 120, 38, 22, 0, 0, Math.PI * 2); ctx.fill();
@@ -1310,7 +1439,7 @@ function loop(time) {
   FORAGE_ITEMS.forEach(item => {
     if (!item.active) return;
     const fx = camX + item.x, fy = camY + item.y;
-    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
     ctx.beginPath(); ctx.ellipse(fx, fy + 6, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = item.color;
     ctx.beginPath(); ctx.arc(fx, fy - 4 + Math.sin(time * 0.006) * 3, 9, 0, Math.PI * 2); ctx.fill();
@@ -1318,21 +1447,25 @@ function loop(time) {
     ctx.fillText(item.name.split(' ').at(1), fx, fy - 16);
   });
 
-  ctx.fillStyle = '#8d6e63';
-  ctx.fillRect(camX - 32, camY + 230, 64, 160);
+  ctx.fillStyle = '#5d4037'; ctx.fillRect(camX - 32, camY + 236, 64, 160);
+  ctx.fillStyle = '#8d6e63'; ctx.fillRect(camX - 32, camY + 230, 64, 160);
 
   const curTheme = THEMES.at(themeIdx);
+  ctx.fillStyle = curTheme.trim;
+  ctx.beginPath(); ctx.roundRect(camX - 215, camY - 140, 430, 240, 16); ctx.fill();
   ctx.fillStyle = curTheme.deck;
   ctx.beginPath(); ctx.roundRect(camX - 215, camY - 150, 430, 240, 16); ctx.fill();
-  ctx.strokeStyle = curTheme.trim; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = curTheme.trim; ctx.lineWidth = 3; ctx.stroke();
 
+  ctx.fillStyle = '#3e2723';
+  ctx.beginPath(); ctx.roundRect(camX - 85, camY - 201, 170, 30, 8); ctx.fill();
   ctx.fillStyle = '#4e342e';
   ctx.beginPath(); ctx.roundRect(camX - 85, camY - 205, 170, 30, 8); ctx.fill();
   ctx.fillStyle = '#ffe082'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(cafeSignText, camX, camY - 185);
 
-  ctx.fillStyle = '#6d4c41';
-  ctx.beginPath(); ctx.roundRect(camX - 90, camY - 135, 180, 34, 6); ctx.fill();
+  ctx.fillStyle = '#5d4037'; ctx.beginPath(); ctx.roundRect(camX - 90, camY - 131, 180, 34, 6); ctx.fill();
+  ctx.fillStyle = '#6d4c41'; ctx.beginPath(); ctx.roundRect(camX - 90, camY - 135, 180, 34, 6); ctx.fill();
   ctx.fillStyle = '#5d4037'; ctx.fillRect(camX - 177, camY - 95, 4, 22);
   ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.roundRect(camX - 186, camY - 110, 22, 16, 4); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif';
@@ -1340,6 +1473,7 @@ function loop(time) {
 
   new Array(-200, 200).forEach(lx => {
     ctx.fillStyle = '#37474f'; ctx.fillRect(camX + lx - 3, camY - 140, 6, 50);
+    ctx.fillStyle = 'rgba(255,245,157,0.35)'; ctx.beginPath(); ctx.arc(camX + lx, camY - 144, 18, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff59d'; ctx.beginPath(); ctx.arc(camX + lx, camY - 144, 9, 0, Math.PI * 2); ctx.fill();
   });
 
@@ -1357,21 +1491,26 @@ function loop(time) {
       ctx.fillText(p.name, px, py - 2);
       ctx.fillText(p.cost + 'G', px, py + 11);
     } else if (p.type === 'bridge') {
-      ctx.fillStyle = '#8d6e63';
-      ctx.fillRect(px - 34, py - 95, 68, 120);
+      ctx.fillStyle = '#5d4037'; ctx.fillRect(px - 34, py - 90, 68, 120);
+      ctx.fillStyle = '#8d6e63'; ctx.fillRect(px - 34, py - 95, 68, 120);
       ctx.fillStyle = '#d7ccc8';
       ctx.fillRect(px - 34, py - 95, 6, 120);
       ctx.fillRect(px + 28, py - 95, 6, 120);
     } else if (p.type === 'hotspring') {
+      ctx.fillStyle = '#546e7a'; ctx.beginPath(); ctx.ellipse(px, py + 4, 58, 38, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#78909c'; ctx.beginPath(); ctx.ellipse(px, py, 56, 36, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#4dd0e1'; ctx.beginPath(); ctx.ellipse(px, py - 2, 46, 28, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('♨️ 온천 힐링 중', px, py - 18 + Math.sin(time * 0.005) * 4);
+      ctx.fillStyle = '#26c6da'; ctx.beginPath(); ctx.ellipse(px, py - 2, 46, 28, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = 'bold 11px sans-serif';
+      const steamY = Math.sin(time * 0.005) * 4;
+      ctx.fillText('♨️ 온천 힐링 스파', px, py - 22 + steamY);
     } else if (p.type === 'fountain') {
+      ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.ellipse(px, py + 3, 38, 24, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#b0bec5'; ctx.beginPath(); ctx.ellipse(px, py, 38, 24, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#4fc3f7'; ctx.beginPath(); ctx.ellipse(px, py - 2, 30, 18, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#e1f5fe'; ctx.beginPath(); ctx.arc(px, py - 14 + Math.sin(time * 0.01) * 3, 7, 0, Math.PI * 2); ctx.fill();
     } else {
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath(); ctx.ellipse(px + 4, py + 2, 28, 15, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.ellipse(px, py - 12, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = p.color;
@@ -1383,8 +1522,28 @@ function loop(time) {
   if (baristaLv > 0) drawStaff(camX + 115, camY - 110, '#f4c465', '바리스타 Lv.' + baristaLv);
 
   customers.forEach(c => drawCustomer(camX + c.x, camY + c.y, c));
-  drawRealisticDog(camX + dog.x, camY + dog.y, dog.z, ALL_DOGS.at(dogIdx), time, dog.dir, ACCS.at(accIdx).id);
-  drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, OUTFITS.at(outfitIdx).color);
+  drawRealisticDog(camX + dog.x, camY + dog.y, dog.z, ALL_DOGS.at(dogIdx), time, dog.dir, ACCS.at(accIdx).id, isBathing);
+  drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, OUTFITS.at(outfitIdx).color, isBathing);
+  if (isBathing && hotSpringPad) {
+    const px = camX + hotSpringPad.x, py = camY + hotSpringPad.y;
+    ctx.fillStyle = 'rgba(77, 208, 225, 0.55)';
+    ctx.beginPath(); ctx.ellipse(px, py + 4, 44, 22, 0, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif';
+    ctx.fillText('♨️', px - 18, py - 38 + Math.sin(time * 0.008) * 5);
+    ctx.fillText('💕', px + 20, py - 42 + Math.cos(time * 0.008) * 5);
+  }
+
+  clouds.forEach(cl => {
+    cl.x += cl.spd * dt;
+    if (cl.x > 420) cl.x = -420;
+    const cx = camX + cl.x, cy = camY + cl.y;
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.beginPath(); ctx.ellipse(cx + 25, cy + 75, cl.w * 0.6, 16, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.beginPath(); ctx.arc(cx, cy, cl.w * 0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + cl.w * 0.25, cy - 6, cl.w * 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - cl.w * 0.25, cy - 3, cl.w * 0.28, 0, Math.PI * 2); ctx.fill();
+  });
 
   if (fishState !== 'idle') {
     const px = camX + player.x, py = camY + player.y - 35;
@@ -1407,12 +1566,12 @@ function loop(time) {
 
   for (let i = fireworks.length - 1; i >= 0; i--) {
     const fw = fireworks.at(i);
-    fw.x += fw.vx; fw.y += fw.vy; fw.vy += 0.04; fw.life -= 0.018;
+    fw.x += fw.vx; fw.y += fw.vy; fw.vy += 0.03; fw.life -= 0.015;
     if (fw.life <= 0) { fireworks.splice(i, 1); continue; }
     ctx.globalAlpha = fw.life;
     ctx.fillStyle = fw.color;
-    ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('❤️', fw.x, fw.y);
+    ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('✨', fw.x, fw.y);
     ctx.globalAlpha = 1;
   }
 }

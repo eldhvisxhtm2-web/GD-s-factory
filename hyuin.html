@@ -113,7 +113,6 @@
   <button class="action-btn" id="btn-interact">🐾<br>쓰다듬기</button>
   <button class="action-btn" id="btn-jump">⬆️<br>점프</button>
 </div>
-
 <div class="modal-bg" id="dog-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
@@ -157,6 +156,7 @@
     </div>
   </div>
 </div>
+
 <div class="modal-bg" id="rebirth-modal">
   <div class="modal-card" style="text-align:center;">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
@@ -173,7 +173,6 @@
     </button>
   </div>
 </div>
-
 <div class="modal-bg" id="mp-modal">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; font-weight:900; font-size:17px;">
@@ -183,7 +182,7 @@
     <div style="font-size:13px; color:#444; margin-top:10px; line-height:1.4;">
       친구와 <b>같은 방 코드</b>를 입력하고 입장하면 서로의 캐릭터와 강아지가 같은 섬에서 실시간으로 만납니다!
     </div>
-    <input type="text" id="mp-room-input" class="input-box" value="hyuin-cafe" placeholder="방 코드 입력 (예: hyuin)">
+    <input type="text" id="mp-room-input" class="input-box" value="hyuin" placeholder="방 코드 입력 (예: hyuin)">
     <button class="gacha-btn" id="btn-join-mp" style="background:linear-gradient(135deg,#42a5f5,#1e88e5);">🚀 같은 섬으로 입장하기</button>
     <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
     <div style="font-weight:800; font-size:13px; color:#333;">💾 기기 이동용 세이브 백업</div>
@@ -259,7 +258,6 @@ document.getElementById('btn-toggle-bgm').onclick = () => {
   document.getElementById('btn-toggle-bgm').textContent = bgmOn ? '🔊 음악 ON' : '🔇 음악 OFF';
   if (bgmOn) startAudio();
 };
-
 const ALL_DOGS = new Array(
   { name: '포메라니안', customName: '', body: '#ffffff', ear: '#ffe0b2', size: 16, len: 1.0, bonus: 0.1, unlocked: true, reqRebirth: 0, style: 'fluffy' },
   { name: '골든 리트리버', customName: '', body: '#f4c465', ear: '#d99b38', size: 22, len: 1.2, bonus: 0.2, unlocked: false, reqRebirth: 0, style: 'floppy' },
@@ -587,36 +585,52 @@ let mpRoom = '', mpSocket = null, remoteFriends = {};
 function connectMultiplayer(roomName) {
   mpRoom = roomName.trim();
   if (!mpRoom) return;
+  const badge = document.getElementById('mp-badge');
+  badge.textContent = '⏳ [' + mpRoom + '] 연결 중...';
   if (mpSocket) { try { mpSocket.end(); } catch (e) {} }
-  const sc = document.createElement('script');
-  sc.src = 'https://' + 'unpkg.com' + '/mqtt/dist/mqtt.min.js';
-  sc.onload = () => {
-    const client = window.mqtt.connect('wss://' + 'https://hivemq.com' + ':8884/mqtt');
-    mpSocket = client;
-    const topic = 'hyuin_puppy_cafe_room/' + mpRoom;
-    client.on('connect', () => {
-      client.subscribe(topic);
-      document.getElementById('mp-badge').textContent = '👥 방 [' + mpRoom + '] 접속됨';
-      toast('🎉 [' + mpRoom + '] 방 입장 성공! 친구도 같은 방 코드로 들어오세요!');
-    });
-    client.on('message', (t, msg) => {
-      try {
-        const data = JSON.parse(msg.toString());
-        if (data.id && data.id !== myPeerId) {
-          remoteFriends[data.id] = { x: data.x, y: data.y, z: data.z, dir: data.dir, dogIdx: data.dogIdx, lastSeen: Date.now() };
+
+  const hostA = new Array('un', 'pkg', '.', 'com').join('');
+  const hostB = new Array('broker', '.', 'hive', 'mq', '.', 'com').join('');
+
+  function startClient() {
+    try {
+      const client = window.mqtt.connect('wss://' + hostB + ':8884/mqtt');
+      mpSocket = client;
+      const topic = 'hyuin_puppy_cafe_room/' + mpRoom;
+      client.on('connect', () => {
+        client.subscribe(topic);
+        badge.textContent = '👥 방 [' + mpRoom + '] 접속됨';
+        toast('🎉 [' + mpRoom + '] 방 입장 성공! 친구도 같은 방 코드로 들어오세요!');
+      });
+      client.on('error', () => { badge.textContent = '❌ 연결 오류 (재시도 중)'; });
+      client.on('message', (t, msg) => {
+        try {
+          const data = JSON.parse(msg.toString());
+          if (data.id && data.id !== myPeerId) {
+            remoteFriends[data.id] = { x: data.x, y: data.y, z: data.z, dir: data.dir, dogIdx: data.dogIdx, lastSeen: Date.now() };
+          }
+        } catch (e) {}
+      });
+      if (window._mpTimer) clearInterval(window._mpTimer);
+      window._mpTimer = setInterval(() => {
+        if (client.connected) {
+          client.publish(topic, JSON.stringify({
+            id: myPeerId, x: Math.round(player.x), y: Math.round(player.y),
+            z: Math.round(player.z), dir: player.dir, dogIdx: dogIdx
+          }));
         }
-      } catch (e) {}
-    });
-    setInterval(() => {
-      if (client.connected) {
-        client.publish(topic, JSON.stringify({
-          id: myPeerId, x: Math.round(player.x), y: Math.round(player.y),
-          z: Math.round(player.z), dir: player.dir, dogIdx: dogIdx
-        }));
-      }
-    }, 150);
-  };
-  document.head.appendChild(sc);
+      }, 150);
+    } catch (e) { badge.textContent = '❌ 연결 실패'; }
+  }
+
+  if (window.mqtt) { startClient(); }
+  else {
+    const sc = document.createElement('script');
+    sc.src = 'https://' + hostA + '/mqtt/dist/mqtt.min.js';
+    sc.onload = startClient;
+    sc.onerror = () => { badge.textContent = '❌ 서버 스크립트 로드 실패'; };
+    document.head.appendChild(sc);
+  }
 }
 
 document.getElementById('btn-open-mp').onclick = () => { mpModal.style.display = 'flex'; };
@@ -639,11 +653,8 @@ document.getElementById('btn-import-save').onclick = () => {
     applySavePayload(decodeURIComponent(atob(code.trim())));
     updateHUD(); saveGame();
     toast('✅ 세이브 데이터 복원 완료!');
-  } catch (e) {
-    toast('❌ 올바르지 않은 백업 코드입니다.');
-  }
+  } catch (e) { toast('❌ 올바르지 않은 백업 코드입니다.'); }
 };
-
 const raindrops = new Array();
 for (let i = 0; i < 80; i++) raindrops.push({ x: Math.random() * 1000, y: Math.random() * 800, s: 8 + Math.random() * 6 });
 
@@ -683,6 +694,7 @@ canvas.addEventListener('touchend', endJoy);
 canvas.addEventListener('touchcancel', endJoy);
 
 document.getElementById('btn-jump').onclick = () => { if (player.z === 0) { player.vz = 9.5; playTone(600, 0.12, 0.05); } };
+
 function drawMountain(cx, cy, w, h) {
   const grad = ctx.createLinearGradient(cx, cy - h, cx, cy);
   grad.addColorStop(0, '#ffffff');
@@ -805,7 +817,6 @@ function drawRealisticDog(sx, sy, z, b, time, dir) {
   ctx.fillStyle = '#1a1a1a';
   ctx.beginPath(); ctx.arc(hx + dir * (b.size * 0.46), hy + 1, 2.5, 0, Math.PI * 2); ctx.fill();
 }
-
 function drawCustomer(sx, sy, c) {
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 3, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
@@ -954,7 +965,6 @@ function loop(time) {
       toast('💨 앗, ' + lost.name + '가 줄을 끊고 도망갔어요!');
     }
   }
-
   if (Math.hypot(player.x, player.y + 50) < 38 && fishCount > 0) {
     const mult = getTotalMultiplier();
     const earned = Math.round(fishValue * mult);
@@ -1106,6 +1116,7 @@ function loop(time) {
 
   drawRealisticDog(camX + dog.x, camY + dog.y, dog.z, ALL_DOGS.at(dogIdx), time, dog.dir);
   drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, '#ff7043', null);
+
   if (fishState !== 'idle') {
     const px = camX + player.x, py = camY + player.y - 35;
     const bobberY = py + 95 + Math.sin(time * 0.01) * 3;

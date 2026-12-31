@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>세포 왕국 디펜스 : 에볼루션 3D</title>
+<title>세포 왕국 디펜스 : 마스터 에디션</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100dvh;background:#050811;color:#f8fafc;font-family:sans-serif;overflow:hidden;display:flex;justify-content:center}
-#lobby,#app{width:100%;max-width:440px;height:100dvh;background:radial-gradient(circle at top,#1c2747 0%,#0b1021 100%);display:flex;flex-direction:column;padding:8px;gap:6px;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.9)}
+#lobby,#app{width:100%;max-width:440px;height:100dvh;background:radial-gradient(circle at top,#1c2747 0%,#0b1021 100%);display:flex;flex-direction:column;padding:7px;gap:5px;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.9)}
 .hide{display:none!important}
-.panel{background:linear-gradient(180deg,#232f52 0%,#141c33 100%);border:1px solid #3b4f82;border-top-color:#5a75b8;border-radius:12px;box-shadow:0 4px 0 #090d1a,0 6px 12px rgba(0,0,0,.5)}
-button{border:none;color:#fff;font-family:inherit;cursor:pointer;border-radius:10px;font-weight:800;transition:transform .08s,box-shadow .08s;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
-button:active{transform:translateY(3px);box-shadow:none!important}
+.panel{background:linear-gradient(180deg,#232f52 0%,#141c33 100%);border:1px solid #3b4f82;border-top-color:#5a75b8;border-radius:11px;box-shadow:0 3px 0 #090d1a,0 5px 10px rgba(0,0,0,.5)}
+button{border:none;color:#fff;font-family:inherit;cursor:pointer;border-radius:9px;font-weight:800;transition:transform .08s,box-shadow .08s;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
+button:active{transform:translateY(2px);box-shadow:none!important}
 button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .col{display:flex;flex-direction:column}
 .f1{flex:1;min-height:0}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
 .b-gold{background:linear-gradient(180deg,#fbbf24,#d97706);color:#090d16;box-shadow:0 3px 0 #78350f;text-shadow:none}
 .b-green{background:linear-gradient(180deg,#34d399,#059669);color:#041f15;box-shadow:0 3px 0 #064e3b;text-shadow:none}
@@ -26,15 +27,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .b-purple{background:linear-gradient(180deg,#c084fc,#7e22ce);box-shadow:0 3px 0 #4c1d95}
 .b-red{background:linear-gradient(180deg,#fb7185,#e11d48);box-shadow:0 3px 0 #881337}
 .b-slate{background:linear-gradient(180deg,#64748b,#334155);box-shadow:0 3px 0 #0f172a}
-@keyframes floatCell{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.06)}}
+@keyframes floatCell{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
 .float-anim{animation:floatCell 2.6s ease-in-out infinite}
 .currency{background:linear-gradient(180deg,#26334d,#172033);padding:4px 7px;border-radius:8px;border:1px solid #3b4d70;font-size:11px;font-weight:800;box-shadow:0 2px 0 #090d1a}
-.hp-wrap{width:56px;height:13px;background:#0f172a;border-radius:7px;overflow:hidden;border:1px solid #334155}
+.hp-wrap{width:52px;height:12px;background:#0f172a;border-radius:6px;overflow:hidden;border:1px solid #334155}
 .hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#f87171,#dc2626);transition:width .2s}
-.canvas-wrap{position:relative;width:100%;flex:1;min-height:135px;border-radius:14px;overflow:hidden;border:2px solid #3b4f82;background:radial-gradient(circle at center,#1b4332 0%,#0b1f14 100%);box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 4px 0 #090d1a}
+.canvas-wrap{position:relative;width:100%;flex:1;min-height:130px;border-radius:13px;overflow:hidden;border:2px solid #3b4f82;background:#0b1f14;box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 3px 0 #090d1a}
 canvas{display:block;width:100%;height:100%}
-.inv-grid{background:#0b1120;padding:5px;border-radius:12px;border:1px solid #26334d;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
-.slot{aspect-ratio:1/1.05;background:linear-gradient(180deg,#24314a,#161f30);border-radius:7px;border:1.5px solid #3b4d70;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:0 2px 0 #090d16}
+.inv-grid{background:#0b1120;padding:4px;border-radius:11px;border:1px solid #26334d;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.slot{aspect-ratio:1/1.02;background:linear-gradient(180deg,#24314a,#161f30);border-radius:6px;border:1.5px solid #3b4d70;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #090d16}
 .slot.selected{border-color:#facc15;box-shadow:0 0 10px rgba(250,204,21,.8);transform:scale(1.06)}
 .slot.locked{background:#0f172a;border-style:dashed;opacity:.75;font-size:9px;text-align:center;box-shadow:none}
 .slot-label{font-size:7px;font-weight:900;margin-top:1px}
@@ -42,7 +43,7 @@ canvas{display:block;width:100%;height:100%}
 .tier-MYTHIC{border-color:#f43f5e;color:#fda4af;background:linear-gradient(180deg,#4c1d2e,#260e17)}.tier-GOD{border-color:#a855f7;color:#d8b4fe;background:linear-gradient(180deg,#3b1d5e,#1d0e30)}
 .tier-ORIGIN{border-color:#ec4899;color:#f9a8d4;background:linear-gradient(180deg,#591c3c,#2b0d1d)}.tier-CREATOR{border-color:#fef08a;color:#fef08a;background:linear-gradient(135deg,#713f12,#581c87)}
 .modal{position:fixed;inset:0;background:rgba(3,6,15,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(3px)}
-#toast{position:fixed;top:46px;left:50%;transform:translateX(-50%);background:#0f172a;border:1.5px solid #fbbf24;color:#fde047;font-size:12px;font-weight:800;padding:7px 14px;border-radius:99px;z-index:99;white-space:nowrap;box-shadow:0 5px 15px rgba(0,0,0,.7)}
+#toast{position:fixed;top:44px;left:50%;transform:translateX(-50%);background:#0f172a;border:1.5px solid #fbbf24;color:#fde047;font-size:11px;font-weight:800;padding:6px 14px;border-radius:99px;z-index:99;white-space:nowrap;box-shadow:0 5px 15px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -58,12 +59,13 @@ canvas{display:block;width:100%;height:100%}
     <span class="panel" style="padding:4px 9px;font-size:11px;font-weight:900;color:#fbbf24">🗼 탑 <span id="tower-lv">1</span>층</span>
   </div>
 
-  <div class="g5" style="margin-top:2px">
-    <button onclick="openModal('m-daily')" class="b-gold" style="padding:6px 2px;font-size:10px">📅 출석</button>
-    <button onclick="openQuest()" class="b-blue" style="padding:6px 2px;font-size:10px">📋 미션</button>
-    <button onclick="openCodex()" class="b-purple" style="padding:6px 2px;font-size:10px">📖 도감</button>
-    <button onclick="openModal('m-roulette')" class="b-green" style="padding:6px 2px;font-size:10px">🎰 룰렛</button>
-    <button onclick="openRank()" class="b-red" style="padding:6px 2px;font-size:10px">🏆 랭킹</button>
+  <div class="g6" style="margin-top:2px">
+    <button onclick="openModal('m-daily')" class="b-gold" style="padding:6px 1px;font-size:9.5px">📅출석</button>
+    <button onclick="openQuest()" class="b-blue" style="padding:6px 1px;font-size:9.5px">📋미션</button>
+    <button onclick="openEquip()" class="b-purple" style="padding:6px 1px;font-size:9.5px">🛡️장비</button>
+    <button onclick="openCodex()" class="b-slate" style="padding:6px 1px;font-size:9.5px">📖도감</button>
+    <button onclick="openModal('m-roulette')" class="b-green" style="padding:6px 1px;font-size:9.5px">🎰룰렛</button>
+    <button onclick="openRank()" class="b-red" style="padding:6px 1px;font-size:9.5px">🏆랭킹</button>
   </div>
 
   <div class="col f1" style="margin:6px 0;overflow-y:auto;justify-content:center">
@@ -72,8 +74,8 @@ canvas{display:block;width:100%;height:100%}
 
       <div style="display:flex;align-items:center;gap:14px">
         <button onclick="chgCh(-1)" class="b-slate" style="width:36px;height:36px;border-radius:50%">◀</button>
-        <div style="width:142px;height:142px;border-radius:22px;background:radial-gradient(circle at top,#2d3e70,#11182c);border:2px solid #818cf8;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 8px 0 #090d1a,0 14px 24px rgba(0,0,0,.7),inset 0 2px 4px rgba(255,255,255,.25)">
-          <div id="ch-ico" class="float-anim" style="font-size:54px;margin-bottom:6px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))">🧬</div>
+        <div style="width:140px;height:140px;border-radius:22px;background:radial-gradient(circle at top,#2d3e70,#11182c);border:2px solid #818cf8;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 8px 0 #090d1a,0 14px 24px rgba(0,0,0,.7),inset 0 2px 4px rgba(255,255,255,.25)">
+          <div id="ch-ico" class="float-anim" style="font-size:52px;margin-bottom:6px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))">🧬</div>
           <div style="font-size:11px;font-weight:800;color:#c7d2fe;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:99px">최고 <span id="ch-best">1</span>W</div>
           <div id="ch-lock" class="hide" style="position:absolute;inset:0;background:rgba(5,8,17,.9);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#fbbf24;font-weight:800;padding:8px">🔒 이전 챕터<br>10W 달성 시 해금</div>
         </div>
@@ -127,53 +129,58 @@ canvas{display:block;width:100%;height:100%}
       <div class="currency">💎 <span id="diaText">290</span></div>
       <div class="currency">📜 <span id="scrollText">45</span></div>
     </div>
-    <div style="display:flex;gap:4px">
-      <button class="b-gold" style="padding:5px 7px;font-size:10px" onclick="returnToLobby()">🏠 로비</button>
-      <button class="b-purple" style="padding:5px 7px;font-size:10px" onclick="gachaArtifact()">🎰 뽑기(20💎)</button>
-      <button class="b-blue" style="padding:5px 7px;font-size:10px" onclick="openCodex()">📖 도감</button>
+    <div style="display:flex;gap:3px">
+      <button class="b-gold" style="padding:5px 6px;font-size:10px" onclick="returnToLobby()">🏠 로비</button>
+      <button class="b-purple" style="padding:5px 6px;font-size:10px" onclick="gachaArtifact()">🎰 뽑기(20💎)</button>
+      <button class="b-blue" style="padding:5px 6px;font-size:10px" onclick="openCodex()">📖 도감</button>
     </div>
   </div>
-  <div class="panel row" style="padding:5px 8px">
+  <div class="panel row" style="padding:4px 7px">
     <div class="hp-wrap"><div class="hp-fill" id="hpFill"></div></div>
     <div style="font-size:11px;font-weight:900;color:#38bdf8"><span id="waveText">1W</span> (<span id="modeBadge">일반</span>)</div>
     <div style="font-size:12px;font-weight:900;color:#facc15">🪙 <span id="goldText">1.5K</span></div>
     <div style="display:flex;gap:3px">
-      <button class="b-green" id="autoSkillBtn" style="padding:4px 6px;font-size:10px" onclick="toggleAutoSkill()">🤖스킬</button>
-      <button class="b-blue" id="speedBtn" style="padding:4px 6px;font-size:10px" onclick="toggleSpeed()">1x</button>
-      <button class="b-gold" id="pauseBtn" style="padding:4px 6px;font-size:10px" onclick="togglePause()">⏸</button>
-      <button class="b-red" style="padding:4px 6px;font-size:10px" onclick="returnToLobby()">포기</button>
+      <button class="b-green" id="autoSkillBtn" style="padding:4px 5px;font-size:9.5px" onclick="toggleAutoSkill()">🤖스킬</button>
+      <button class="b-blue" id="speedBtn" style="padding:4px 5px;font-size:9.5px" onclick="toggleSpeed()">1x</button>
+      <button class="b-gold" id="pauseBtn" style="padding:4px 5px;font-size:9.5px" onclick="togglePause()">⏸</button>
+      <button class="b-red" style="padding:4px 5px;font-size:9.5px" onclick="returnToLobby()">포기</button>
     </div>
   </div>
-  <div class="canvas-wrap">
-    <div id="stageBadge" style="position:absolute;top:8px;left:8px;background:rgba(15,23,42,.9);border:1px solid #22c55e;color:#4ade80;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px">🌲 고요한 왕국 숲</div>
+  <div class="canvas-wrap" id="canvasWrap">
+    <div id="stageBadge" style="position:absolute;top:6px;left:6px;background:rgba(15,23,42,.9);border:1px solid #22c55e;color:#4ade80;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px">🌲 고요한 왕국 숲</div>
+    <button id="ultBtn" onclick="castUlt()" class="b-gold" style="position:absolute;top:6px;right:6px;padding:3px 8px;font-size:10px;opacity:.55">⚡ 궁극기 <span id="ultPct">0</span>%</button>
+    <div id="unitStatBar" class="hide" style="position:absolute;bottom:5px;left:5px;right:5px;background:rgba(11,16,33,.92);border:1px solid #facc15;border-radius:8px;padding:4px 8px;font-size:10.5px;display:flex;justify-content:space-between;align-items:center"></div>
     <canvas id="gameCanvas" width="420" height="240"></canvas>
   </div>
   <div class="g3">
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('meteor')">☄️ 메테오(50G)</button>
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('thunder')">⚡ 번개폭풍(50G)</button>
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('freeze')">❄️ 절대영도(40G)</button>
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('blackhole')">🕳️ 블랙홀(80G)</button>
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('berserk')">🔥 광폭화(100G)</button>
-    <button class="panel" style="padding:5px;font-size:10px" onclick="castSkill('goldRush')">💰 황금비(15💎)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('meteor')">☄️ 메테오(50G)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('thunder')">⚡ 번개폭풍(50G)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('freeze')">❄️ 절대영도(40G)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('blackhole')">🕳️ 블랙홀(80G)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('berserk')">🔥 광폭화(100G)</button>
+    <button class="panel" style="padding:4px;font-size:9.5px" onclick="castSkill('goldRush')">💰 황금비(15💎)</button>
   </div>
   <div class="row" style="font-size:10px;color:#94a3b8;padding:0 2px">
-    <span>필드+대기석 통합합성 (1~2성×3 | 3성+×2)</span>
+    <span>필드 유닛 터치: 사거리/스탯 확인</span>
     <span style="color:#fb923c;font-weight:900"><span id="comboText">0</span> COMBO</span>
   </div>
   <div class="inv-grid g8" id="invGrid"></div>
-  <div class="g2">
-    <button class="b-blue" style="padding:7px;font-size:11px" onclick="autoDeployBest()">⚡ 최강 유닛 자동배치</button>
-    <button class="b-red" style="padding:7px;font-size:11px" onclick="sellLowTiers()">🗑️ 신화 이하 일괄판매</button>
+  <div class="g4">
+    <button class="b-blue" style="padding:6px 2px;font-size:10px" onclick="autoDeployBest()">⚡ 자동배치</button>
+    <button class="b-gold" style="padding:6px 2px;font-size:10px" onclick="autoMerge()">⚡ 통합합성</button>
+    <button class="b-red" style="padding:6px 2px;font-size:10px" onclick="sellLowTiers()">🗑️ <span id="sellRankTxt">2성</span>이하판매</button>
+    <button class="b-slate" style="padding:6px 2px;font-size:10px" onclick="cycleSellRank()">⚙️ 기준변경</button>
   </div>
-  <div class="g3">
-    <button class="b-green" style="padding:9px;font-size:12px;font-weight:900" onclick="summonUnit()">✨ 소환 (<span id="summonCostText">100</span>G)</button>
-    <button class="b-gold" style="padding:9px;font-size:12px;font-weight:900" onclick="autoMerge()">⚡ 통합합성</button>
-    <button class="b-slate" style="padding:9px;font-size:12px;font-weight:900" onclick="sellSelected()">🪙 선택판매</button>
+  <div class="g4">
+    <button class="b-green" style="padding:8px 2px;font-size:10.5px;font-weight:900" onclick="summonMulti(1)">✨ 1뽑(<span id="summonCostText">100</span>)</button>
+    <button class="b-green" style="padding:8px 2px;font-size:10.5px;font-weight:900" onclick="summonMulti(10)">✨ 10연뽑</button>
+    <button class="b-gold" style="padding:8px 2px;font-size:10.5px;font-weight:900" onclick="summonMulti(99)">🔥 전체뽑기</button>
+    <button class="b-slate" style="padding:8px 2px;font-size:10.5px;font-weight:900" onclick="sellSelected()">🪙 선택판매</button>
   </div>
 </div>
-
 <div class="modal hide" id="m-daily"><div class="panel col" style="padding:18px;width:100%;max-width:300px;text-align:center;gap:12px"><div style="font-size:16px;font-weight:900;color:#fbbf24">📅 일일 출석 보상</div><div style="background:#0b1021;padding:12px;border-radius:10px;font-size:13px;font-weight:800">💎 +50 | 📜 +10 | 🪙 +2,000G</div><button id="b-daily" class="b-green" style="padding:10px;font-size:13px" onclick="claimDaily()">보상 받기</button><button style="background:none;color:#94a3b8;font-size:12px;text-decoration:underline" onclick="closeModal('m-daily')">닫기</button></div></div>
 <div class="modal hide" id="m-quest"><div class="panel col" style="padding:16px;width:100%;max-width:330px;gap:10px"><div class="row"><span style="font-size:15px;font-weight:900;color:#38bdf8">📋 일일 미션 & 업적</span><button style="background:none;font-size:14px" onclick="closeModal('m-quest')">✖</button></div><div id="quest-list" class="col" style="gap:7px"></div></div></div>
+<div class="modal hide" id="m-equip"><div class="panel col" style="padding:16px;width:100%;max-width:340px;gap:10px"><div class="row"><span style="font-size:15px;font-weight:900;color:#c084fc">🛡️ 특수 장비 덱 편성 (최대 3개)</span><button style="background:none;font-size:14px" onclick="closeModal('m-equip')">✖</button></div><div id="equip-list" class="col" style="gap:7px"></div></div></div>
 <div class="modal hide" id="m-codex"><div class="panel col" style="padding:16px;width:100%;max-width:340px;gap:8px"><div class="row"><span style="font-size:15px;font-weight:900;color:#c084fc">📖 등급별 고유 투사체 & 모션 도감</span><button style="background:none;font-size:14px" onclick="closeModal('m-codex')">✖</button></div><div id="codex-list" class="col" style="gap:6px;max-height:280px;overflow-y:auto;font-size:11px"></div></div></div>
 <div class="modal hide" id="m-roulette"><div class="panel col" style="padding:18px;width:100%;max-width:310px;text-align:center;gap:12px"><div class="row"><span style="font-size:15px;font-weight:900;color:#34d399">🎰 세포 행운의 룰렛</span><button style="background:none;font-size:14px" onclick="closeModal('m-roulette')">✖</button></div><div id="roulette-res" style="background:#0b1021;padding:18px;border-radius:12px;font-size:15px;font-weight:900;color:#fde047;border:1px solid #34d399">행운을 시험해보세요!</div><button onclick="spinRoulette()" class="b-gold" style="padding:11px;font-size:13px">🎲 룰렛 돌리기 (💎 30)</button></div></div>
 <div class="modal hide" id="m-rank"><div class="panel col" style="padding:18px;width:100%;max-width:310px;gap:10px"><div class="row"><span style="font-size:15px;font-weight:900;color:#fb7185">🏆 왕국 명예의 전당</span><button style="background:none;font-size:14px" onclick="closeModal('m-rank')">✖</button></div><div id="rank-list" class="col" style="gap:6px;font-size:12px"></div></div></div>
@@ -181,25 +188,31 @@ canvas{display:block;width:100%;height:100%}
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const TIER_INFO = {
-  '1': { name: '1성 액체세포', label: '★', dmg: 45, color: '#4ade80', atkType: '초록 원형 액체탄 발사', icons: new Array('👾', '🐸', '🐢') },
-  '2': { name: '2성 독침세포', label: '★★', dmg: 125, color: '#facc15', atkType: '회전하는 황금 독침 연사', icons: new Array('🦊', '🐺', '🐝') },
-  '3': { name: '3성 쌍둥이궁수', label: '★★★', dmg: 350, color: '#fb923c', atkType: '3발 부채꼴 궤적 화살', icons: new Array('🦁', '🐯', '🦅') },
-  '4': { name: '4성 수리검닌자', label: '★★★★', dmg: 1050, color: '#60a5fa', atkType: '푸른 십자 표창 고속 회전', icons: new Array('🏹', '⚔️', '🔮') },
-  'MYTHIC': { name: '신화 화염군주', label: 'MYTHIC', dmg: 5800, color: '#f43f5e', atkType: '화염 유성 & 광역 파동 폭발', icons: new Array('💀', '👼', '🐉') },
-  'GOD': { name: '초월 번개신', label: 'GOD', dmg: 35000, color: '#a855f7', atkType: '지그재그 3연쇄 체인 라이트닝', icons: new Array('🔥', '⏳', '⚡') },
-  'ORIGIN': { name: '태초 시공지배자', label: 'ORIGIN', dmg: 210000, color: '#ec4899', atkType: '소용돌이 중력 블랙홀(둔화)', icons: new Array('🌌', '🪐', '☄️') },
-  'CREATOR': { name: '창조주 절대신', label: 'CREATOR', dmg: 1300000, color: '#fef08a', atkType: '황금 천벌 광선 전체 심판', icons: new Array('👑', '☀️', '🔱') }
+  '1': { name: '1성 액체세포', label: '★', dmg: 50, rng: 145, color: '#4ade80', atkType: '초록 액체탄 발사', icons: new Array('👾', '🐸', '🐢') },
+  '2': { name: '2성 독침세포', label: '★★', dmg: 135, rng: 155, color: '#facc15', atkType: '황금 독침 고속 연사', icons: new Array('🦊', '🐺', '🐝') },
+  '3': { name: '3성 쌍둥이궁수', label: '★★★', dmg: 380, rng: 175, color: '#fb923c', atkType: '3발 부채꼴 화살 사격', icons: new Array('🦁', '🐯', '🦅') },
+  '4': { name: '4성 수리검닌자', label: '★★★★', dmg: 1150, rng: 185, color: '#60a5fa', atkType: '푸른 표창 고속 회전', icons: new Array('🏹', '⚔️', '🔮') },
+  'MYTHIC': { name: '신화 화염군주', label: 'MYTHIC', dmg: 6500, rng: 195, color: '#f43f5e', atkType: '화염 유성 광역 폭발', icons: new Array('💀', '👼', '🐉') },
+  'GOD': { name: '초월 번개신', label: 'GOD', dmg: 39000, rng: 210, color: '#a855f7', atkType: '3연쇄 체인 라이트닝', icons: new Array('🔥', '⏳', '⚡') },
+  'ORIGIN': { name: '태초 시공지배자', label: 'ORIGIN', dmg: 230000, rng: 225, color: '#ec4899', atkType: '중력 블랙홀(강력 둔화)', icons: new Array('🌌', '🪐', '☄️') },
+  'CREATOR': { name: '창조주 절대신', label: 'CREATOR', dmg: 1450000, rng: 260, color: '#fef08a', atkType: '황금 천벌 광선 전체 심판', icons: new Array('👑', '☀️', '🔱') }
 };
 const TIER_RANK = { '1': 1, '2': 2, '3': 3, '4': 4, 'MYTHIC': 5, 'GOD': 6, 'ORIGIN': 7, 'CREATOR': 8 };
 
 const CHAPTERS = new Array(
-  { title: 'CHAPTER 1 · 고요한 왕국 숲', badge: '🌲 고요한 왕국 숲', icon: '🧬', best: 1, unlocked: true, hpMult: 1 },
-  { title: 'CHAPTER 2 · 붉은 포자 협곡', badge: '🍄 붉은 포자 협곡', icon: '🍄', best: 1, unlocked: false, hpMult: 3.5 },
-  { title: 'CHAPTER 3 · 심연의 핵 연구소', badge: '⚛️ 심연의 핵 연구소', icon: '⚛️', best: 1, unlocked: false, hpMult: 12 },
-  { title: 'CHAPTER 4 · 황금 성역 요새', badge: '👑 황금 성역 요새', icon: '🏰', best: 1, unlocked: false, hpMult: 35 },
-  { title: 'CHAPTER 5 · 창조주의 신전', badge: '☀️ 창조주의 신전', icon: '🌌', best: 1, unlocked: false, hpMult: 90 }
+  { title: 'CHAPTER 1 · 고요한 왕국 숲', badge: '🌲 고요한 왕국 숲', icon: '🧬', best: 1, unlocked: true, hpMult: 1, bg: '#0b1f14', road: '#2b395c' },
+  { title: 'CHAPTER 2 · 붉은 포자 협곡', badge: '🍄 붉은 포자 협곡', icon: '🍄', best: 1, unlocked: false, hpMult: 3.5, bg: '#260e12', road: '#4a202a' },
+  { title: 'CHAPTER 3 · 심연의 핵 연구소', badge: '⚛️ 심연의 핵 연구소', icon: '⚛️', best: 1, unlocked: false, hpMult: 12, bg: '#0a192f', road: '#1e3a5f' },
+  { title: 'CHAPTER 4 · 황금 성역 요새', badge: '👑 황금 성역 요새', icon: '🏰', best: 1, unlocked: false, hpMult: 35, bg: '#241b08', road: '#4d3b14' },
+  { title: 'CHAPTER 5 · 창조주의 신전', badge: '☀️ 창조주의 신전', icon: '🌌', best: 1, unlocked: false, hpMult: 90, bg: '#1a0b2e', road: '#3b1d5e' }
 );
 
+const EQUIPS = new Array(
+  { id: 'gauntlet', name: '🔥 화염의 건틀릿', desc: '모든 유닛 공격력 +25%' },
+  { id: 'boots', name: '⚡ 질풍의 부츠', desc: '모든 유닛 공격속도 +20%' },
+  { id: 'neck', name: '💎 현자의 목걸이', desc: '치명타 확률 +15%' },
+  { id: 'crown', name: '👑 황금 왕관', desc: '처치 골드 획득량 +30%' }
+);
 let S = {
   inBattle: false, mode: 'normal', ch: 0, towerLv: 1,
   dia: 290, scr: 45, gld: 2600, daily: false,
@@ -212,9 +225,10 @@ let S = {
     { name: '순찰 효율 극대화', lv: 1, cost: 300, desc: '방치 보상 획득량 +25%' }
   ),
   rel: { '공격의 수정': 0, '치명타 렌즈': 0, '황금 나침반': 0 },
+  equipped: new Array('gauntlet', 'boots', 'crown'),
   qDone: { k50: false, m15: false, b3: false },
-  gold: 1500, hp: 100, maxHp: 100, wave: 1, combo: 0,
-  summonCount: 0, unlockedRows: 2, speed: 1, paused: false, autoSkill: true,
+  gold: 1500, hp: 100, maxHp: 100, wave: 1, combo: 0, ult: 0,
+  sellRank: 2, summonCount: 0, unlockedRows: 2, speed: 1, paused: false, autoSkill: true,
   berserkTimer: 0, freezeTimer: 0, shake: 0,
   field: new Array(14).fill(null), inventory: new Array(24).fill(null),
   selectedInv: -1, selectedField: -1
@@ -222,10 +236,10 @@ let S = {
 
 function save() {
   try {
-    localStorage.setItem('cellEvo3D_v2', JSON.stringify({
+    localStorage.setItem('cellEvoMasterV4', JSON.stringify({
       dia: S.dia, scr: S.scr, gld: S.gld, towerLv: S.towerLv,
       kills: S.kills, merges: S.merges, bosses: S.bosses,
-      ups: S.ups, rel: S.rel, qDone: S.qDone,
+      ups: S.ups, rel: S.rel, qDone: S.qDone, equipped: S.equipped,
       chs: CHAPTERS.map(c => ({ best: c.best, unlocked: c.unlocked }))
     }));
   } catch (e) {}
@@ -233,7 +247,7 @@ function save() {
 
 function load() {
   try {
-    const raw = localStorage.getItem('cellEvo3D_v2');
+    const raw = localStorage.getItem('cellEvoMasterV4');
     if (!raw) return;
     const d = JSON.parse(raw);
     if (d.dia !== undefined) S.dia = d.dia;
@@ -246,6 +260,7 @@ function load() {
     if (d.ups) S.ups = d.ups;
     if (d.rel) S.rel = d.rel;
     if (d.qDone) S.qDone = d.qDone;
+    if (d.equipped) S.equipped = d.equipped;
     if (d.chs) d.chs.forEach((c, i) => { if (CHAPTERS.at(i)) { CHAPTERS.at(i).best = c.best; CHAPTERS.at(i).unlocked = c.unlocked; } });
   } catch (e) {}
 }
@@ -326,6 +341,23 @@ function claimDaily() {
   toast('일일 출석 보상 지급 완료!'); save(); uiLobby();
 }
 
+function openEquip() {
+  document.getElementById('equip-list').innerHTML = EQUIPS.map(eq => {
+    const on = S.equipped.includes(eq.id);
+    return `<div class="panel row" style="padding:9px;border-color:${on ? '#fbbf24' : '#3b4f82'}"><div><b style="font-size:12px">${eq.name}</b><div style="font-size:10px;color:#94a3b8">${eq.desc}</div></div><button onclick="toggleEquip('${eq.id}')" class="${on ? 'b-gold' : 'b-slate'}" style="padding:5px 10px;font-size:11px">${on ? '장착중' : '장착'}</button></div>`;
+  }).join('');
+  openModal('m-equip');
+}
+
+function toggleEquip(id) {
+  const idx = S.equipped.indexOf(id);
+  if (idx !== -1) S.equipped.splice(idx, 1);
+  else {
+    if (S.equipped.length >= 3) return toast('장비는 최대 3개까지 장착 가능!');
+    S.equipped.push(id);
+  }
+  save(); openEquip();
+}
 function drawRelic(t) {
   if (t === 'dia') { if (S.dia < 50) return toast('다이아가 부족해!'); S.dia -= 50; }
   else { if (S.scr < 10) return toast('주문서가 부족해!'); S.scr -= 10; }
@@ -412,11 +444,13 @@ let enemies = new Array(), projectiles = new Array(), beams = new Array(), effec
 let spawnTimer = 0, enemiesToSpawn = 10, autoSkillTimer = 0;
 
 function startGame(mode) {
-  S.inBattle = true; S.mode = mode; S.paused = false;
+  S.inBattle = true; S.mode = mode; S.paused = false; S.selectedField = -1; S.ult = 0;
   document.getElementById('pauseBtn').innerText = '⏸';
+  document.getElementById('unitStatBar').classList.add('hide');
   document.getElementById('lobby').classList.add('hide');
   document.getElementById('app').classList.remove('hide');
   const ch = CHAPTERS.at(S.ch);
+  document.getElementById('canvasWrap').style.background = ch.bg;
   const bg = (S.ups.at(2).lv - 1) * 200 + Reflect.get(S.rel, '황금 나침반') * 150;
   S.wave = 1; S.hp = 100; S.gold = (mode === 'tower' ? 2500 : 1500) + bg; S.summonCount = 0;
   S.field.fill(null); S.inventory.fill(null);
@@ -427,9 +461,9 @@ function startGame(mode) {
 
   if (mode === 'tower') {
     enemiesToSpawn = 0;
-    const bhp = 3500 * Math.pow(1.45, S.towerLv - 1);
+    const bhp = 3200 * Math.pow(1.42, S.towerLv - 1);
     const st = PATH.at(0);
-    enemies.push({ x: st.x, y: st.y, wp: 1, hp: bhp, maxHp: bhp, spd: 0.42, isBoss: true, slow: 0 });
+    enemies.push({ x: st.x, y: st.y, wp: 1, hp: bhp, maxHp: bhp, spd: 0.25, isBoss: true, slow: 0, skillCd: 150 });
   } else {
     enemiesToSpawn = 10;
   }
@@ -444,27 +478,31 @@ function returnToLobby() {
   save(); uiLobby();
 }
 
-function getSummonCost() { return Math.max(40, 100 + S.summonCount * 25); }
+function getSummonCost() { return Math.max(40, 100 + S.summonCount * 20); }
 
 function createUnit(tier) {
   const inf = Reflect.get(TIER_INFO, tier);
   return { tier, icon: inf.icons.at(Math.floor(Math.random() * inf.icons.length)), cd: 0 };
 }
 
-function summonUnit() {
-  const cost = getSummonCost();
-  if (S.gold < cost) return toast('골드가 부족해!');
+function summonMulti(cnt) {
+  let done = 0;
   const maxSlots = S.unlockedRows * 8;
-  const idx = S.inventory.findIndex((u, i) => i < maxSlots && u === null);
-  if (idx === -1) return toast('대기석이 가득 찼어! 통합합성을 눌러봐!');
-  S.gold -= cost; S.summonCount++;
-  const r = Math.random() * 100;
-  let t = '1';
-  if (r < 3) t = '4'; else if (r < 16) t = '3'; else if (r < 44) t = '2';
-  S.inventory.splice(idx, 1, createUnit(t));
+  for (let k = 0; k < cnt; k++) {
+    const cost = getSummonCost();
+    if (S.gold < cost) break;
+    const idx = S.inventory.findIndex((u, i) => i < maxSlots && u === null);
+    if (idx === -1) break;
+    S.gold -= cost; S.summonCount++; done++;
+    const r = Math.random() * 100;
+    let t = '1';
+    if (r < 3) t = '4'; else if (r < 16) t = '3'; else if (r < 44) t = '2';
+    S.inventory.splice(idx, 1, createUnit(t));
+  }
+  if (done === 0) toast('골드가 부족하거나 대기석이 가득 찼어!');
+  else if (done > 1) toast(`✨ 연속 소환 ${done}회 완료!`);
   updateUI();
 }
-
 function autoMerge() {
   const maxSlots = S.unlockedRows * 8;
   const pool = new Array();
@@ -505,6 +543,7 @@ function autoMerge() {
   if (merged) save();
   updateUI();
 }
+
 function autoDeployBest() {
   const all = new Array();
   S.field.forEach((u, i) => { if (u) all.push(u); S.field.splice(i, 1, null); });
@@ -516,14 +555,83 @@ function autoDeployBest() {
   updateUI();
 }
 
+function cycleSellRank() {
+  S.sellRank = S.sellRank >= 5 ? 2 : S.sellRank + 1;
+  const names = new Array('', '', '2성', '3성', '4성', '신화');
+  document.getElementById('sellRankTxt').innerText = names.at(S.sellRank);
+  toast(`🗑️ 일괄 판매 기준: ${names.at(S.sellRank)} 이하로 변경!`);
+}
+
 function sellLowTiers() {
   let e = 0;
   const maxSlots = S.unlockedRows * 8;
   for (let i = 0; i < maxSlots; i++) {
     const u = S.inventory.at(i);
-    if (u && Reflect.get(TIER_RANK, u.tier) <= 5) { e += Reflect.get(TIER_RANK, u.tier) * 450; S.inventory.splice(i, 1, null); }
+    if (u && Reflect.get(TIER_RANK, u.tier) <= S.sellRank) { e += Reflect.get(TIER_RANK, u.tier) * 450; S.inventory.splice(i, 1, null); }
   }
-  S.gold += e; updateUI();
+  S.gold += e; toast(e > 0 ? `🪙 일괄 판매 완료 (+${fmt(e)}G)` : '판매할 대상 유닛이 없어!');
+  updateUI();
+}
+
+function sellSelected() {
+  if (S.selectedInv !== -1 && S.inventory.at(S.selectedInv)) {
+    S.gold += Reflect.get(TIER_RANK, S.inventory.at(S.selectedInv).tier) * 650;
+    S.inventory.splice(S.selectedInv, 1, null); S.selectedInv = -1;
+  } else if (S.selectedField !== -1 && S.field.at(S.selectedField)) {
+    S.gold += Reflect.get(TIER_RANK, S.field.at(S.selectedField).tier) * 650;
+    S.field.splice(S.selectedField, 1, null); S.selectedField = -1;
+    document.getElementById('unitStatBar').classList.add('hide');
+  }
+  updateUI();
+}
+
+function castUlt() {
+  if (S.ult < 100) return toast('콤보를 쌓아 게이지 100%를 채워주세요!');
+  S.ult = 0; S.shake = 18; S.freezeTimer = 180;
+  enemies.slice().forEach(e => hitEnemy(e, getDmg('CREATOR') * 1.2, '#fef08a', true));
+  effects.push({ x: 210, y: 120, r: 220, color: 'rgba(254,240,138,.45)', life: 22 });
+  toast('⚡ 사령관 궁극기! 황금 심판 & 빙결 발동!');
+  updateUI();
+}
+function autoDeployBest() {
+  const all = new Array();
+  S.field.forEach((u, i) => { if (u) all.push(u); S.field.splice(i, 1, null); });
+  S.inventory.forEach((u, i) => { if (u) all.push(u); S.inventory.splice(i, 1, null); });
+  all.sort((a, b) => Reflect.get(TIER_RANK, b.tier) - Reflect.get(TIER_RANK, a.tier));
+  for (let i = 0; i < 14 && all.length > 0; i++) S.field.splice(i, 1, all.shift());
+  const maxSlots = S.unlockedRows * 8;
+  for (let i = 0; i < maxSlots && all.length > 0; i++) S.inventory.splice(i, 1, all.shift());
+  updateUI();
+}
+
+const SELL_OPTS = new Array(
+  { rk: 2, label: '2성 이하' },
+  { rk: 3, label: '3성 이하' },
+  { rk: 4, label: '4성 이하' },
+  { rk: 5, label: '신화 이하' },
+  { rk: 6, label: '초월 이하' }
+);
+let sellOptIdx = 3;
+
+function cycleSellTier() {
+  sellOptIdx = (sellOptIdx + 1) % SELL_OPTS.length;
+  document.getElementById('sellTierLabel').innerText = SELL_OPTS.at(sellOptIdx).label;
+}
+
+function sellLowTiers() {
+  let e = 0;
+  const maxRk = SELL_OPTS.at(sellOptIdx).rk;
+  const maxSlots = S.unlockedRows * 8;
+  for (let i = 0; i < maxSlots; i++) {
+    const u = S.inventory.at(i);
+    if (u && Reflect.get(TIER_RANK, u.tier) <= maxRk) {
+      e += Reflect.get(TIER_RANK, u.tier) * 450;
+      S.inventory.splice(i, 1, null);
+    }
+  }
+  S.gold += e;
+  toast(e > 0 ? `🗑️ 일괄판매 완료! +${formatNum(e)}G` : '판매할 대상 유닛이 없어!');
+  updateUI();
 }
 
 function sellSelected() {
@@ -537,12 +645,20 @@ function sellSelected() {
   updateUI();
 }
 
+function showUnitStat(idx) {
+  const bar = document.getElementById('unitStatBar');
+  const u = S.field.at(idx);
+  if (!u || idx === -1) { bar.classList.add('hide'); return; }
+  const inf = Reflect.get(TIER_INFO, u.tier);
+  bar.classList.remove('hide');
+  bar.innerHTML = `<span style="color:${inf.color};font-weight:900">${u.icon} ${inf.name}</span><span style="color:#cbd5e1">${inf.atkType}</span><b style="color:#fde047">ATK ${formatNum(getDmg(u.tier))}</b>`;
+}
 function castSkill(t) {
-  if (t === 'meteor' && S.gold >= 50) { S.gold -= 50; S.shake = 12; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.6); effects.push({ x: 210, y: 120, r: 120, color: 'rgba(249,115,22,.5)', life: 18 }); }
-  else if (t === 'thunder' && S.gold >= 50) { S.gold -= 50; S.shake = 10; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.3); effects.push({ x: 210, y: 120, r: 140, color: 'rgba(250,204,21,.45)', life: 15 }); }
-  else if (t === 'freeze' && S.gold >= 40) { S.gold -= 40; S.freezeTimer = 200; }
-  else if (t === 'blackhole' && S.gold >= 80) { S.gold -= 80; const st = PATH.at(0); enemies.forEach(e => { e.wp = 1; e.x = st.x; e.y = st.y; }); effects.push({ x: 200, y: 75, r: 65, color: 'rgba(168,85,247,.7)', life: 25 }); }
-  else if (t === 'berserk' && S.gold >= 100) { S.gold -= 100; S.berserkTimer = 320; }
+  if (t === 'meteor' && S.gold >= 50) { S.gold -= 50; S.shake = 14; hitStop = 3; enemies.forEach(e => hitEnemy(e, getDmg('GOD') * 1.6, '#fb923c', true)); effects.push({ x: 210, y: 120, r: 120, color: 'rgba(249,115,22,.45)', life: 18 }); }
+  else if (t === 'thunder' && S.gold >= 50) { S.gold -= 50; S.shake = 10; enemies.forEach(e => hitEnemy(e, getDmg('GOD') * 1.3, '#fde047', true)); effects.push({ x: 210, y: 120, r: 140, color: 'rgba(250,204,21,.4)', life: 15 }); }
+  else if (t === 'freeze' && S.gold >= 40) { S.gold -= 40; S.freezeTimer = 240; }
+  else if (t === 'blackhole' && S.gold >= 80) { S.gold -= 80; const st = PATH.at(0); enemies.forEach(e => { e.wp = 1; e.x = st.x; e.y = st.y; }); effects.push({ x: 200, y: 75, r: 65, color: 'rgba(168,85,247,.65)', life: 25 }); }
+  else if (t === 'berserk' && S.gold >= 100) { S.gold -= 100; S.berserkTimer = 340; }
   else if (t === 'goldRush' && S.dia >= 15) { S.dia -= 15; S.gold += 15000 + S.wave * 1000; }
   updateUI();
 }
@@ -551,15 +667,18 @@ function getDmg(t) {
   const base = Reflect.get(TIER_INFO, t).dmg;
   const up = 1 + (S.ups.at(0).lv - 1) * 0.15;
   const rel = 1 + Reflect.get(S.rel, '공격의 수정') * 0.12;
-  return base * up * rel;
+  const eq = S.equipped.includes('atk') ? 1.25 : 1.0;
+  return base * up * rel * eq;
 }
 
 canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
   const cx = (e.clientX - r.left) * (canvas.width / r.width);
   const cy = (e.clientY - r.top) * (canvas.height / r.height);
+  let hit = -1;
   FIELD_POS.forEach((p, idx) => {
     if (Math.hypot(cx - p.x, cy - p.y) < 22) {
+      hit = idx;
       if (S.selectedInv !== -1) {
         const tmp = S.field.at(idx);
         S.field.splice(idx, 1, S.inventory.at(S.selectedInv));
@@ -568,6 +687,8 @@ canvas.addEventListener('click', e => {
       } else { S.selectedField = (S.selectedField === idx) ? -1 : idx; }
     }
   });
+  if (hit === -1) S.selectedField = -1;
+  showUnitStat(S.selectedField);
 });
 
 function onClickInvSlot(idx) {
@@ -582,7 +703,7 @@ function onClickInvSlot(idx) {
     const tmp = S.inventory.at(idx);
     S.inventory.splice(idx, 1, S.field.at(S.selectedField));
     S.field.splice(S.selectedField, 1, tmp);
-    S.selectedField = -1;
+    S.selectedField = -1; showUnitStat(-1);
   } else if (S.selectedInv !== -1 && S.selectedInv !== idx) {
     const tmp = S.inventory.at(idx);
     S.inventory.splice(idx, 1, S.inventory.at(S.selectedInv));
@@ -593,11 +714,11 @@ function onClickInvSlot(idx) {
 }
 
 function updateUI() {
-  document.getElementById('diaText').innerText = fmt(S.dia);
-  document.getElementById('scrollText').innerText = fmt(S.scr);
+  document.getElementById('diaText').innerText = formatNum(S.dia);
+  document.getElementById('scrollText').innerText = formatNum(S.scr);
   document.getElementById('waveText').innerText = S.mode === 'tower' ? `${S.towerLv}층` : `${S.wave}W`;
-  document.getElementById('goldText').innerText = fmt(S.gold);
-  document.getElementById('summonCostText').innerText = fmt(getSummonCost());
+  document.getElementById('goldText').innerText = formatNum(S.gold);
+  document.getElementById('summonCostText').innerText = formatNum(getSummonCost());
   document.getElementById('comboText').innerText = S.combo;
   document.getElementById('hpFill').style.width = Math.max(0, (S.hp / S.maxHp) * 100) + '%';
 
@@ -634,10 +755,13 @@ function gachaArtifact() {
 function toggleAutoSkill() { S.autoSkill = !S.autoSkill; document.getElementById('autoSkillBtn').style.opacity = S.autoSkill ? '1' : '0.5'; }
 function toggleSpeed() { S.speed = S.speed === 1 ? 2 : (S.speed === 2 ? 3 : 1); document.getElementById('speedBtn').innerText = S.speed + 'x'; }
 function togglePause() { S.paused = !S.paused; document.getElementById('pauseBtn').innerText = S.paused ? '▶' : '⏸'; }
+let hitStop = 0;
+
 function fireUniqueAttack(u, pos) {
   const inf = Reflect.get(TIER_INFO, u.tier);
-  const crit = Math.random() < (0.1 + Reflect.get(S.rel, '치명타 렌즈') * 0.05);
-  const dmg = getDmg(u.tier) * (crit ? 2 : 1);
+  const eqCrit = S.equipped.includes('crit') ? 0.15 : 0;
+  const crit = Math.random() < (0.1 + Reflect.get(S.rel, '치명타 렌즈') * 0.05 + eqCrit);
+  const dmg = getDmg(u.tier) * (crit ? 2.2 : 1);
 
   if (u.tier === '1') {
     projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: inf.color, kind: 'orb', rot: 0, cr: crit });
@@ -646,22 +770,22 @@ function fireUniqueAttack(u, pos) {
   } else if (u.tier === '3') {
     enemies.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.65, col: inf.color, kind: 'arrow', rot: 0, cr: crit }));
   } else if (u.tier === '4') {
-    enemies.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.7, col: inf.color, kind: 'shuriken', rot: 0, cr: crit }));
+    enemies.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.72, col: inf.color, kind: 'shuriken', rot: 0, cr: crit }));
   } else if (u.tier === 'MYTHIC') {
     projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: '#f43f5e', kind: 'splash', rot: 0, cr: crit });
   } else if (u.tier === 'GOD') {
     const targets = enemies.slice(0, 3);
     targets.forEach((tg, idx) => {
       const prev = idx === 0 ? pos : targets.at(idx - 1);
-      beams.push({ x1: prev.x, y1: prev.y, x2: tg.x, y2: tg.y, col: '#c084fc', w: 3, life: 10, zig: true });
+      beams.push({ x1: prev.x, y1: prev.y, x2: tg.x, y2: tg.y, col: '#c084fc', w: 3.5, life: 14, zig: true });
       hitEnemy(tg, dmg * 0.85, '#d8b4fe', crit);
     });
   } else if (u.tier === 'ORIGIN') {
     projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: '#ec4899', kind: 'void', rot: 0, cr: crit });
   } else if (u.tier === 'CREATOR') {
-    S.shake = 6;
+    S.shake = 7; hitStop = 2;
     enemies.forEach(tg => {
-      beams.push({ x1: pos.x, y1: pos.y, x2: tg.x, y2: tg.y, col: '#fef08a', w: 4, life: 12, zig: false });
+      beams.push({ x1: pos.x, y1: pos.y, x2: tg.x, y2: tg.y, col: '#fef08a', w: 4.5, life: 16, zig: false });
       hitEnemy(tg, dmg * 0.65, '#fef08a', crit);
     });
   }
@@ -669,38 +793,42 @@ function fireUniqueAttack(u, pos) {
 
 function hitEnemy(tg, dmg, col, cr) {
   if (!tg || tg.hp <= 0) return;
-  tg.hp -= dmg; S.combo++;
-  dmgTexts.push({ x: tg.x + (Math.random() * 14 - 7), y: tg.y - 12, txt: (cr ? '💥' : '') + fmt(dmg), col, life: 18 });
+  tg.hp -= dmg; tg.flash = 4; S.combo++;
+  if (cr) { S.shake = Math.max(S.shake, 4); }
+  dmgTexts.push({ x: tg.x + (Math.random() * 14 - 7), y: tg.y - 12, txt: (cr ? '💥' : '') + formatNum(dmg), col: cr ? '#fde047' : col, big: cr, life: 24 });
   if (tg.hp <= 0) {
     const idx = enemies.indexOf(tg);
     if (idx !== -1) {
-      S.kills++; S.gold += 45 + S.wave * 10;
-      if (tg.isBoss) { S.bosses++; S.dia += 15; S.scr += 3; }
+      S.kills++;
+      const gMult = S.equipped.includes('gold') ? 1.3 : 1.0;
+      S.gold += Math.floor((45 + S.wave * 10) * gMult);
+      if (tg.isBoss) { S.bosses++; S.dia += 15; S.scr += 3; S.shake = 10; hitStop = 3; }
+      effects.push({ x: tg.x, y: tg.y, r: tg.isBoss ? 36 : 18, color: tg.isBoss ? 'rgba(251,191,36,.55)' : 'rgba(192,132,252,.4)', life: 12 });
       enemies.splice(idx, 1);
     }
   }
 }
-
 function stepSimulation() {
   if (!S.inBattle) return;
+  if (hitStop > 0) { hitStop--; return; }
   if (S.freezeTimer > 0) S.freezeTimer--;
   if (S.berserkTimer > 0) S.berserkTimer--;
   if (S.shake > 0) S.shake--;
   if (S.autoSkill && enemies.length > 5) {
     autoSkillTimer++;
-    if (autoSkillTimer > 240) { autoSkillTimer = 0; if (S.gold >= 50) castSkill('meteor'); }
+    if (autoSkillTimer > 260) { autoSkillTimer = 0; if (S.gold >= 50) castSkill('meteor'); }
   }
 
   const ch = CHAPTERS.at(S.ch);
   if (S.mode === 'normal') {
     if (enemiesToSpawn > 0) {
       spawnTimer++;
-      if (spawnTimer >= 24) {
+      if (spawnTimer >= 44) {
         spawnTimer = 0; enemiesToSpawn--;
         const boss = (enemiesToSpawn === 0 && S.wave % 5 === 0);
         const hp = 85 * Math.pow(1.15, S.wave - 1) * ch.hpMult * (boss ? 7 : 1);
         const st = PATH.at(0);
-        enemies.push({ x: st.x, y: st.y, wp: 1, hp, maxHp: hp, spd: boss ? 0.58 : 0.98, isBoss: boss, slow: 0 });
+        enemies.push({ x: st.x, y: st.y, wp: 1, hp, maxHp: hp, spd: boss ? 0.34 : 0.56, isBoss: boss, slow: 0, flash: 0, skillCd: 180, buff: '' });
       }
     } else if (enemies.length === 0) {
       S.wave++;
@@ -710,7 +838,7 @@ function stepSimulation() {
         save();
       }
       if (S.wave % 5 === 0) { S.dia += 8; S.scr += 2; save(); }
-      enemiesToSpawn = 12 + Math.floor(S.wave * 0.5);
+      enemiesToSpawn = 11 + Math.floor(S.wave * 0.4);
       updateUI();
     }
   } else if (S.mode === 'tower' && enemies.length === 0) {
@@ -722,7 +850,18 @@ function stepSimulation() {
   for (let i = enemies.length - 1; i >= 0; i--) {
     const e = enemies.at(i), t = PATH.at(e.wp);
     if (e.slow > 0) e.slow--;
-    const mm = (S.freezeTimer > 0 || e.slow > 0) ? 0.3 : 1;
+    if (e.flash > 0) e.flash--;
+    if (e.isBoss) {
+      e.skillCd--;
+      if (e.skillCd <= 0) {
+        e.skillCd = 240;
+        if (Math.random() < 0.5) { e.buff = '⚡돌진'; e.dash = 70; }
+        else { e.buff = '💚재생'; e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.12); effects.push({ x: e.x, y: e.y, r: 28, color: 'rgba(34,197,94,.45)', life: 16 }); }
+      }
+      if (e.dash > 0) e.dash--; else if (e.skillCd < 170) e.buff = '';
+    }
+    const dashMult = (e.dash > 0) ? 1.75 : 1;
+    const mm = ((S.freezeTimer > 0 || e.slow > 0) ? 0.32 : 1) * dashMult;
     const dx = t.x - e.x, dy = t.y - e.y, dist = Math.hypot(dx, dy);
     if (dist < 3) {
       e.wp++;
@@ -734,37 +873,41 @@ function stepSimulation() {
     } else { e.x += (dx / dist) * e.spd * mm; e.y += (dy / dist) * e.spd * mm; }
   }
 
-  const sb = (1 + (S.ups.at(1).lv - 1) * 0.12) * (S.berserkTimer > 0 ? 2 : 1);
+  const eqSpd = S.equipped.includes('spd') ? 0.2 : 0;
+  const sb = (1 + (S.ups.at(1).lv - 1) * 0.12 + eqSpd) * (S.berserkTimer > 0 ? 2 : 1);
   S.field.forEach((u, idx) => {
     if (!u) return;
     if (u.cd > 0) { u.cd -= sb; return; }
     if (!enemies.length) return;
-    u.cd = u.tier === '2' ? 18 : 28;
+    u.cd = u.tier === '2' ? 28 : 42;
     fireUniqueAttack(u, FIELD_POS.at(idx));
   });
 
   for (let i = projectiles.length - 1; i >= 0; i--) {
     const p = projectiles.at(i);
-    p.rot += 0.35;
+    p.rot += 0.22;
     if (!enemies.includes(p.target)) { projectiles.splice(i, 1); continue; }
     const dx = p.target.x - p.x, dy = p.target.y - p.y, dist = Math.hypot(dx, dy);
     if (dist < 10) {
       if (p.kind === 'splash') {
-        effects.push({ x: p.target.x, y: p.target.y, r: 42, color: 'rgba(244,63,94,.45)', life: 12 });
-        enemies.slice().forEach(e => { if (Math.hypot(e.x - p.target.x, e.y - p.target.y) <= 45) hitEnemy(e, p.dmg * 0.8, '#fda4af', p.cr); });
+        effects.push({ x: p.target.x, y: p.target.y, r: 44, color: 'rgba(244,63,94,.45)', life: 14 });
+        enemies.slice().forEach(e => { if (Math.hypot(e.x - p.target.x, e.y - p.target.y) <= 46) hitEnemy(e, p.dmg * 0.8, '#fda4af', p.cr); });
       } else if (p.kind === 'void') {
-        effects.push({ x: p.target.x, y: p.target.y, r: 35, color: 'rgba(236,72,153,.5)', life: 14 });
-        p.target.slow = 90; hitEnemy(p.target, p.dmg, '#f9a8d4', p.cr);
+        effects.push({ x: p.target.x, y: p.target.y, r: 36, color: 'rgba(236,72,153,.5)', life: 16 });
+        p.target.slow = 110; hitEnemy(p.target, p.dmg, '#f9a8d4', p.cr);
       } else { hitEnemy(p.target, p.dmg, p.col, p.cr); }
       projectiles.splice(i, 1);
-    } else { p.x += (dx / dist) * 10; p.y += (dy / dist) * 10; }
+    } else { p.x += (dx / dist) * 4.8; p.y += (dy / dist) * 4.8; }
   }
   for (let i = beams.length - 1; i >= 0; i--) { if (--beams.at(i).life <= 0) beams.splice(i, 1); }
   for (let i = effects.length - 1; i >= 0; i--) { if (--effects.at(i).life <= 0) effects.splice(i, 1); }
-  for (let i = dmgTexts.length - 1; i >= 0; i--) { const dm = dmgTexts.at(i); dm.y -= 0.7; if (--dm.life <= 0) dmgTexts.splice(i, 1); }
+  for (let i = dmgTexts.length - 1; i >= 0; i--) { const dm = dmgTexts.at(i); dm.y -= 0.55; if (--dm.life <= 0) dmgTexts.splice(i, 1); }
 }
 function drawCanvas() {
   if (!S.inBattle) return;
+  const ch = CHAPTERS.at(S.ch);
+  document.getElementById('canvasWrap').style.background = `radial-gradient(circle at center, ${ch.bg} 0%, #070b14 100%)`;
+
   ctx.save();
   if (S.shake > 0) ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -772,13 +915,20 @@ function drawCanvas() {
   ctx.strokeStyle = '#090d1a'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y + 4) : ctx.lineTo(p.x, p.y + 4)); ctx.stroke();
 
-  ctx.strokeStyle = '#2b395c'; ctx.lineWidth = 22;
+  ctx.strokeStyle = ch.road; ctx.lineWidth = 22;
   ctx.beginPath(); PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
 
-  ctx.strokeStyle = '#475d94'; ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
   ctx.beginPath(); PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y - 4) : ctx.lineTo(p.x, p.y - 4)); ctx.stroke();
 
   ctx.font = '22px sans-serif'; ctx.fillText('🏰', 362, 218);
+
+  if (S.selectedField !== -1 && S.field.at(S.selectedField)) {
+    const sp = FIELD_POS.at(S.selectedField);
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, 130, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(250,204,21,0.1)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
 
   FIELD_POS.forEach((p, idx) => {
     const u = S.field.at(idx);
@@ -795,8 +945,12 @@ function drawCanvas() {
   });
 
   enemies.forEach(e => {
+    ctx.save();
+    if (e.flash > 0) ctx.filter = 'brightness(2.5)';
     ctx.font = e.isBoss ? '22px sans-serif' : '15px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(e.isBoss ? '👹' : '👾', e.x, e.y);
+    ctx.restore();
+    if (e.buff) { ctx.font = 'bold 9px sans-serif'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center'; ctx.fillText(e.buff, e.x, e.y - 21); }
     const bw = e.isBoss ? 28 : 16;
     ctx.fillStyle = '#090d1a'; ctx.fillRect(e.x - bw / 2, e.y - 15, bw, 4);
     ctx.fillStyle = (S.freezeTimer > 0 || e.slow > 0) ? '#38bdf8' : '#ef4444';
@@ -825,7 +979,10 @@ function drawCanvas() {
   });
 
   effects.forEach(ef => { ctx.beginPath(); ctx.arc(ef.x, ef.y, ef.r, 0, Math.PI * 2); ctx.fillStyle = ef.color; ctx.fill(); });
-  dmgTexts.forEach(dm => { ctx.font = '900 10px sans-serif'; ctx.fillStyle = dm.col; ctx.textAlign = 'center'; ctx.fillText(dm.txt, dm.x, dm.y); });
+  dmgTexts.forEach(dm => {
+    ctx.font = dm.big ? '900 12px sans-serif' : '900 10px sans-serif';
+    ctx.fillStyle = dm.col; ctx.textAlign = 'center'; ctx.fillText(dm.txt, dm.x, dm.y);
+  });
   ctx.restore();
 }
 

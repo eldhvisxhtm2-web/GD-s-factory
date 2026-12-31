@@ -441,7 +441,7 @@ const PATH = new Array(
 );
 
 let enemies = new Array(), projectiles = new Array(), beams = new Array(), effects = new Array(), dmgTexts = new Array();
-let spawnTimer = 0, enemiesToSpawn = 10, autoSkillTimer = 0;
+let spawnTimer = 0, enemiesToSpawn = 10, autoSkillTimer = 0, hitStop = 0;
 
 function startGame(mode) {
   S.inBattle = true; S.mode = mode; S.paused = false; S.selectedField = -1; S.ult = 0;
@@ -463,7 +463,7 @@ function startGame(mode) {
     enemiesToSpawn = 0;
     const bhp = 3200 * Math.pow(1.42, S.towerLv - 1);
     const st = PATH.at(0);
-    enemies.push({ x: st.x, y: st.y, wp: 1, hp: bhp, maxHp: bhp, spd: 0.25, isBoss: true, slow: 0, skillCd: 150 });
+    enemies.push({ x: st.x, y: st.y, wp: 1, hp: bhp, maxHp: bhp, spd: 0.25, isBoss: true, slow: 0, flash: 0, skillCd: 150, buff: '' });
   } else {
     enemiesToSpawn = 10;
   }
@@ -567,9 +567,13 @@ function sellLowTiers() {
   const maxSlots = S.unlockedRows * 8;
   for (let i = 0; i < maxSlots; i++) {
     const u = S.inventory.at(i);
-    if (u && Reflect.get(TIER_RANK, u.tier) <= S.sellRank) { e += Reflect.get(TIER_RANK, u.tier) * 450; S.inventory.splice(i, 1, null); }
+    if (u && Reflect.get(TIER_RANK, u.tier) <= S.sellRank) {
+      e += Reflect.get(TIER_RANK, u.tier) * 450;
+      S.inventory.splice(i, 1, null);
+    }
   }
-  S.gold += e; toast(e > 0 ? `🪙 일괄 판매 완료 (+${fmt(e)}G)` : '판매할 대상 유닛이 없어!');
+  S.gold += e;
+  toast(e > 0 ? `🪙 일괄 판매 완료 (+${fmt(e)}G)` : '판매할 대상 유닛이 없어!');
   updateUI();
 }
 
@@ -587,78 +591,19 @@ function sellSelected() {
 
 function castUlt() {
   if (S.ult < 100) return toast('콤보를 쌓아 게이지 100%를 채워주세요!');
-  S.ult = 0; S.shake = 18; S.freezeTimer = 180;
+  S.ult = 0; S.shake = 18; S.freezeTimer = 180; hitStop = 3;
   enemies.slice().forEach(e => hitEnemy(e, getDmg('CREATOR') * 1.2, '#fef08a', true));
   effects.push({ x: 210, y: 120, r: 220, color: 'rgba(254,240,138,.45)', life: 22 });
   toast('⚡ 사령관 궁극기! 황금 심판 & 빙결 발동!');
   updateUI();
 }
-function autoDeployBest() {
-  const all = new Array();
-  S.field.forEach((u, i) => { if (u) all.push(u); S.field.splice(i, 1, null); });
-  S.inventory.forEach((u, i) => { if (u) all.push(u); S.inventory.splice(i, 1, null); });
-  all.sort((a, b) => Reflect.get(TIER_RANK, b.tier) - Reflect.get(TIER_RANK, a.tier));
-  for (let i = 0; i < 14 && all.length > 0; i++) S.field.splice(i, 1, all.shift());
-  const maxSlots = S.unlockedRows * 8;
-  for (let i = 0; i < maxSlots && all.length > 0; i++) S.inventory.splice(i, 1, all.shift());
-  updateUI();
-}
 
-const SELL_OPTS = new Array(
-  { rk: 2, label: '2성 이하' },
-  { rk: 3, label: '3성 이하' },
-  { rk: 4, label: '4성 이하' },
-  { rk: 5, label: '신화 이하' },
-  { rk: 6, label: '초월 이하' }
-);
-let sellOptIdx = 3;
-
-function cycleSellTier() {
-  sellOptIdx = (sellOptIdx + 1) % SELL_OPTS.length;
-  document.getElementById('sellTierLabel').innerText = SELL_OPTS.at(sellOptIdx).label;
-}
-
-function sellLowTiers() {
-  let e = 0;
-  const maxRk = SELL_OPTS.at(sellOptIdx).rk;
-  const maxSlots = S.unlockedRows * 8;
-  for (let i = 0; i < maxSlots; i++) {
-    const u = S.inventory.at(i);
-    if (u && Reflect.get(TIER_RANK, u.tier) <= maxRk) {
-      e += Reflect.get(TIER_RANK, u.tier) * 450;
-      S.inventory.splice(i, 1, null);
-    }
-  }
-  S.gold += e;
-  toast(e > 0 ? `🗑️ 일괄판매 완료! +${formatNum(e)}G` : '판매할 대상 유닛이 없어!');
-  updateUI();
-}
-
-function sellSelected() {
-  if (S.selectedInv !== -1 && S.inventory.at(S.selectedInv)) {
-    S.gold += Reflect.get(TIER_RANK, S.inventory.at(S.selectedInv).tier) * 650;
-    S.inventory.splice(S.selectedInv, 1, null); S.selectedInv = -1;
-  } else if (S.selectedField !== -1 && S.field.at(S.selectedField)) {
-    S.gold += Reflect.get(TIER_RANK, S.field.at(S.selectedField).tier) * 650;
-    S.field.splice(S.selectedField, 1, null); S.selectedField = -1;
-  }
-  updateUI();
-}
-
-function showUnitStat(idx) {
-  const bar = document.getElementById('unitStatBar');
-  const u = S.field.at(idx);
-  if (!u || idx === -1) { bar.classList.add('hide'); return; }
-  const inf = Reflect.get(TIER_INFO, u.tier);
-  bar.classList.remove('hide');
-  bar.innerHTML = `<span style="color:${inf.color};font-weight:900">${u.icon} ${inf.name}</span><span style="color:#cbd5e1">${inf.atkType}</span><b style="color:#fde047">ATK ${formatNum(getDmg(u.tier))}</b>`;
-}
 function castSkill(t) {
-  if (t === 'meteor' && S.gold >= 50) { S.gold -= 50; S.shake = 14; hitStop = 3; enemies.forEach(e => hitEnemy(e, getDmg('GOD') * 1.6, '#fb923c', true)); effects.push({ x: 210, y: 120, r: 120, color: 'rgba(249,115,22,.45)', life: 18 }); }
-  else if (t === 'thunder' && S.gold >= 50) { S.gold -= 50; S.shake = 10; enemies.forEach(e => hitEnemy(e, getDmg('GOD') * 1.3, '#fde047', true)); effects.push({ x: 210, y: 120, r: 140, color: 'rgba(250,204,21,.4)', life: 15 }); }
-  else if (t === 'freeze' && S.gold >= 40) { S.gold -= 40; S.freezeTimer = 240; }
-  else if (t === 'blackhole' && S.gold >= 80) { S.gold -= 80; const st = PATH.at(0); enemies.forEach(e => { e.wp = 1; e.x = st.x; e.y = st.y; }); effects.push({ x: 200, y: 75, r: 65, color: 'rgba(168,85,247,.65)', life: 25 }); }
-  else if (t === 'berserk' && S.gold >= 100) { S.gold -= 100; S.berserkTimer = 340; }
+  if (t === 'meteor' && S.gold >= 50) { S.gold -= 50; S.shake = 12; hitStop = 2; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.6); effects.push({ x: 210, y: 120, r: 120, color: 'rgba(249,115,22,.5)', life: 18 }); }
+  else if (t === 'thunder' && S.gold >= 50) { S.gold -= 50; S.shake = 10; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.3); effects.push({ x: 210, y: 120, r: 140, color: 'rgba(250,204,21,.45)', life: 15 }); }
+  else if (t === 'freeze' && S.gold >= 40) { S.gold -= 40; S.freezeTimer = 200; }
+  else if (t === 'blackhole' && S.gold >= 80) { S.gold -= 80; const st = PATH.at(0); enemies.forEach(e => { e.wp = 1; e.x = st.x; e.y = st.y; }); effects.push({ x: 200, y: 75, r: 65, color: 'rgba(168,85,247,.7)', life: 25 }); }
+  else if (t === 'berserk' && S.gold >= 100) { S.gold -= 100; S.berserkTimer = 320; }
   else if (t === 'goldRush' && S.dia >= 15) { S.dia -= 15; S.gold += 15000 + S.wave * 1000; }
   updateUI();
 }
@@ -667,7 +612,7 @@ function getDmg(t) {
   const base = Reflect.get(TIER_INFO, t).dmg;
   const up = 1 + (S.ups.at(0).lv - 1) * 0.15;
   const rel = 1 + Reflect.get(S.rel, '공격의 수정') * 0.12;
-  const eq = S.equipped.includes('atk') ? 1.25 : 1.0;
+  const eq = S.equipped.includes('gauntlet') ? 1.25 : 1.0;
   return base * up * rel * eq;
 }
 
@@ -675,20 +620,22 @@ canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
   const cx = (e.clientX - r.left) * (canvas.width / r.width);
   const cy = (e.clientY - r.top) * (canvas.height / r.height);
-  let hit = -1;
+  let hitSlot = false;
   FIELD_POS.forEach((p, idx) => {
     if (Math.hypot(cx - p.x, cy - p.y) < 22) {
-      hit = idx;
+      hitSlot = true;
       if (S.selectedInv !== -1) {
         const tmp = S.field.at(idx);
         S.field.splice(idx, 1, S.inventory.at(S.selectedInv));
         S.inventory.splice(S.selectedInv, 1, tmp);
-        S.selectedInv = -1; updateUI();
-      } else { S.selectedField = (S.selectedField === idx) ? -1 : idx; }
+        S.selectedInv = -1;
+      } else {
+        S.selectedField = (S.selectedField === idx) ? -1 : idx;
+      }
+      updateUI();
     }
   });
-  if (hit === -1) S.selectedField = -1;
-  showUnitStat(S.selectedField);
+  if (!hitSlot) { S.selectedField = -1; updateUI(); }
 });
 
 function onClickInvSlot(idx) {
@@ -703,7 +650,7 @@ function onClickInvSlot(idx) {
     const tmp = S.inventory.at(idx);
     S.inventory.splice(idx, 1, S.field.at(S.selectedField));
     S.field.splice(S.selectedField, 1, tmp);
-    S.selectedField = -1; showUnitStat(-1);
+    S.selectedField = -1;
   } else if (S.selectedInv !== -1 && S.selectedInv !== idx) {
     const tmp = S.inventory.at(idx);
     S.inventory.splice(idx, 1, S.inventory.at(S.selectedInv));
@@ -714,13 +661,23 @@ function onClickInvSlot(idx) {
 }
 
 function updateUI() {
-  document.getElementById('diaText').innerText = formatNum(S.dia);
-  document.getElementById('scrollText').innerText = formatNum(S.scr);
+  document.getElementById('diaText').innerText = fmt(S.dia);
+  document.getElementById('scrollText').innerText = fmt(S.scr);
   document.getElementById('waveText').innerText = S.mode === 'tower' ? `${S.towerLv}층` : `${S.wave}W`;
-  document.getElementById('goldText').innerText = formatNum(S.gold);
-  document.getElementById('summonCostText').innerText = formatNum(getSummonCost());
+  document.getElementById('goldText').innerText = fmt(S.gold);
+  document.getElementById('summonCostText').innerText = fmt(getSummonCost());
   document.getElementById('comboText').innerText = S.combo;
   document.getElementById('hpFill').style.width = Math.max(0, (S.hp / S.maxHp) * 100) + '%';
+  document.getElementById('ultPct').innerText = Math.min(100, Math.floor(S.ult));
+  document.getElementById('ultBtn').style.opacity = S.ult >= 100 ? '1' : '0.55';
+
+  const sb = document.getElementById('unitStatBar');
+  if (S.selectedField !== -1 && S.field.at(S.selectedField)) {
+    const u = S.field.at(S.selectedField);
+    const inf = Reflect.get(TIER_INFO, u.tier);
+    sb.classList.remove('hide');
+    sb.innerHTML = `<span style="color:${inf.color};font-weight:900">${u.icon} ${inf.name}</span><span>ATK ${fmt(getDmg(u.tier))} | ${inf.atkType}</span>`;
+  } else { sb.classList.add('hide'); }
 
   const g = document.getElementById('invGrid');
   g.innerHTML = '';
@@ -755,37 +712,32 @@ function gachaArtifact() {
 function toggleAutoSkill() { S.autoSkill = !S.autoSkill; document.getElementById('autoSkillBtn').style.opacity = S.autoSkill ? '1' : '0.5'; }
 function toggleSpeed() { S.speed = S.speed === 1 ? 2 : (S.speed === 2 ? 3 : 1); document.getElementById('speedBtn').innerText = S.speed + 'x'; }
 function togglePause() { S.paused = !S.paused; document.getElementById('pauseBtn').innerText = S.paused ? '▶' : '⏸'; }
-let hitStop = 0;
 
 function fireUniqueAttack(u, pos) {
   const inf = Reflect.get(TIER_INFO, u.tier);
-  const eqCrit = S.equipped.includes('crit') ? 0.15 : 0;
-  const crit = Math.random() < (0.1 + Reflect.get(S.rel, '치명타 렌즈') * 0.05 + eqCrit);
+  const inRange = enemies.filter(e => Math.hypot(e.x - pos.x, e.y - pos.y) <= inf.rng);
+  if (!inRange.length) return;
+  const critChance = 0.1 + Reflect.get(S.rel, '치명타 렌즈') * 0.05 + (S.equipped.includes('neck') ? 0.15 : 0);
+  const crit = Math.random() < critChance;
   const dmg = getDmg(u.tier) * (crit ? 2.2 : 1);
 
-  if (u.tier === '1') {
-    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: inf.color, kind: 'orb', rot: 0, cr: crit });
-  } else if (u.tier === '2') {
-    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: inf.color, kind: 'dart', rot: 0, cr: crit });
-  } else if (u.tier === '3') {
-    enemies.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.65, col: inf.color, kind: 'arrow', rot: 0, cr: crit }));
-  } else if (u.tier === '4') {
-    enemies.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.72, col: inf.color, kind: 'shuriken', rot: 0, cr: crit }));
-  } else if (u.tier === 'MYTHIC') {
-    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: '#f43f5e', kind: 'splash', rot: 0, cr: crit });
-  } else if (u.tier === 'GOD') {
-    const targets = enemies.slice(0, 3);
+  if (u.tier === '1') projectiles.push({ x: pos.x, y: pos.y, target: inRange.at(0), dmg, col: inf.color, kind: 'orb', rot: 0, cr: crit });
+  else if (u.tier === '2') projectiles.push({ x: pos.x, y: pos.y, target: inRange.at(0), dmg, col: inf.color, kind: 'dart', rot: 0, cr: crit });
+  else if (u.tier === '3') inRange.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.65, col: inf.color, kind: 'arrow', rot: 0, cr: crit }));
+  else if (u.tier === '4') inRange.slice(0, 3).forEach(tg => projectiles.push({ x: pos.x, y: pos.y, target: tg, dmg: dmg * 0.72, col: inf.color, kind: 'shuriken', rot: 0, cr: crit }));
+  else if (u.tier === 'MYTHIC') projectiles.push({ x: pos.x, y: pos.y, target: inRange.at(0), dmg, col: '#f43f5e', kind: 'splash', rot: 0, cr: crit });
+  else if (u.tier === 'GOD') {
+    const targets = inRange.slice(0, 3);
     targets.forEach((tg, idx) => {
       const prev = idx === 0 ? pos : targets.at(idx - 1);
-      beams.push({ x1: prev.x, y1: prev.y, x2: tg.x, y2: tg.y, col: '#c084fc', w: 3.5, life: 14, zig: true });
+      beams.push({ x1: prev.x, y1: prev.y, x2: tg.x, y2: tg.y, col: '#c084fc', w: 3.5, life: 16, zig: true });
       hitEnemy(tg, dmg * 0.85, '#d8b4fe', crit);
     });
-  } else if (u.tier === 'ORIGIN') {
-    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg, col: '#ec4899', kind: 'void', rot: 0, cr: crit });
-  } else if (u.tier === 'CREATOR') {
+  } else if (u.tier === 'ORIGIN') projectiles.push({ x: pos.x, y: pos.y, target: inRange.at(0), dmg, col: '#ec4899', kind: 'void', rot: 0, cr: crit });
+  else if (u.tier === 'CREATOR') {
     S.shake = 7; hitStop = 2;
-    enemies.forEach(tg => {
-      beams.push({ x1: pos.x, y1: pos.y, x2: tg.x, y2: tg.y, col: '#fef08a', w: 4.5, life: 16, zig: false });
+    enemies.slice().forEach(tg => {
+      beams.push({ x1: pos.x, y1: pos.y, x2: tg.x, y2: tg.y, col: '#fef08a', w: 4.5, life: 18, zig: false });
       hitEnemy(tg, dmg * 0.65, '#fef08a', crit);
     });
   }
@@ -794,13 +746,14 @@ function fireUniqueAttack(u, pos) {
 function hitEnemy(tg, dmg, col, cr) {
   if (!tg || tg.hp <= 0) return;
   tg.hp -= dmg; tg.flash = 4; S.combo++;
-  if (cr) { S.shake = Math.max(S.shake, 4); }
-  dmgTexts.push({ x: tg.x + (Math.random() * 14 - 7), y: tg.y - 12, txt: (cr ? '💥' : '') + formatNum(dmg), col: cr ? '#fde047' : col, big: cr, life: 24 });
+  if (S.ult < 100) S.ult += 1.2;
+  if (cr) S.shake = Math.max(S.shake, 4);
+  dmgTexts.push({ x: tg.x + (Math.random() * 14 - 7), y: tg.y - 12, txt: (cr ? '💥' : '') + fmt(dmg), col: cr ? '#fde047' : col, big: cr, life: 24 });
   if (tg.hp <= 0) {
     const idx = enemies.indexOf(tg);
     if (idx !== -1) {
       S.kills++;
-      const gMult = S.equipped.includes('gold') ? 1.3 : 1.0;
+      const gMult = S.equipped.includes('crown') ? 1.3 : 1.0;
       S.gold += Math.floor((45 + S.wave * 10) * gMult);
       if (tg.isBoss) { S.bosses++; S.dia += 15; S.scr += 3; S.shake = 10; hitStop = 3; }
       effects.push({ x: tg.x, y: tg.y, r: tg.isBoss ? 36 : 18, color: tg.isBoss ? 'rgba(251,191,36,.55)' : 'rgba(192,132,252,.4)', life: 12 });
@@ -808,6 +761,7 @@ function hitEnemy(tg, dmg, col, cr) {
     }
   }
 }
+
 function stepSimulation() {
   if (!S.inBattle) return;
   if (hitStop > 0) { hitStop--; return; }
@@ -823,12 +777,12 @@ function stepSimulation() {
   if (S.mode === 'normal') {
     if (enemiesToSpawn > 0) {
       spawnTimer++;
-      if (spawnTimer >= 44) {
+      if (spawnTimer >= 48) {
         spawnTimer = 0; enemiesToSpawn--;
         const boss = (enemiesToSpawn === 0 && S.wave % 5 === 0);
         const hp = 85 * Math.pow(1.15, S.wave - 1) * ch.hpMult * (boss ? 7 : 1);
         const st = PATH.at(0);
-        enemies.push({ x: st.x, y: st.y, wp: 1, hp, maxHp: hp, spd: boss ? 0.34 : 0.56, isBoss: boss, slow: 0, flash: 0, skillCd: 180, buff: '' });
+        enemies.push({ x: st.x, y: st.y, wp: 1, hp, maxHp: hp, spd: boss ? 0.26 : 0.42, isBoss: boss, slow: 0, flash: 0, skillCd: 180, buff: '' });
       }
     } else if (enemies.length === 0) {
       S.wave++;
@@ -873,7 +827,7 @@ function stepSimulation() {
     } else { e.x += (dx / dist) * e.spd * mm; e.y += (dy / dist) * e.spd * mm; }
   }
 
-  const eqSpd = S.equipped.includes('spd') ? 0.2 : 0;
+  const eqSpd = S.equipped.includes('boots') ? 0.2 : 0;
   const sb = (1 + (S.ups.at(1).lv - 1) * 0.12 + eqSpd) * (S.berserkTimer > 0 ? 2 : 1);
   S.field.forEach((u, idx) => {
     if (!u) return;
@@ -897,12 +851,13 @@ function stepSimulation() {
         p.target.slow = 110; hitEnemy(p.target, p.dmg, '#f9a8d4', p.cr);
       } else { hitEnemy(p.target, p.dmg, p.col, p.cr); }
       projectiles.splice(i, 1);
-    } else { p.x += (dx / dist) * 4.8; p.y += (dy / dist) * 4.8; }
+    } else { p.x += (dx / dist) * 3.4; p.y += (dy / dist) * 3.4; }
   }
   for (let i = beams.length - 1; i >= 0; i--) { if (--beams.at(i).life <= 0) beams.splice(i, 1); }
   for (let i = effects.length - 1; i >= 0; i--) { if (--effects.at(i).life <= 0) effects.splice(i, 1); }
   for (let i = dmgTexts.length - 1; i >= 0; i--) { const dm = dmgTexts.at(i); dm.y -= 0.55; if (--dm.life <= 0) dmgTexts.splice(i, 1); }
 }
+
 function drawCanvas() {
   if (!S.inBattle) return;
   const ch = CHAPTERS.at(S.ch);
@@ -925,7 +880,9 @@ function drawCanvas() {
 
   if (S.selectedField !== -1 && S.field.at(S.selectedField)) {
     const sp = FIELD_POS.at(S.selectedField);
-    ctx.beginPath(); ctx.arc(sp.x, sp.y, 130, 0, Math.PI * 2);
+    const su = S.field.at(S.selectedField);
+    const rng = Reflect.get(TIER_INFO, su.tier).rng;
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, rng, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(250,204,21,0.1)'; ctx.fill();
     ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
   }

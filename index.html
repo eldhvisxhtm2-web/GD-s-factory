@@ -3,62 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>랜덤 디펜스 : 창조주 에디션</title>
+<title>세포 특공대 : 디펜스</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-body{background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;min-height:100vh}
-#app{width:100%;max-width:440px;background:#131c31;display:flex;flex-direction:column;padding:8px;gap:6px}
+body{background:#090d16;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;min-height:100vh}
+.screen{width:100%;max-width:440px;background:#131c31;display:flex;flex-direction:column;min-height:100vh}
 .top-bar,.status-bar,.dps-bar,.recipe-bar{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.top-bar{font-size:12px;font-weight:700}
+.top-bar{padding:8px;font-size:12px;font-weight:700;background:#0f172a;border-bottom:1px solid #1e293b}
 .currency{background:#1e293b;padding:5px 8px;border-radius:8px;border:1px solid #334155}
 .top-btn,.ctrl-btn{padding:5px 7px;border-radius:7px;border:none;font-weight:700;font-size:11px;color:#fff;cursor:pointer}
-.btn-rank{background:#d97706}.btn-gacha{background:#9333ea}.btn-codex{background:#475569}.btn-reset{background:#334155}
-.status-bar{background:#1e293b;padding:6px 8px;border-radius:10px}
-.hp-wrap{width:70px;height:14px;background:#334155;border-radius:7px;overflow:hidden}
+.btn-rank{background:#d97706}.btn-gacha{background:#9333ea}.btn-reset{background:#334155}
+.status-bar{background:#1e293b;padding:6px 8px;margin:6px 8px 0;border-radius:10px}
+.hp-wrap{width:64px;height:14px;background:#334155;border-radius:7px;overflow:hidden}
 .hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f87171);transition:width .2s}
-.wave-info{font-size:12px;font-weight:800;color:#38bdf8}.gold-info{font-size:13px;font-weight:800;color:#facc15}
+.wave-info{font-size:11px;font-weight:800;color:#38bdf8}.gold-info{font-size:13px;font-weight:800;color:#facc15}
 .btn-auto-skill{background:#10b981}.btn-auto-skill.off{background:#475569}.btn-speed{background:#2563eb}.btn-pause{background:#ca8a04}.btn-giveup{background:#dc2626}
-.canvas-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:2px solid #1e293b;background:#143624}
+.canvas-wrap{position:relative;margin:6px 8px 0;border-radius:12px;overflow:hidden;border:2px solid #1e293b;background:#143624}
 .stage-badge{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.85);border:1px solid #22c55e;color:#4ade80;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
-canvas{display:block;width:100%;height:260px}
-.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+canvas{display:block;width:100%;height:245px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 8px 0}
 .skill-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 4px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.dps-bar{background:#0f172a;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:700;color:#cbd5e1}
-.recipe-bar{font-size:10px;color:#94a3b8;padding:0 2px}.combo-text{color:#fb923c;font-weight:800;font-size:11px}
-.inv-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#0f172a;padding:6px;border-radius:10px;border:1px solid #1e293b}
+.dps-bar{background:#0f172a;padding:5px 6px;margin:6px 8px 0;border-radius:8px;font-size:10px;font-weight:700;color:#cbd5e1}
+.recipe-bar{font-size:10px;color:#94a3b8;padding:4px 10px 0}.combo-text{color:#fb923c;font-weight:800;font-size:11px}
+.inv-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#0f172a;padding:6px;margin:6px 8px 0;border-radius:10px;border:1px solid #1e293b}
 .slot{aspect-ratio:1/1.15;background:#1e293b;border-radius:7px;border:1.5px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
 .slot.selected{border-color:#facc15;box-shadow:0 0 8px rgba(250,204,21,.6);transform:scale(1.05)}
-.slot.locked{background:#0f172a;border-style:dashed;opacity:.7;font-size:10px;text-align:center}
+.slot.locked{background:#0f172a;border-style:dashed;opacity:.75;font-size:9px;text-align:center;color:#facc15}
 .slot-label{font-size:8px;font-weight:800;margin-top:2px}
 .tier-1{border-color:#4ade80;color:#4ade80}.tier-2{border-color:#facc15;color:#facc15}.tier-3{border-color:#fb923c;color:#fb923c}.tier-4{border-color:#60a5fa;color:#60a5fa}
 .tier-MYTHIC{border-color:#f43f5e;color:#fda4af;background:#2a121b}.tier-GOD{border-color:#a855f7;color:#d8b4fe;background:#231438}
 .tier-ORIGIN{border-color:#ec4899;color:#f9a8d4;background:#361229}.tier-CREATOR{border-color:#fef08a;color:#fef08a;background:linear-gradient(135deg,#422006,#581c87)}
-.sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.bottom-actions{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:6px}
+.sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 8px 0}
+.bottom-actions{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:6px;margin:6px 8px 8px}
 .act-btn{padding:11px 6px;border-radius:10px;border:none;font-weight:800;font-size:13px;color:#fff;cursor:pointer}
 .btn-deploy{background:#2563eb;font-size:11px;padding:8px}.btn-bulk-sell{background:#991b1b;font-size:11px;padding:8px}
 .btn-summon{background:linear-gradient(135deg,#10b981,#059669)}.btn-merge{background:linear-gradient(135deg,#f59e0b,#d97706)}.btn-sell{background:#334155}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:center;justify-content:center;padding:16px}
-.modal-box{background:#1e293b;border:1px solid #475569;border-radius:14px;width:100%;max-width:380px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.modal-title{font-size:16px;font-weight:800;color:#facc15;display:flex;justify-content:space-between}
-.upg-item{background:#0f172a;padding:10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.upg-btn{background:#2563eb;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer}
+.lobby-bg{background:linear-gradient(180deg,#090d16 0%,#1e1b4b 100%);justify-content:space-between}
+.lobby-body{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px}
+.nav-bar{display:grid;grid-template-columns:repeat(4,1fr);background:#0f172a;border-top:1px solid #1e293b;padding:8px 4px}
+.nav-btn{background:none;border:none;color:#94a3b8;font-weight:800;font-size:12px;padding:6px;cursor:pointer}
+.nav-btn.active{color:#facc15}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#1e293b;border:1px solid #475569;border-radius:14px;width:100%;max-width:360px;padding:16px;display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
 <body>
-<div id="app">
+<div id="lobbyScreen" class="screen lobby-bg">
   <div class="top-bar">
-    <div class="currency">💎 <span id="diaText">205</span></div>
-    <div class="currency">📜 <span id="scrollText">32</span></div>
-    <button class="top-btn btn-rank" onclick="openModal('rankModal')">🏆 랭킹</button>
-    <button class="top-btn btn-gacha" onclick="gachaArtifact()">🎰 뽑기(20💎)</button>
-    <button class="top-btn btn-codex" onclick="openModal('upgModal')">📖 도감/강화</button>
-    <button class="top-btn btn-reset" onclick="resetGame()">초기화</button>
+    <div style="display:flex;gap:6px">
+      <div class="currency">💎 <span id="lbDia">240</span></div>
+      <div class="currency">📜 <span id="lbScr">35</span></div>
+      <div class="currency">🪙 <span id="lbGold">600</span></div>
+    </div>
+    <button class="top-btn" style="background:#f59e0b" onclick="openDaily()">📅 일일보상</button>
+  </div>
+  <div class="lobby-body">
+    <div id="tabBattle" class="lb-tab" style="display:flex;flex-direction:column;gap:14px;text-align:center">
+      <div><span id="chapBadge" style="background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#7dd3fc;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800">CHAPTER 1 · 고요한 왕국 숲</span></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px">
+        <button onclick="changeChap(-1)" style="background:#1e293b;border:1px solid #475569;color:#fff;width:36px;height:36px;border-radius:50%;font-weight:900">◀</button>
+        <div style="width:140px;height:140px;border-radius:24px;background:radial-gradient(circle,#312e81,#0f172a);border:2px solid #6366f1;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div id="chapIcon" style="font-size:56px">🧬</div>
+          <div style="font-size:11px;color:#a5b4fc;font-weight:800;margin-top:4px">최고 <b id="lbBest" style="color:#facc15">1W</b></div>
+        </div>
+        <button onclick="changeChap(1)" style="background:#1e293b;border:1px solid #475569;color:#fff;width:36px;height:36px;border-radius:50%;font-weight:900">▶</button>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;text-align:left">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#38bdf8">⏱️ 세포 순찰 방치 보상</div>
+          <div style="font-size:11px;color:#cbd5e1;margin-top:3px">누적: 💎 <b id="patDia">0</b> | 📜 <b id="patScr">0</b> | 🪙 <b id="patGold">0</b></div>
+        </div>
+        <button onclick="claimPatrol()" style="background:#10b981;border:none;color:#fff;font-weight:800;padding:8px 14px;border-radius:9px;font-size:12px">수령</button>
+      </div>
+      <button onclick="enterBattle()" style="background:linear-gradient(135deg,#f59e0b,#ea580c);border:none;color:#fff;font-weight:900;font-size:18px;padding:16px;border-radius:16px;cursor:pointer">⚔️ 전투 시작 (출격)</button>
+    </div>
+    <div id="tabShop" class="lb-tab" style="display:none;flex-direction:column;gap:12px">
+      <h3 style="color:#facc15;text-align:center">🎰 유전자 보급 상점</h3>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>🧬 고급 유전자 상자</b><br><small style="color:#94a3b8">연구 스크롤 6~15개 즉시 획득</small></div>
+        <button onclick="buyBox()" style="background:#9333ea;border:none;color:#fff;font-weight:800;padding:10px 14px;border-radius:10px">30 💎</button>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>🪙 군자금 긴급 보급</b><br><small style="color:#94a3b8">전투 골드 +5,000G 즉시 지급</small></div>
+        <button onclick="buyGold()" style="background:#d97706;border:none;color:#fff;font-weight:800;padding:10px 14px;border-radius:10px">20 💎</button>
+      </div>
+    </div>
+    <div id="tabTech" class="lb-tab" style="display:none;flex-direction:column;gap:10px">
+      <h3 style="color:#38bdf8;text-align:center">🧬 유전자 영구 연구소</h3>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>⚔️ 기사/궁수/마법 기본강화 (Lv.<span id="lvBase">0</span>)</b><br><small style="color:#94a3b8">기본 대미지 +<span id="valBase">0</span>%</small></div>
+        <button onclick="upgTech('base')" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:8px">5 📜</button>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>👑 초월/태초/창조주 증폭 (Lv.<span id="lvGod">0</span>)</b><br><small style="color:#94a3b8">초월 이상 대미지 +<span id="valGod">0</span>%</small></div>
+        <button onclick="upgTech('god')" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:8px">5 📜</button>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>🏹 전체 공격속도 강화 (Lv.<span id="lvSpd">0</span>)</b><br><small style="color:#94a3b8">공격속도 +<span id="valSpd">0</span>%</small></div>
+        <button onclick="upgTech('spd')" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:8px">5 📜</button>
+      </div>
+    </div>
+    <div id="tabCodex" class="lb-tab" style="display:none;flex-direction:column;gap:10px">
+      <h3 style="color:#4ade80;text-align:center">📖 세포 진화 가이드</h3>
+      <div class="card" style="font-size:12px;line-height:1.8;color:#cbd5e1">
+        <div>🟢 <b>1성~3성:</b> 동일 등급 3개 자동합성</div>
+        <div>🔴 <b>3성 × 3 = 신화(MYTHIC)</b></div>
+        <div>🟣 <b>4성 × 2 = 초월(GOD)</b></div>
+        <div>🌌 <b>초월 × 2 = 태초(ORIGIN)</b></div>
+        <div>👑 <b>태초 × 2 = 창조주(CREATOR)</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="setTab('tabShop',this)">🛒 상점</button>
+    <button class="nav-btn active" onclick="setTab('tabBattle',this)">⚔️ 전투</button>
+    <button class="nav-btn" onclick="setTab('tabTech',this)">🧬 연구</button>
+    <button class="nav-btn" onclick="setTab('tabCodex',this)">📖 도감</button>
+  </div>
+</div>
+<div id="battleScreen" class="screen" style="display:none">
+  <div class="top-bar">
+    <div class="currency">💎 <span id="diaText">240</span></div>
+    <div class="currency">📜 <span id="scrollText">35</span></div>
+    <button class="top-btn btn-rank" onclick="goLobby()">🏠 로비</button>
+    <button class="top-btn btn-gacha" onclick="gachaUnit()">🎰 뽑기(20💎)</button>
+    <button class="top-btn btn-reset" onclick="resetAll()">초기화</button>
   </div>
   <div class="status-bar">
     <div class="hp-wrap"><div class="hp-fill" id="hpFill"></div></div>
     <div class="wave-info"><span id="waveText">1W</span> (최고 <span id="bestWaveText">1W</span>)</div>
-    <div class="gold-info">🪙 <span id="goldText">1500</span></div>
+    <div class="gold-info">🪙 <span id="goldText">600</span></div>
     <div style="display:flex;gap:3px">
       <button class="ctrl-btn btn-auto-skill" id="autoSkillBtn" onclick="toggleAutoSkill()">🤖스킬</button>
       <button class="ctrl-btn btn-speed" id="speedBtn" onclick="toggleSpeed()">1x</button>
@@ -67,8 +142,8 @@ canvas{display:block;width:100%;height:260px}
     </div>
   </div>
   <div class="canvas-wrap">
-    <div class="stage-badge">🌲 고요한 왕국 숲</div>
-    <canvas id="gameCanvas" width="420" height="260"></canvas>
+    <div class="stage-badge" id="stageTitle">🌲 고요한 왕국 숲</div>
+    <canvas id="gameCanvas" width="420" height="245"></canvas>
   </div>
   <div class="skill-grid">
     <button class="skill-btn" onclick="castSkill('meteor')">☄️ 메테오 (50G)</button>
@@ -79,9 +154,11 @@ canvas{display:block;width:100%;height:260px}
     <button class="skill-btn" onclick="castSkill('goldRush')">💰 황금비 (15💎)</button>
   </div>
   <div class="dps-bar">
-    <span>⚔️ 일반:<span id="dpsNormal">0</span></span>
-    <span>💀 신화:<span id="dpsMythic">0</span></span>
-    <span>👑 초월+:<span id="dpsGod">0</span></span>
+    <span>⚔️기사:<span id="dpsKnight">0</span></span>
+    <span>🏹궁수:<span id="dpsArcher">0</span></span>
+    <span>🔮마법:<span id="dpsMage">0</span></span>
+    <span>💀신화:<span id="dpsMythic">0</span></span>
+    <span>👑초월+:<span id="dpsGod">0</span></span>
   </div>
   <div class="recipe-bar">
     <span>3성×3=신화 | 4성×2=초월 | 초월×2=태초 | 태초×2=창조주</span>
@@ -95,120 +172,168 @@ canvas{display:block;width:100%;height:260px}
   <div class="bottom-actions">
     <button class="act-btn btn-summon" onclick="summonUnit()">✨ 소환 (<span id="summonCostText">100</span>G)</button>
     <button class="act-btn btn-merge" onclick="autoMerge()">⚡ 자동합성</button>
-    <button class="act-btn btn-sell" onclick="sellSelected()">🪙 선택판매</button>
+    <button class="act-btn btn-sell" onclick="sellSelected()">🪙 판매</button>
   </div>
 </div>
-
-<div class="modal-bg" id="upgModal" onclick="closeModal(event,'upgModal')">
-  <div class="modal-box">
-    <div class="modal-title"><span>📖 유물 & 영구 강화</span><span style="cursor:pointer" onclick="document.getElementById('upgModal').style.display='none'">✖</span></div>
-    <div class="upg-item"><div><b>👑 초월/태초/창조주 증폭</b><br>현재 보너스: +<span id="upgGodLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('god')">강화 (15💎)</button></div>
-    <div class="upg-item"><div><b>🏹 전체 공격속도 강화</b><br>현재 보너스: +<span id="upgSpdLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('spd')">강화 (15💎)</button></div>
-    <div class="upg-item"><div><b>🪙 소환 비용 영구 할인</b><br>현재 할인: -<span id="upgDiscLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('disc')">강화 (20💎)</button></div>
-    <div class="upg-item" style="font-size:11px;color:#94a3b8">초월(GOD)×2 → 태초(ORIGIN 🌌) / 태초(ORIGIN)×2 → 창조주(CREATOR 👑)</div>
-  </div>
-</div>
-
-<div class="modal-bg" id="rankModal" onclick="closeModal(event,'rankModal')">
-  <div class="modal-box">
-    <div class="modal-title"><span>🏆 최고 기록 & 랭킹</span><span style="cursor:pointer" onclick="document.getElementById('rankModal').style.display='none'">✖</span></div>
-    <div class="upg-item"><span>내 최고 도달 웨이브</span><b id="modalBestWave" style="color:#38bdf8">1W</b></div>
-    <div class="upg-item"><span>최대 콤보 기록</span><b id="modalBestCombo" style="color:#fb923c">0 COMBO</b></div>
-    <div class="upg-item"><span>소환한 창조주(CREATOR) 수</span><b id="modalCreatorCnt" style="color:#fef08a">0명</b></div>
+<div class="modal-bg" id="dailyModal" onclick="if(event.target.id==='dailyModal')this.style.display='none'">
+  <div class="modal-box" style="text-align:center">
+    <h3 style="color:#facc15">📅 일일 출석 보상</h3>
+    <div style="background:#0f172a;padding:12px;border-radius:10px;font-weight:800">💎 +50 &nbsp;|&nbsp; 📜 +10 &nbsp;|&nbsp; 🪙 +2,000G</div>
+    <button id="dailyBtn" onclick="claimDaily()" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:12px;border-radius:10px">보상 받기</button>
   </div>
 </div>
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+const CHAPTERS = [
+  { name: 'CHAPTER 1 · 고요한 왕국 숲', short: '🌲 고요한 왕국 숲', icon: '🧬', mult: 1 },
+  { name: 'CHAPTER 2 · 침투한 박테리아 늪', short: '🦠 침투한 박테리아 늪', icon: '🦠', mult: 2.5 },
+  { name: 'CHAPTER 3 · 심장 혈관 요새', short: '🫀 심장 혈관 요새', icon: '🫀', mult: 6 }
+];
 const TIER_INFO = {
-  '1': { label: '★', dmg: 25, color: '#4ade80', icons: ['👾', '🐸', '🐢'] },
-  '2': { label: '★★', dmg: 75, color: '#facc15', icons: ['🦊', '🐺', '🐝'] },
-  '3': { label: '★★★', dmg: 240, color: '#fb923c', icons: ['🦁', '🐯', '🦅'] },
-  '4': { label: '★★★★', dmg: 800, color: '#60a5fa', icons: ['🏹', '⚔️', '🔮'] },
-  'MYTHIC': { label: 'MYTHIC', dmg: 4500, color: '#f43f5e', icons: ['💀', '👼', '🐉'] },
-  'GOD': { label: 'GOD', dmg: 28000, color: '#a855f7', icons: ['🔥', '⏳', '⚡'] },
-  'ORIGIN': { label: 'ORIGIN', dmg: 160000, color: '#ec4899', icons: ['🌌', '🪐', '☄️'] },
-  'CREATOR': { label: 'CREATOR', dmg: 950000, color: '#fef08a', icons: ['👑', '☀️', '🔱'] }
+  '1': { label: '★', dmg: 35, color: '#4ade80', jobs: [{ job: 'knight', icon: '⚔️' }, { job: 'archer', icon: '🏹' }, { job: 'mage', icon: '🔮' }] },
+  '2': { label: '★★', dmg: 110, color: '#facc15', jobs: [{ job: 'knight', icon: '🛡️' }, { job: 'archer', icon: '🎯' }, { job: 'mage', icon: '✨' }] },
+  '3': { label: '★★★', dmg: 360, color: '#fb923c', jobs: [{ job: 'knight', icon: '🗡️' }, { job: 'archer', icon: '🦅' }, { job: 'mage', icon: '🔥' }] },
+  '4': { label: '★★★★', dmg: 1200, color: '#60a5fa', jobs: [{ job: 'knight', icon: '⚜️' }, { job: 'archer', icon: '⚡' }, { job: 'mage', icon: '❄️' }] },
+  'MYTHIC': { label: 'MYTHIC', dmg: 6500, color: '#f43f5e', jobs: [{ job: 'mythic', icon: '💀' }, { job: 'mythic', icon: '👼' }, { job: 'mythic', icon: '🐉' }] },
+  'GOD': { label: 'GOD', dmg: 42000, color: '#a855f7', jobs: [{ job: 'god', icon: '🔥' }, { job: 'god', icon: '⏳' }, { job: 'god', icon: '☀️' }] },
+  'ORIGIN': { label: 'ORIGIN', dmg: 250000, color: '#ec4899', jobs: [{ job: 'god', icon: '🌌' }, { job: 'god', icon: '🪐' }, { job: 'god', icon: '☄️' }] },
+  'CREATOR': { label: 'CREATOR', dmg: 1500000, color: '#fef08a', jobs: [{ job: 'god', icon: '👑' }, { job: 'god', icon: '🔱' }, { job: 'god', icon: '🌟' }] }
 };
 const TIER_RANK = { '1': 1, '2': 2, '3': 3, '4': 4, 'MYTHIC': 5, 'GOD': 6, 'ORIGIN': 7, 'CREATOR': 8 };
 
+const DEF_UNLOCK = new Array(24).fill(false);
+for (let i = 0; i < 8; i++) DEF_UNLOCK.splice(i, 1, true);
+
 let state = {
-  gold: 1500, dia: 205, scroll: 32, hp: 100, maxHp: 100,
-  wave: 1, bestWave: 1, combo: 0, bestCombo: 0,
-  creatorCount: 0, summonCount: 0, unlockedRows: 2,
-  speed: 1, paused: false, autoSkill: true,
+  gold: 600, dia: 240, scroll: 35, hp: 100, maxHp: 100,
+  wave: 1, bestWave: 1, combo: 0, summonCount: 0, chap: 0,
+  unlocked: DEF_UNLOCK.slice(),
+  speed: 1, paused: false, autoSkill: true, inBattle: false,
   berserkTimer: 0, freezeTimer: 0,
-  upg: { god: 0, spd: 0, disc: 0 },
+  upg: { base: 0, god: 0, spd: 0 },
   field: new Array(14).fill(null),
   inventory: new Array(24).fill(null),
   selectedInv: -1, selectedField: -1
 };
 
+function saveData() {
+  try {
+    localStorage.setItem('cell_full_v1', JSON.stringify({
+      gold: state.gold, dia: state.dia, scroll: state.scroll,
+      wave: state.wave, bestWave: state.bestWave, summonCount: state.summonCount,
+      chap: state.chap, unlocked: state.unlocked, upg: state.upg,
+      field: state.field, inventory: state.inventory
+    }));
+  } catch (e) {}
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem('cell_full_v1');
+    if (!raw) return false;
+    Object.assign(state, JSON.parse(raw));
+    return true;
+  } catch (e) { return false; }
+}
+
 const FIELD_POS = new Array();
-for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 40 });
-for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 118 });
+for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 36 });
+for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 112 });
 
 const PATH = new Array(
-  { x: 10, y: 79 }, { x: 390, y: 79 },
-  { x: 390, y: 157 }, { x: 30, y: 157 },
-  { x: 30, y: 225 }, { x: 375, y: 225 }
+  { x: 10, y: 74 }, { x: 390, y: 74 },
+  { x: 390, y: 150 }, { x: 30, y: 150 },
+  { x: 30, y: 215 }, { x: 375, y: 215 }
 );
 
-let enemies = new Array();
-let projectiles = new Array();
-let effects = new Array();
-let spawnTimer = 0;
-let enemiesToSpawn = 10;
-let autoSkillTimer = 0;
+let enemies = new Array(), projectiles = new Array(), effects = new Array();
+let spawnTimer = 0, enemiesToSpawn = 10, autoSkillTimer = 0;
 
-function formatNum(n) {
+function fmt(n) {
   if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
   if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
   return Math.floor(n).toString();
 }
-
-function getSummonCost() {
-  const base = 100 + state.summonCount * 35;
-  const disc = Math.min(0.6, state.upg.disc * 0.05);
-  return Math.floor(base * (1 - disc));
+function setTab(id, btn) {
+  document.querySelectorAll('.lb-tab').forEach(el => el.style.display = 'none');
+  document.getElementById(id).style.display = 'flex';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateUI();
 }
-
+function changeChap(dir) { state.chap = (state.chap + dir + CHAPTERS.length) % CHAPTERS.length; updateUI(); }
+function enterBattle() { state.inBattle = true; document.getElementById('lobbyScreen').style.display = 'none'; document.getElementById('battleScreen').style.display = 'flex'; updateUI(); }
+function goLobby() { state.inBattle = false; saveData(); document.getElementById('battleScreen').style.display = 'none'; document.getElementById('lobbyScreen').style.display = 'flex'; updateUI(); }
+function openDaily() {
+  const done = localStorage.getItem('cell_daily') === new Date().toDateString();
+  const btn = document.getElementById('dailyBtn');
+  btn.innerText = done ? '오늘 출석 완료' : '보상 받기';
+  btn.style.background = done ? '#475569' : '#2563eb';
+  document.getElementById('dailyModal').style.display = 'flex';
+}
+function claimDaily() {
+  const today = new Date().toDateString();
+  if (localStorage.getItem('cell_daily') === today) return alert('이미 수령했습니다!');
+  localStorage.setItem('cell_daily', today);
+  state.dia += 50; state.scroll += 10; state.gold += 2000;
+  saveData(); updateUI();
+  document.getElementById('dailyModal').style.display = 'none';
+  alert('🎉 출석 보상 지급 완료!');
+}
+function claimPatrol() {
+  const last = Number(localStorage.getItem('cell_patrol') || Date.now());
+  const mins = Math.floor((Date.now() - last) / 60000);
+  if (mins < 1) return alert('최소 1분 이상 순찰 후 수령 가능합니다!');
+  const d = Math.min(300, mins), s = Math.min(80, Math.floor(mins / 3)), g = Math.min(50000, mins * 200);
+  state.dia += d; state.scroll += s; state.gold += g;
+  localStorage.setItem('cell_patrol', String(Date.now()));
+  saveData(); updateUI();
+  alert('⏱️ 순찰 보상 수령 완료! (💎+' + d + ', 📜+' + s + ', 🪙+' + g + ')');
+}
+function buyBox() {
+  if (state.dia < 30) return alert('다이아가 부족합니다!');
+  state.dia -= 30;
+  const s = 6 + Math.floor(Math.random() * 10);
+  state.scroll += s; saveData(); updateUI();
+  alert('🧬 유전자 상자 오픈! 스크롤 +' + s + '개 획득!');
+}
+function buyGold() {
+  if (state.dia < 20) return alert('다이아가 부족합니다!');
+  state.dia -= 20; state.gold += 5000; saveData(); updateUI();
+  alert('🪙 골드 +5,000G 지급 완료!');
+}
+function upgTech(k) {
+  if (state.scroll < 5) return alert('스크롤 5개가 필요합니다!');
+  state.scroll -= 5; state.upg[k]++; saveData(); updateUI();
+}
+function getSummonCost() { return 100 + state.summonCount * 37; }
 function createUnit(tier) {
   const info = TIER_INFO[tier];
-  const idx = Math.floor(Math.random() * info.icons.length);
-  return { tier: tier, icon: info.icons.at(idx), cd: 0 };
+  const pick = info.jobs.at(Math.floor(Math.random() * info.jobs.length));
+  return { tier: tier, job: pick.job, icon: pick.icon, cd: 0 };
 }
-
 function summonUnit() {
   const cost = getSummonCost();
   if (state.gold < cost) return;
-  const maxSlots = state.unlockedRows * 8;
-  const emptyIdx = state.inventory.findIndex((u, i) => i < maxSlots && u === null);
-  if (emptyIdx === -1) return alert('인벤토리가 가득 찼습니다! 자동합성이나 일괄판매를 눌러주세요.');
-  state.gold -= cost;
-  state.summonCount++;
+  const idx = state.inventory.findIndex((u, i) => state.unlocked.at(i) && u === null);
+  if (idx === -1) return alert('빈 슬롯이 없습니다! 자물쇠를 열거나 자동합성을 누르세요.');
+  state.gold -= cost; state.summonCount++;
   const r = Math.random() * 100;
-  let tier = '1';
-  if (r < 2) tier = '4';
-  else if (r < 12) tier = '3';
-  else if (r < 38) tier = '2';
-  state.inventory.splice(emptyIdx, 1, createUnit(tier));
+  const t = r < 3 ? '4' : (r < 14 ? '3' : (r < 42 ? '2' : '1'));
+  state.inventory.splice(idx, 1, createUnit(t));
   updateUI();
 }
-
 function autoMerge() {
-  let merged = false;
-  let loop = true;
+  let merged = false, loop = true;
   while (loop) {
     loop = false;
-    const maxSlots = state.unlockedRows * 8;
-    const lowTiers = new Array('1', '2', '3');
-    for (const t of lowTiers) {
+    for (const t of new Array('1', '2', '3')) {
       const idxs = new Array();
-      for (let i = 0; i < maxSlots; i++) {
+      for (let i = 0; i < 24; i++) {
         const u = state.inventory.at(i);
-        if (u && u.tier === t) idxs.push(i);
+        if (state.unlocked.at(i) && u && u.tier === t) idxs.push(i);
       }
       if (idxs.length >= 3) {
         idxs.slice(0, 3).forEach(i => state.inventory.splice(i, 1, null));
@@ -217,235 +342,188 @@ function autoMerge() {
       }
     }
     if (loop) continue;
-    const steps = new Array(
-      new Array('4', 'MYTHIC'),
-      new Array('MYTHIC', 'GOD'),
-      new Array('GOD', 'ORIGIN'),
-      new Array('ORIGIN', 'CREATOR')
-    );
-    for (const pair of steps) {
-      const cur = pair.at(0);
-      const nxt = pair.at(1);
+    const steps = new Array(new Array('4', 'MYTHIC'), new Array('MYTHIC', 'GOD'), new Array('GOD', 'ORIGIN'), new Array('ORIGIN', 'CREATOR'));
+    for (const p of steps) {
       const idxs = new Array();
-      for (let i = 0; i < maxSlots; i++) {
+      for (let i = 0; i < 24; i++) {
         const u = state.inventory.at(i);
-        if (u && u.tier === cur) idxs.push(i);
+        if (state.unlocked.at(i) && u && u.tier === p.at(0)) idxs.push(i);
       }
       if (idxs.length >= 2) {
         idxs.slice(0, 2).forEach(i => state.inventory.splice(i, 1, null));
-        state.inventory.splice(idxs.at(0), 1, createUnit(nxt));
-        if (nxt === 'CREATOR') state.creatorCount++;
+        state.inventory.splice(idxs.at(0), 1, createUnit(p.at(1)));
         loop = true; merged = true; break;
       }
     }
   }
-  if (merged) updateUI();
+  if (merged) { saveData(); updateUI(); }
 }
-
 function autoDeployBest() {
   const all = new Array();
   state.field.forEach((u, i) => { if (u) all.push(u); state.field.splice(i, 1, null); });
   state.inventory.forEach((u, i) => { if (u) all.push(u); state.inventory.splice(i, 1, null); });
   all.sort((a, b) => TIER_RANK[b.tier] - TIER_RANK[a.tier]);
   for (let i = 0; i < 14 && all.length > 0; i++) state.field.splice(i, 1, all.shift());
-  const maxSlots = state.unlockedRows * 8;
-  for (let i = 0; i < maxSlots && all.length > 0; i++) state.inventory.splice(i, 1, all.shift());
-  updateUI();
+  for (let i = 0; i < 24 && all.length > 0; i++) if (state.unlocked.at(i)) state.inventory.splice(i, 1, all.shift());
+  saveData(); updateUI();
 }
-
 function sellLowTiers() {
-  let earned = 0;
-  const maxSlots = state.unlockedRows * 8;
-  for (let i = 0; i < maxSlots; i++) {
+  let g = 0;
+  for (let i = 0; i < 24; i++) {
     const u = state.inventory.at(i);
-    if (u && TIER_RANK[u.tier] <= 5) {
-      earned += TIER_RANK[u.tier] * 400;
-      state.inventory.splice(i, 1, null);
-    }
+    if (u && TIER_RANK[u.tier] <= 5) { g += TIER_RANK[u.tier] * 400; state.inventory.splice(i, 1, null); }
   }
-  state.gold += earned;
-  updateUI();
+  state.gold += g; updateUI();
 }
-
 function sellSelected() {
   if (state.selectedInv !== -1 && state.inventory.at(state.selectedInv)) {
     state.gold += TIER_RANK[state.inventory.at(state.selectedInv).tier] * 600;
-    state.inventory.splice(state.selectedInv, 1, null);
-    state.selectedInv = -1;
+    state.inventory.splice(state.selectedInv, 1, null); state.selectedInv = -1;
   } else if (state.selectedField !== -1 && state.field.at(state.selectedField)) {
     state.gold += TIER_RANK[state.field.at(state.selectedField).tier] * 600;
-    state.field.splice(state.selectedField, 1, null);
-    state.selectedField = -1;
+    state.field.splice(state.selectedField, 1, null); state.selectedField = -1;
   }
   updateUI();
 }
 function castSkill(t) {
-  if (t === 'meteor' && state.gold >= 50) {
-    state.gold -= 50;
-    enemies.forEach(e => e.hp -= getBaseUnitDmg('GOD') * 1.5);
-    effects.push({ x: 210, y: 130, r: 120, color: 'rgba(249,115,22,.5)', life: 20 });
-  } else if (t === 'thunder' && state.gold >= 50) {
-    state.gold -= 50;
-    enemies.forEach(e => e.hp -= getBaseUnitDmg('GOD') * 1.2);
-    effects.push({ x: 210, y: 130, r: 140, color: 'rgba(250,204,21,.45)', life: 15 });
-  } else if (t === 'freeze' && state.gold >= 40) {
-    state.gold -= 40;
-    state.freezeTimer = 180;
-  } else if (t === 'blackhole' && state.gold >= 80) {
-    state.gold -= 80;
-    enemies.forEach(e => { e.wp = 1; e.x = 200; e.y = 79; });
-    effects.push({ x: 200, y: 79, r: 60, color: 'rgba(168,85,247,.7)', life: 30 });
-  } else if (t === 'berserk' && state.gold >= 100) {
-    state.gold -= 100;
-    state.berserkTimer = 300;
-  } else if (t === 'goldRush' && state.dia >= 15) {
-    state.dia -= 15;
-    state.gold += 15000 + state.wave * 1000;
-  }
+  if (t === 'meteor' && state.gold >= 50) { state.gold -= 50; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.5); effects.push({ x: 210, y: 120, r: 120, color: 'rgba(249,115,22,.5)', life: 20 }); }
+  else if (t === 'thunder' && state.gold >= 50) { state.gold -= 50; enemies.forEach(e => e.hp -= getDmg('GOD') * 1.2); effects.push({ x: 210, y: 120, r: 140, color: 'rgba(250,204,21,.45)', life: 15 }); }
+  else if (t === 'freeze' && state.gold >= 40) { state.gold -= 40; state.freezeTimer = 180; }
+  else if (t === 'blackhole' && state.gold >= 80) { state.gold -= 80; enemies.forEach(e => { e.wp = 1; e.x = 200; e.y = 74; }); effects.push({ x: 200, y: 74, r: 60, color: 'rgba(168,85,247,.7)', life: 30 }); }
+  else if (t === 'berserk' && state.gold >= 100) { state.gold -= 100; state.berserkTimer = 300; }
+  else if (t === 'goldRush' && state.dia >= 15) { state.dia -= 15; state.gold += 15000 + state.wave * 1000; }
   updateUI();
 }
-
-function getBaseUnitDmg(t) {
+function getDmg(t) {
   let d = TIER_INFO[t].dmg;
+  if (TIER_RANK[t] <= 4) d = d * (1 + state.upg.base * 0.3);
   if (TIER_RANK[t] >= 6) d = d * (1 + state.upg.god * 0.5);
   return d;
 }
-
 canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
-  const cx = (e.clientX - r.left) * (canvas.width / r.width);
-  const cy = (e.clientY - r.top) * (canvas.height / r.height);
+  const cx = (e.clientX - r.left) * (canvas.width / r.width), cy = (e.clientY - r.top) * (canvas.height / r.height);
   FIELD_POS.forEach((p, idx) => {
     if (Math.hypot(cx - p.x, cy - p.y) < 22) {
       if (state.selectedInv !== -1) {
         const tmp = state.field.at(idx);
         state.field.splice(idx, 1, state.inventory.at(state.selectedInv));
         state.inventory.splice(state.selectedInv, 1, tmp);
-        state.selectedInv = -1;
-        updateUI();
-      } else {
-        state.selectedField = (state.selectedField === idx) ? -1 : idx;
-      }
+        state.selectedInv = -1; updateUI();
+      } else state.selectedField = (state.selectedField === idx) ? -1 : idx;
     }
   });
 });
-
-function onClickInvSlot(idx) {
-  const maxSlots = state.unlockedRows * 8;
-  if (idx >= maxSlots) {
-    if (confirm('다이아 30개로 3열(8칸)을 잠금해제할까요?')) {
-      if (state.dia >= 30) { state.dia -= 30; state.unlockedRows = 3; updateUI(); }
-      else alert('다이아가 부족합니다!');
-    }
+function onClickInv(idx) {
+  if (!state.unlocked.at(idx)) {
+    const c = idx < 16 ? 150 : 500;
+    if (state.gold >= c) { state.gold -= c; state.unlocked.splice(idx, 1, true); saveData(); updateUI(); }
+    else alert('골드가 부족합니다! (' + c + 'G)');
     return;
   }
   if (state.selectedField !== -1) {
     const tmp = state.inventory.at(idx);
     state.inventory.splice(idx, 1, state.field.at(state.selectedField));
-    state.field.splice(state.selectedField, 1, tmp);
-    state.selectedField = -1;
+    state.field.splice(state.selectedField, 1, tmp); state.selectedField = -1;
   } else if (state.selectedInv !== -1 && state.selectedInv !== idx) {
     const tmp = state.inventory.at(idx);
     state.inventory.splice(idx, 1, state.inventory.at(state.selectedInv));
-    state.inventory.splice(state.selectedInv, 1, tmp);
-    state.selectedInv = -1;
-  } else {
-    state.selectedInv = (state.selectedInv === idx) ? -1 : idx;
-  }
+    state.inventory.splice(state.selectedInv, 1, tmp); state.selectedInv = -1;
+  } else state.selectedInv = (state.selectedInv === idx) ? -1 : idx;
   updateUI();
 }
-
-function updateUI() {
-  document.getElementById('diaText').innerText = state.dia;
-  document.getElementById('scrollText').innerText = state.scroll;
-  document.getElementById('waveText').innerText = state.wave + 'W';
-  document.getElementById('bestWaveText').innerText = state.bestWave + 'W';
-  document.getElementById('goldText').innerText = formatNum(state.gold);
-  document.getElementById('summonCostText').innerText = formatNum(getSummonCost());
-  document.getElementById('comboText').innerText = state.combo;
-  document.getElementById('hpFill').style.width = Math.max(0, (state.hp / state.maxHp) * 100) + '%';
-
-  let dn = 0, dm = 0, dg = 0;
-  state.field.forEach(u => {
-    if (!u) return;
-    const d = getBaseUnitDmg(u.tier);
-    if (TIER_RANK[u.tier] <= 4) dn += d;
-    else if (u.tier === 'MYTHIC') dm += d;
-    else dg += d;
-  });
-  document.getElementById('dpsNormal').innerText = formatNum(dn);
-  document.getElementById('dpsMythic').innerText = formatNum(dm);
-  document.getElementById('dpsGod').innerText = formatNum(dg);
-
-  const g = document.getElementById('invGrid');
-  g.innerHTML = '';
-  const maxSlots = state.unlockedRows * 8;
-  for (let i = 0; i < 24; i++) {
-    const d = document.createElement('div');
-    d.className = 'slot';
-    if (i >= maxSlots) {
-      d.classList.add('locked');
-      d.innerText = '🔒 3열';
-    } else {
-      const u = state.inventory.at(i);
-      if (u) {
-        d.classList.add('tier-' + u.tier);
-        const icNode = document.createTextNode(u.icon);
-        const lblSpan = document.createElement('span');
-        lblSpan.className = 'slot-label';
-        lblSpan.innerText = TIER_INFO[u.tier].label;
-        d.appendChild(icNode);
-        d.appendChild(lblSpan);
-      }
-      if (state.selectedInv === i) d.classList.add('selected');
-    }
-    d.onclick = () => onClickInvSlot(i);
-    g.appendChild(d);
-  }
-}
-
-function openModal(id) {
-  document.getElementById('upgGodLv').innerText = state.upg.god * 50;
-  document.getElementById('upgSpdLv').innerText = state.upg.spd * 20;
-  document.getElementById('upgDiscLv').innerText = state.upg.disc * 5;
-  document.getElementById('modalBestWave').innerText = state.bestWave + 'W';
-  document.getElementById('modalBestCombo').innerText = state.bestCombo + ' COMBO';
-  document.getElementById('modalCreatorCnt').innerText = state.creatorCount + '명';
-  document.getElementById(id).style.display = 'flex';
-}
-function closeModal(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
-function buyUpgrade(t) {
-  const c = t === 'disc' ? 20 : 15;
-  if (state.dia < c) return alert('다이아 부족!');
-  state.dia -= c; state.upg[t]++; openModal('upgModal'); updateUI();
-}
-function gachaArtifact() {
+function gachaUnit() {
   if (state.dia < 20) return alert('다이아 20개 필요!');
   state.dia -= 20;
   if (Math.random() < 0.25) {
-    const idx = state.inventory.findIndex((u, i) => i < state.unlockedRows * 8 && !u);
+    const idx = state.inventory.findIndex((u, i) => state.unlocked.at(i) && !u);
     if (idx !== -1) state.inventory.splice(idx, 1, createUnit('GOD'));
     alert('🎉 초월(GOD) 유닛 당첨!');
-  } else {
-    state.gold += 25000;
-    alert('🪙 25,000 골드 획득!');
-  }
-  updateUI();
+  } else { state.gold += 25000; alert('🪙 25,000 골드 획득!'); }
+  saveData(); updateUI();
 }
 function toggleAutoSkill() { state.autoSkill = !state.autoSkill; document.getElementById('autoSkillBtn').classList.toggle('off', !state.autoSkill); }
 function toggleSpeed() { state.speed = state.speed === 1 ? 2 : (state.speed === 2 ? 3 : 1); document.getElementById('speedBtn').innerText = state.speed + 'x'; }
 function togglePause() { state.paused = !state.paused; document.getElementById('pauseBtn').innerText = state.paused ? '▶' : '⏸'; }
 function giveUp() {
-  if (confirm('1W부터 다시 시작할까요?')) {
-    state.wave = 1; state.hp = 100; state.gold = 1500; state.summonCount = 0;
-    state.field.fill(null); state.inventory.fill(null);
-    enemies = new Array(); enemiesToSpawn = 10;
-    state.field.splice(0, 1, createUnit('1')); updateUI();
+  if (confirm('현재 판을 포기하고 1W부터 다시 시작할까요?')) {
+    state.wave = 1; state.hp = 100; state.gold = 600; state.summonCount = 0;
+    state.field.fill(null); state.inventory.fill(null); enemies = new Array(); enemiesToSpawn = 10;
+    state.field.splice(0, 1, createUnit('1')); saveData(); updateUI();
   }
 }
-function resetGame() { if (confirm('전체 초기화할까요?')) location.reload(); }
+function resetAll() { if (confirm('저장 데이터를 초기화할까요?')) { localStorage.removeItem('cell_full_v1'); location.reload(); } }
+function updateUI() {
+  const ch = CHAPTERS.at(state.chap);
+  document.getElementById('chapBadge').innerText = ch.name;
+  document.getElementById('chapIcon').innerText = ch.icon;
+  document.getElementById('stageTitle').innerText = ch.short;
+  document.getElementById('lbDia').innerText = state.dia;
+  document.getElementById('lbScr').innerText = state.scroll;
+  document.getElementById('lbGold').innerText = fmt(state.gold);
+  document.getElementById('lbBest').innerText = state.bestWave + 'W';
+  document.getElementById('lvBase').innerText = state.upg.base;
+  document.getElementById('valBase').innerText = state.upg.base * 30;
+  document.getElementById('lvGod').innerText = state.upg.god;
+  document.getElementById('valGod').innerText = state.upg.god * 50;
+  document.getElementById('lvSpd').innerText = state.upg.spd;
+  document.getElementById('valSpd').innerText = state.upg.spd * 20;
 
-function stepSimulation() {
+  if (!localStorage.getItem('cell_patrol')) localStorage.setItem('cell_patrol', String(Date.now()));
+  const mins = Math.floor((Date.now() - Number(localStorage.getItem('cell_patrol'))) / 60000);
+  document.getElementById('patDia').innerText = Math.min(300, Math.max(0, mins));
+  document.getElementById('patScr').innerText = Math.min(80, Math.floor(Math.max(0, mins) / 3));
+  document.getElementById('patGold').innerText = Math.min(50000, Math.max(0, mins) * 200);
+
+  document.getElementById('diaText').innerText = state.dia;
+  document.getElementById('scrollText').innerText = state.scroll;
+  document.getElementById('waveText').innerText = state.wave + 'W';
+  document.getElementById('bestWaveText').innerText = state.bestWave + 'W';
+  document.getElementById('goldText').innerText = fmt(state.gold);
+  document.getElementById('summonCostText').innerText = fmt(getSummonCost());
+  document.getElementById('comboText').innerText = state.combo;
+  document.getElementById('hpFill').style.width = Math.max(0, state.hp) + '%';
+
+  let dk = 0, da = 0, dm = 0, dmy = 0, dg = 0;
+  state.field.forEach(u => {
+    if (!u) return;
+    const d = getDmg(u.tier);
+    if (u.job === 'knight') dk += d; else if (u.job === 'archer') da += d;
+    else if (u.job === 'mage') dm += d; else if (u.job === 'mythic') dmy += d; else dg += d;
+  });
+  document.getElementById('dpsKnight').innerText = fmt(dk);
+  document.getElementById('dpsArcher').innerText = fmt(da);
+  document.getElementById('dpsMage').innerText = fmt(dm);
+  document.getElementById('dpsMythic').innerText = fmt(dmy);
+  document.getElementById('dpsGod').innerText = fmt(dg);
+
+  const g = document.getElementById('invGrid');
+  g.innerHTML = '';
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'slot';
+    if (!state.unlocked.at(i)) {
+      d.classList.add('locked');
+      d.innerText = i < 16 ? '🔒 150G' : '🔒 500G';
+    } else {
+      const u = state.inventory.at(i);
+      if (u) {
+        d.classList.add('tier-' + u.tier);
+        const s = document.createElement('span');
+        s.className = 'slot-label';
+        s.innerText = TIER_INFO[u.tier].label;
+        d.appendChild(document.createTextNode(u.icon));
+        d.appendChild(s);
+      }
+      if (state.selectedInv === i) d.classList.add('selected');
+    }
+    d.onclick = () => onClickInv(i);
+    g.appendChild(d);
+  }
+}
+
+function step() {
+  if (!state.inBattle || state.paused) return;
   if (state.freezeTimer > 0) state.freezeTimer--;
   if (state.berserkTimer > 0) state.berserkTimer--;
   if (state.autoSkill && enemies.length > 5) {
@@ -457,39 +535,29 @@ function stepSimulation() {
     if (spawnTimer >= 28) {
       spawnTimer = 0; enemiesToSpawn--;
       const boss = (enemiesToSpawn === 0 && state.wave % 5 === 0);
-      const hp = 120 * Math.pow(1.16, state.wave - 1) * (boss ? 8 : 1);
-      const start = PATH.at(0);
-      enemies.push({ x: start.x, y: start.y, wp: 1, hp: hp, maxHp: hp, spd: boss ? 0.65 : 1.05, isBoss: boss });
+      const hp = 120 * Math.pow(1.16, state.wave - 1) * CHAPTERS.at(state.chap).mult * (boss ? 8 : 1);
+      const st = PATH.at(0);
+      enemies.push({ x: st.x, y: st.y, wp: 1, hp: hp, maxHp: hp, spd: boss ? 0.65 : 1.05, isBoss: boss });
     }
   } else if (enemies.length === 0) {
     state.wave++;
     if (state.wave > state.bestWave) state.bestWave = state.wave;
     if (state.wave % 5 === 0) state.dia += 5;
     enemiesToSpawn = 12 + Math.floor(state.wave * 0.5);
-    updateUI();
+    saveData(); updateUI();
   }
   const mm = state.freezeTimer > 0 ? 0.25 : 1;
   for (let i = enemies.length - 1; i >= 0; i--) {
-    const e = enemies.at(i);
-    const t = PATH.at(e.wp);
-    const dx = t.x - e.x;
-    const dy = t.y - e.y;
-    const dist = Math.hypot(dx, dy);
+    const e = enemies.at(i), t = PATH.at(e.wp);
+    const dx = t.x - e.x, dy = t.y - e.y, dist = Math.hypot(dx, dy);
     if (dist < 3) {
       e.wp++;
       if (e.wp >= PATH.length) {
-        state.hp -= e.isBoss ? 25 : 8;
-        enemies.splice(i, 1);
-        if (state.hp <= 0) {
-          alert('💀 ' + state.wave + 'W 패배! 1W부터 재도전합니다.');
-          state.wave = 1; state.hp = 100; enemies = new Array(); enemiesToSpawn = 10;
-        }
+        state.hp -= e.isBoss ? 25 : 8; enemies.splice(i, 1);
+        if (state.hp <= 0) { alert('💀 ' + state.wave + 'W 패배! 1W부터 재도전합니다.'); state.wave = 1; state.hp = 100; enemies = new Array(); enemiesToSpawn = 10; }
         updateUI();
       }
-    } else {
-      e.x += (dx / dist) * e.spd * mm;
-      e.y += (dy / dist) * e.spd * mm;
-    }
+    } else { e.x += (dx / dist) * e.spd * mm; e.y += (dy / dist) * e.spd * mm; }
   }
   const sb = (1 + state.upg.spd * 0.2) * (state.berserkTimer > 0 ? 2 : 1);
   state.field.forEach((u, idx) => {
@@ -497,101 +565,62 @@ function stepSimulation() {
     if (u.cd > 0) { u.cd -= sb; return; }
     if (!enemies.length) return;
     u.cd = 32;
-    const pos = FIELD_POS.at(idx);
-    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg: getBaseUnitDmg(u.tier), color: TIER_INFO[u.tier].color });
+    const p = FIELD_POS.at(idx);
+    projectiles.push({ x: p.x, y: p.y, target: enemies.at(0), dmg: getDmg(u.tier), color: TIER_INFO[u.tier].color });
   });
   for (let i = projectiles.length - 1; i >= 0; i--) {
     const p = projectiles.at(i);
     if (!enemies.includes(p.target)) { projectiles.splice(i, 1); continue; }
-    const dx = p.target.x - p.x;
-    const dy = p.target.y - p.y;
-    const dist = Math.hypot(dx, dy);
+    const dx = p.target.x - p.x, dy = p.target.y - p.y, dist = Math.hypot(dx, dy);
     if (dist < 10) {
-      p.target.hp -= p.dmg;
-      state.combo++;
-      if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+      p.target.hp -= p.dmg; state.combo++;
       if (p.target.hp <= 0) {
         const idx = enemies.indexOf(p.target);
-        if (idx !== -1) {
-          state.gold += 35 + state.wave * 8;
-          if (p.target.isBoss) state.dia += 3;
-          enemies.splice(idx, 1);
-        }
+        if (idx !== -1) { state.gold += 35 + state.wave * 8; if (p.target.isBoss) state.dia += 3; enemies.splice(idx, 1); }
       }
       projectiles.splice(i, 1);
-    } else {
-      p.x += (dx / dist) * 9;
-      p.y += (dy / dist) * 9;
-    }
+    } else { p.x += (dx / dist) * 9; p.y += (dy / dist) * 9; }
   }
   for (let i = effects.length - 1; i >= 0; i--) {
-    const ef = effects.at(i);
-    ef.life--;
+    const ef = effects.at(i); ef.life--;
     if (ef.life <= 0) effects.splice(i, 1);
   }
 }
 
-function drawCanvas() {
+function draw() {
+  if (!state.inBattle) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 26;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-  ctx.stroke();
-  ctx.font = '24px sans-serif';
-  ctx.fillText('🏰', 362, 233);
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+  ctx.font = '20px sans-serif'; ctx.fillText('BASE', 345, 222);
   FIELD_POS.forEach((p, idx) => {
     const u = state.field.at(idx);
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
-    ctx.fillStyle = u ? '#1e293b' : 'rgba(15,23,42,.6)';
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = u ? '#1e293b' : 'rgba(15,23,42,.6)'; ctx.fill();
     ctx.lineWidth = state.selectedField === idx ? 3 : 2.5;
-    ctx.strokeStyle = state.selectedField === idx ? '#facc15' : (u ? TIER_INFO[u.tier].color : '#475569');
-    ctx.stroke();
-    if (u) {
-      ctx.font = '17px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(u.icon, p.x, p.y);
-    }
+    ctx.strokeStyle = state.selectedField === idx ? '#facc15' : (u ? TIER_INFO[u.tier].color : '#475569'); ctx.stroke();
+    if (u) { ctx.font = '17px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(u.icon, p.x, p.y); }
   });
   enemies.forEach(e => {
-    ctx.font = e.isBoss ? '22px sans-serif' : '15px sans-serif';
-    ctx.textAlign = 'center';
+    ctx.font = e.isBoss ? '22px sans-serif' : '15px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(e.isBoss ? '👹' : '👾', e.x, e.y);
-    const bw = e.isBoss ? 28 : 18;
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(e.x - bw / 2, e.y - 15, bw, 4);
-    ctx.fillStyle = state.freezeTimer > 0 ? '#38bdf8' : '#ef4444';
-    ctx.fillRect(e.x - bw / 2, e.y - 15, bw * Math.max(0, e.hp / e.maxHp), 4);
+    const bw = e.isBoss ? 28 : 18; ctx.fillStyle = '#0f172a'; ctx.fillRect(e.x - bw / 2, e.y - 15, bw, 4);
+    ctx.fillStyle = state.freezeTimer > 0 ? '#38bdf8' : '#ef4444'; ctx.fillRect(e.x - bw / 2, e.y - 15, bw * Math.max(0, e.hp / e.maxHp), 4);
   });
-  projectiles.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = p.color;
-    ctx.fill();
-  });
-  effects.forEach(ef => {
-    ctx.beginPath();
-    ctx.arc(ef.x, ef.y, ef.r, 0, Math.PI * 2);
-    ctx.fillStyle = ef.color;
-    ctx.fill();
-  });
+  projectiles.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill(); });
+  effects.forEach(ef => { ctx.beginPath(); ctx.arc(ef.x, ef.y, ef.r, 0, Math.PI * 2); ctx.fillStyle = ef.color; ctx.fill(); });
 }
 
 function gameTick() {
-  if (!state.paused) for (let s = 0; s < state.speed; s++) stepSimulation();
-  drawCanvas();
+  for (let s = 0; s < state.speed; s++) step();
+  draw();
   requestAnimationFrame(gameTick);
 }
 
-state.field.splice(0, 1, createUnit('1'));
-state.field.splice(1, 1, createUnit('2'));
+if (!loadData()) { state.field.splice(0, 1, createUnit('1')); state.field.splice(1, 1, createUnit('1')); }
 updateUI();
-setInterval(updateUI, 400);
+setInterval(updateUI, 1000);
+setInterval(saveData, 5000);
 gameTick();
 </script>
 </body>

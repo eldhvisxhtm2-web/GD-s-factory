@@ -2,147 +2,597 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GD's 24/7 AI Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>랜덤 디펜스 : 창조주 에디션</title>
 <style>
-body{font-family:sans-serif;background:#1e1e2e;color:#fff;margin:0;padding:15px;display:flex;flex-direction:column;height:100vh;box-sizing:border-box}
-h1{text-align:center;color:#89b4fa;font-size:22px;margin:0 0 10px}
-.top-bar{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-.btn{background:#313244;color:#cdd6f4;border:1px solid #585b70;padding:7px 14px;border-radius:15px;font-size:13px;cursor:pointer}
-.btn-g{background:#263829;color:#a6e3a1;border-color:#a6e3a1}
-.btn-r{background:#45283c;color:#f38ba8;border-color:#f38ba8}
-.badge{font-size:12px;padding:7px 12px;border-radius:15px;background:#181825;border:1px solid #45475a;color:#a6adc8}
-.panel{display:none;width:100%;max-width:850px;margin:0 auto 10px;background:#181825;padding:15px;border-radius:12px;border:1px solid #89b4fa;box-sizing:border-box}
-.panel input{width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px;border-radius:6px;border:none;background:#313244;color:#fff}
-.ai-list{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-.ai{background:#313244;padding:7px 14px;border-radius:20px;font-size:14px;border:2px solid transparent;cursor:pointer}
-.ai.active{border-color:#89b4fa;background:#45475a;font-weight:bold}
-.chat{flex:1;width:100%;max-width:850px;margin:0 auto;background:#181825;padding:15px;border-radius:12px;overflow-y:auto;border:1px solid #45475a;box-sizing:border-box}
-.msg{margin-bottom:12px;padding:12px;border-radius:8px;background:#313244;line-height:1.5;white-space:pre-wrap}
-.in-area{width:100%;max-width:850px;margin:10px auto 0;display:flex;gap:8px}
-.in-area input{flex:1;padding:12px;border-radius:8px;border:none;background:#313244;color:#fff;font-size:16px}
-.send{padding:12px 22px;border-radius:8px;border:none;background:#89b4fa;color:#11111b;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:440px;background:#131c31;display:flex;flex-direction:column;padding:8px;gap:6px}
+.top-bar,.status-bar,.dps-bar,.recipe-bar{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.top-bar{font-size:12px;font-weight:700}
+.currency{background:#1e293b;padding:5px 8px;border-radius:8px;border:1px solid #334155}
+.top-btn,.ctrl-btn{padding:5px 7px;border-radius:7px;border:none;font-weight:700;font-size:11px;color:#fff;cursor:pointer}
+.btn-rank{background:#d97706}.btn-gacha{background:#9333ea}.btn-codex{background:#475569}.btn-reset{background:#334155}
+.status-bar{background:#1e293b;padding:6px 8px;border-radius:10px}
+.hp-wrap{width:70px;height:14px;background:#334155;border-radius:7px;overflow:hidden}
+.hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f87171);transition:width .2s}
+.wave-info{font-size:12px;font-weight:800;color:#38bdf8}.gold-info{font-size:13px;font-weight:800;color:#facc15}
+.btn-auto-skill{background:#10b981}.btn-auto-skill.off{background:#475569}.btn-speed{background:#2563eb}.btn-pause{background:#ca8a04}.btn-giveup{background:#dc2626}
+.canvas-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:2px solid #1e293b;background:#143624}
+.stage-badge{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.85);border:1px solid #22c55e;color:#4ade80;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+canvas{display:block;width:100%;height:260px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.skill-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 4px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.dps-bar{background:#0f172a;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:700;color:#cbd5e1}
+.recipe-bar{font-size:10px;color:#94a3b8;padding:0 2px}.combo-text{color:#fb923c;font-weight:800;font-size:11px}
+.inv-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#0f172a;padding:6px;border-radius:10px;border:1px solid #1e293b}
+.slot{aspect-ratio:1/1.15;background:#1e293b;border-radius:7px;border:1.5px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.slot.selected{border-color:#facc15;box-shadow:0 0 8px rgba(250,204,21,.6);transform:scale(1.05)}
+.slot.locked{background:#0f172a;border-style:dashed;opacity:.7;font-size:10px;text-align:center}
+.slot-label{font-size:8px;font-weight:800;margin-top:2px}
+.tier-1{border-color:#4ade80;color:#4ade80}.tier-2{border-color:#facc15;color:#facc15}.tier-3{border-color:#fb923c;color:#fb923c}.tier-4{border-color:#60a5fa;color:#60a5fa}
+.tier-MYTHIC{border-color:#f43f5e;color:#fda4af;background:#2a121b}.tier-GOD{border-color:#a855f7;color:#d8b4fe;background:#231438}
+.tier-ORIGIN{border-color:#ec4899;color:#f9a8d4;background:#361229}.tier-CREATOR{border-color:#fef08a;color:#fef08a;background:linear-gradient(135deg,#422006,#581c87)}
+.sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bottom-actions{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:6px}
+.act-btn{padding:11px 6px;border-radius:10px;border:none;font-weight:800;font-size:13px;color:#fff;cursor:pointer}
+.btn-deploy{background:#2563eb;font-size:11px;padding:8px}.btn-bulk-sell{background:#991b1b;font-size:11px;padding:8px}
+.btn-summon{background:linear-gradient(135deg,#10b981,#059669)}.btn-merge{background:linear-gradient(135deg,#f59e0b,#d97706)}.btn-sell{background:#334155}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#1e293b;border:1px solid #475569;border-radius:14px;width:100%;max-width:380px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.modal-title{font-size:16px;font-weight:800;color:#facc15;display:flex;justify-content:space-between}
+.upg-item{background:#0f172a;padding:10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.upg-btn{background:#2563eb;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>🚀 GD의 24시간 AI 팩토리 허브</h1>
-<div class="top-bar">
-<span class="badge" id="syncStatus">⚪ 로컬 모드</span>
-<button class="btn" onclick="toggleKeys()">🔑 키 & 동기화 설정</button>
-<button class="btn btn-g" onclick="exportChat()">📥 대화록 저장</button>
-<button class="btn btn-r" onclick="clearChat()">🗑️ 비우기</button>
+<div id="app">
+  <div class="top-bar">
+    <div class="currency">💎 <span id="diaText">205</span></div>
+    <div class="currency">📜 <span id="scrollText">32</span></div>
+    <button class="top-btn btn-rank" onclick="openModal('rankModal')">🏆 랭킹</button>
+    <button class="top-btn btn-gacha" onclick="gachaArtifact()">🎰 뽑기(20💎)</button>
+    <button class="top-btn btn-codex" onclick="openModal('upgModal')">📖 도감/강화</button>
+    <button class="top-btn btn-reset" onclick="resetGame()">초기화</button>
+  </div>
+  <div class="status-bar">
+    <div class="hp-wrap"><div class="hp-fill" id="hpFill"></div></div>
+    <div class="wave-info"><span id="waveText">1W</span> (최고 <span id="bestWaveText">1W</span>)</div>
+    <div class="gold-info">🪙 <span id="goldText">1500</span></div>
+    <div style="display:flex;gap:3px">
+      <button class="ctrl-btn btn-auto-skill" id="autoSkillBtn" onclick="toggleAutoSkill()">🤖스킬</button>
+      <button class="ctrl-btn btn-speed" id="speedBtn" onclick="toggleSpeed()">1x</button>
+      <button class="ctrl-btn btn-pause" id="pauseBtn" onclick="togglePause()">⏸</button>
+      <button class="ctrl-btn btn-giveup" onclick="giveUp()">포기</button>
+    </div>
+  </div>
+  <div class="canvas-wrap">
+    <div class="stage-badge">🌲 고요한 왕국 숲</div>
+    <canvas id="gameCanvas" width="420" height="260"></canvas>
+  </div>
+  <div class="skill-grid">
+    <button class="skill-btn" onclick="castSkill('meteor')">☄️ 메테오 (50G)</button>
+    <button class="skill-btn" onclick="castSkill('thunder')">⚡ 천둥폭풍 (50G)</button>
+    <button class="skill-btn" onclick="castSkill('freeze')">❄️ 절대영도 (40G)</button>
+    <button class="skill-btn" onclick="castSkill('blackhole')">🕳️ 블랙홀 (80G)</button>
+    <button class="skill-btn" onclick="castSkill('berserk')">🔥 광폭화 (100G)</button>
+    <button class="skill-btn" onclick="castSkill('goldRush')">💰 황금비 (15💎)</button>
+  </div>
+  <div class="dps-bar">
+    <span>⚔️ 일반:<span id="dpsNormal">0</span></span>
+    <span>💀 신화:<span id="dpsMythic">0</span></span>
+    <span>👑 초월+:<span id="dpsGod">0</span></span>
+  </div>
+  <div class="recipe-bar">
+    <span>3성×3=신화 | 4성×2=초월 | 초월×2=태초 | 태초×2=창조주</span>
+    <span class="combo-text"><span id="comboText">0</span> COMBO</span>
+  </div>
+  <div class="inv-grid" id="invGrid"></div>
+  <div class="sub-actions">
+    <button class="act-btn btn-deploy" onclick="autoDeployBest()">⚡ 최강 유닛 자동배치</button>
+    <button class="act-btn btn-bulk-sell" onclick="sellLowTiers()">🗑️ 신화 이하 일괄판매</button>
+  </div>
+  <div class="bottom-actions">
+    <button class="act-btn btn-summon" onclick="summonUnit()">✨ 소환 (<span id="summonCostText">100</span>G)</button>
+    <button class="act-btn btn-merge" onclick="autoMerge()">⚡ 자동합성</button>
+    <button class="act-btn btn-sell" onclick="sellSelected()">🪙 선택판매</button>
+  </div>
 </div>
-<div class="panel" id="keyPanel">
-<div style="font-size:13px;color:#a6adc8;margin-bottom:8px">Firebase 주소를 넣으면 폰과 태블릿의 대화가 실시간으로 동기화돼!</div>
-<input type="password" id="geminiKey" placeholder="🟢 Gemini 무료 키 (AIzaSy...)">
-<input type="text" id="fbUrl" placeholder="🔥 Firebase DB 주소">
-<button class="send" style="width:100%" onclick="saveKeys()">저장하고 실시간 동기화 연결</button>
+
+<div class="modal-bg" id="upgModal" onclick="closeModal(event,'upgModal')">
+  <div class="modal-box">
+    <div class="modal-title"><span>📖 유물 & 영구 강화</span><span style="cursor:pointer" onclick="document.getElementById('upgModal').style.display='none'">✖</span></div>
+    <div class="upg-item"><div><b>👑 초월/태초/창조주 증폭</b><br>현재 보너스: +<span id="upgGodLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('god')">강화 (15💎)</button></div>
+    <div class="upg-item"><div><b>🏹 전체 공격속도 강화</b><br>현재 보너스: +<span id="upgSpdLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('spd')">강화 (15💎)</button></div>
+    <div class="upg-item"><div><b>🪙 소환 비용 영구 할인</b><br>현재 할인: -<span id="upgDiscLv">0</span>%</div><button class="upg-btn" onclick="buyUpgrade('disc')">강화 (20💎)</button></div>
+    <div class="upg-item" style="font-size:11px;color:#94a3b8">초월(GOD)×2 → 태초(ORIGIN 🌌) / 태초(ORIGIN)×2 → 창조주(CREATOR 👑)</div>
+  </div>
 </div>
-<div class="ai-list">
-<span class="ai" id="btn-gemini" onclick="selectAI('gemini')">🟢 제미나이 (총괄)</span>
-<span class="ai" id="btn-rumi" onclick="selectAI('rumi')">🦊 루미 (기획)</span>
-<span class="ai" id="btn-kai" onclick="selectAI('kai')">🐋 카이 (분석)</span>
-<span class="ai active" id="btn-all" onclick="selectAI('all')">🔥 전원 동시 호출</span>
-</div>
-<div class="chat" id="chatBox"></div>
-<div class="in-area">
-<input type="text" id="userInput" placeholder="24시간 언제든 말을 걸어봐..." onkeypress="if(event.key==='Enter')sendMsg()">
-<button class="send" onclick="sendMsg()">전송</button>
+
+<div class="modal-bg" id="rankModal" onclick="closeModal(event,'rankModal')">
+  <div class="modal-box">
+    <div class="modal-title"><span>🏆 최고 기록 & 랭킹</span><span style="cursor:pointer" onclick="document.getElementById('rankModal').style.display='none'">✖</span></div>
+    <div class="upg-item"><span>내 최고 도달 웨이브</span><b id="modalBestWave" style="color:#38bdf8">1W</b></div>
+    <div class="upg-item"><span>최대 콤보 기록</span><b id="modalBestCombo" style="color:#fb923c">0 COMBO</b></div>
+    <div class="upg-item"><span>소환한 창조주(CREATOR) 수</span><b id="modalCreatorCnt" style="color:#fef08a">0명</b></div>
+  </div>
 </div>
 <script>
-const db = window['local'+'Storage'];
-let currentAI = 'all', chatMemory = [], lastCount = 0;
-const proto = 'https:' + '//';
-window.onload = () => {
-  document.getElementById('geminiKey').value = db.getItem('geminiKey') || '';
-  document.getElementById('fbUrl').value = db.getItem('fbUrl') || '';
-  startSync();
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const TIER_INFO = {
+  '1': { label: '★', dmg: 25, color: '#4ade80', icons: ['👾', '🐸', '🐢'] },
+  '2': { label: '★★', dmg: 75, color: '#facc15', icons: ['🦊', '🐺', '🐝'] },
+  '3': { label: '★★★', dmg: 240, color: '#fb923c', icons: ['🦁', '🐯', '🦅'] },
+  '4': { label: '★★★★', dmg: 800, color: '#60a5fa', icons: ['🏹', '⚔️', '🔮'] },
+  'MYTHIC': { label: 'MYTHIC', dmg: 4500, color: '#f43f5e', icons: ['💀', '👼', '🐉'] },
+  'GOD': { label: 'GOD', dmg: 28000, color: '#a855f7', icons: ['🔥', '⏳', '⚡'] },
+  'ORIGIN': { label: 'ORIGIN', dmg: 160000, color: '#ec4899', icons: ['🌌', '🪐', '☄️'] },
+  'CREATOR': { label: 'CREATOR', dmg: 950000, color: '#fef08a', icons: ['👑', '☀️', '🔱'] }
 };
-function getFb() {
-  let u = (db.getItem('fbUrl') || '').trim();
-  if (!u) return '';
-  return (u.endsWith('/') ? u.slice(0, -1) : u) + '/gd_hub_chat.json';
+const TIER_RANK = { '1': 1, '2': 2, '3': 3, '4': 4, 'MYTHIC': 5, 'GOD': 6, 'ORIGIN': 7, 'CREATOR': 8 };
+
+let state = {
+  gold: 1500, dia: 205, scroll: 32, hp: 100, maxHp: 100,
+  wave: 1, bestWave: 1, combo: 0, bestCombo: 0,
+  creatorCount: 0, summonCount: 0, unlockedRows: 2,
+  speed: 1, paused: false, autoSkill: true,
+  berserkTimer: 0, freezeTimer: 0,
+  upg: { god: 0, spd: 0, disc: 0 },
+  field: new Array(14).fill(null),
+  inventory: new Array(24).fill(null),
+  selectedInv: -1, selectedField: -1
+};
+
+const FIELD_POS = new Array();
+for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 40 });
+for (let i = 0; i < 7; i++) FIELD_POS.push({ x: 52 + i * 52, y: 118 });
+
+const PATH = new Array(
+  { x: 10, y: 79 }, { x: 390, y: 79 },
+  { x: 390, y: 157 }, { x: 30, y: 157 },
+  { x: 30, y: 225 }, { x: 375, y: 225 }
+);
+
+let enemies = new Array();
+let projectiles = new Array();
+let effects = new Array();
+let spawnTimer = 0;
+let enemiesToSpawn = 10;
+let autoSkillTimer = 0;
+
+function formatNum(n) {
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return Math.floor(n).toString();
 }
-function startSync() {
-  const fb = getFb();
-  const st = document.getElementById('syncStatus');
-  if (fb) {
-    st.innerText = '🟢 실시간 동기화 ON'; st.style.color = '#a6e3a1';
-    fetchCloud(); setInterval(fetchCloud, 2500);
-  } else {
-    st.innerText = '⚪ 로컬 모드';
-    const h = db.getItem('gdChatHistory');
-    if (h) { document.getElementById('chatBox').innerHTML = h; chatMemory = JSON.parse(db.getItem('gdChatMemory') || '[]'); }
-    else renderMsg('시스템', '상단 [🔑 키 & 동기화 설정]에 Firebase 주소를 넣으면 폰과 태블릿이 실시간으로 연결돼!');
-  }
+
+function getSummonCost() {
+  const base = 100 + state.summonCount * 35;
+  const disc = Math.min(0.6, state.upg.disc * 0.05);
+  return Math.floor(base * (1 - disc));
 }
-async function fetchCloud() {
-  const fb = getFb(); if (!fb) return;
-  try {
-    const res = await fetch(fb); const data = await res.json();
-    const list = data ? Object.values(data) : [];
-    if (list.length !== lastCount) {
-      lastCount = list.length;
-      const box = document.getElementById('chatBox'); box.innerHTML = ''; chatMemory = [];
-      if (!list.length) renderMsg('시스템', '🔥 클라우드 실시간 동기화 연결 완료! 이제 폰과 태블릿에서 대화가 실시간 공유돼.');
-      else list.forEach(m => { renderMsg(m.sender, m.text, m.isUser); if (m.sender !== '시스템' && !m.text.startsWith('오류:')) chatMemory.push(m.sender + ': ' + m.text); });
-      box.scrollTop = box.scrollHeight;
+
+function createUnit(tier) {
+  const info = TIER_INFO[tier];
+  const idx = Math.floor(Math.random() * info.icons.length);
+  return { tier: tier, icon: info.icons.at(idx), cd: 0 };
+}
+
+function summonUnit() {
+  const cost = getSummonCost();
+  if (state.gold < cost) return;
+  const maxSlots = state.unlockedRows * 8;
+  const emptyIdx = state.inventory.findIndex((u, i) => i < maxSlots && u === null);
+  if (emptyIdx === -1) return alert('인벤토리가 가득 찼습니다! 자동합성이나 일괄판매를 눌러주세요.');
+  state.gold -= cost;
+  state.summonCount++;
+  const r = Math.random() * 100;
+  let tier = '1';
+  if (r < 2) tier = '4';
+  else if (r < 12) tier = '3';
+  else if (r < 38) tier = '2';
+  state.inventory.splice(emptyIdx, 1, createUnit(tier));
+  updateUI();
+}
+
+function autoMerge() {
+  let merged = false;
+  let loop = true;
+  while (loop) {
+    loop = false;
+    const maxSlots = state.unlockedRows * 8;
+    const lowTiers = new Array('1', '2', '3');
+    for (const t of lowTiers) {
+      const idxs = new Array();
+      for (let i = 0; i < maxSlots; i++) {
+        const u = state.inventory.at(i);
+        if (u && u.tier === t) idxs.push(i);
+      }
+      if (idxs.length >= 3) {
+        idxs.slice(0, 3).forEach(i => state.inventory.splice(i, 1, null));
+        state.inventory.splice(idxs.at(0), 1, createUnit(String(Number(t) + 1)));
+        loop = true; merged = true; break;
+      }
     }
-  } catch (e) { document.getElementById('syncStatus').innerText = '🔴 동기화 연결 확인 필요'; }
+    if (loop) continue;
+    const steps = new Array(
+      new Array('4', 'MYTHIC'),
+      new Array('MYTHIC', 'GOD'),
+      new Array('GOD', 'ORIGIN'),
+      new Array('ORIGIN', 'CREATOR')
+    );
+    for (const pair of steps) {
+      const cur = pair.at(0);
+      const nxt = pair.at(1);
+      const idxs = new Array();
+      for (let i = 0; i < maxSlots; i++) {
+        const u = state.inventory.at(i);
+        if (u && u.tier === cur) idxs.push(i);
+      }
+      if (idxs.length >= 2) {
+        idxs.slice(0, 2).forEach(i => state.inventory.splice(i, 1, null));
+        state.inventory.splice(idxs.at(0), 1, createUnit(nxt));
+        if (nxt === 'CREATOR') state.creatorCount++;
+        loop = true; merged = true; break;
+      }
+    }
+  }
+  if (merged) updateUI();
 }
-function renderMsg(s, t, u = false) {
-  const box = document.getElementById('chatBox');
-  box.innerHTML += '<div class="msg" style="' + (u ? 'background:#45475a;' : '') + '"><strong>' + s + ':</strong> ' + t + '</div>';
-  box.scrollTop = box.scrollHeight;
+
+function autoDeployBest() {
+  const all = new Array();
+  state.field.forEach((u, i) => { if (u) all.push(u); state.field.splice(i, 1, null); });
+  state.inventory.forEach((u, i) => { if (u) all.push(u); state.inventory.splice(i, 1, null); });
+  all.sort((a, b) => TIER_RANK[b.tier] - TIER_RANK[a.tier]);
+  for (let i = 0; i < 14 && all.length > 0; i++) state.field.splice(i, 1, all.shift());
+  const maxSlots = state.unlockedRows * 8;
+  for (let i = 0; i < maxSlots && all.length > 0; i++) state.inventory.splice(i, 1, all.shift());
+  updateUI();
 }
-async function addMsg(s, t, u = false) {
-  renderMsg(s, t, u);
-  if (s !== '시스템' && !t.startsWith('오류:')) chatMemory.push(s + ': ' + t);
-  const fb = getFb();
-  if (fb) {
-    await fetch(fb, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({sender:s,text:t,isUser:u,ts:Date.now()}) });
-    lastCount++;
+
+function sellLowTiers() {
+  let earned = 0;
+  const maxSlots = state.unlockedRows * 8;
+  for (let i = 0; i < maxSlots; i++) {
+    const u = state.inventory.at(i);
+    if (u && TIER_RANK[u.tier] <= 5) {
+      earned += TIER_RANK[u.tier] * 400;
+      state.inventory.splice(i, 1, null);
+    }
+  }
+  state.gold += earned;
+  updateUI();
+}
+
+function sellSelected() {
+  if (state.selectedInv !== -1 && state.inventory.at(state.selectedInv)) {
+    state.gold += TIER_RANK[state.inventory.at(state.selectedInv).tier] * 600;
+    state.inventory.splice(state.selectedInv, 1, null);
+    state.selectedInv = -1;
+  } else if (state.selectedField !== -1 && state.field.at(state.selectedField)) {
+    state.gold += TIER_RANK[state.field.at(state.selectedField).tier] * 600;
+    state.field.splice(state.selectedField, 1, null);
+    state.selectedField = -1;
+  }
+  updateUI();
+}
+function castSkill(t) {
+  if (t === 'meteor' && state.gold >= 50) {
+    state.gold -= 50;
+    enemies.forEach(e => e.hp -= getBaseUnitDmg('GOD') * 1.5);
+    effects.push({ x: 210, y: 130, r: 120, color: 'rgba(249,115,22,.5)', life: 20 });
+  } else if (t === 'thunder' && state.gold >= 50) {
+    state.gold -= 50;
+    enemies.forEach(e => e.hp -= getBaseUnitDmg('GOD') * 1.2);
+    effects.push({ x: 210, y: 130, r: 140, color: 'rgba(250,204,21,.45)', life: 15 });
+  } else if (t === 'freeze' && state.gold >= 40) {
+    state.gold -= 40;
+    state.freezeTimer = 180;
+  } else if (t === 'blackhole' && state.gold >= 80) {
+    state.gold -= 80;
+    enemies.forEach(e => { e.wp = 1; e.x = 200; e.y = 79; });
+    effects.push({ x: 200, y: 79, r: 60, color: 'rgba(168,85,247,.7)', life: 30 });
+  } else if (t === 'berserk' && state.gold >= 100) {
+    state.gold -= 100;
+    state.berserkTimer = 300;
+  } else if (t === 'goldRush' && state.dia >= 15) {
+    state.dia -= 15;
+    state.gold += 15000 + state.wave * 1000;
+  }
+  updateUI();
+}
+
+function getBaseUnitDmg(t) {
+  let d = TIER_INFO[t].dmg;
+  if (TIER_RANK[t] >= 6) d = d * (1 + state.upg.god * 0.5);
+  return d;
+}
+
+canvas.addEventListener('click', e => {
+  const r = canvas.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * (canvas.width / r.width);
+  const cy = (e.clientY - r.top) * (canvas.height / r.height);
+  FIELD_POS.forEach((p, idx) => {
+    if (Math.hypot(cx - p.x, cy - p.y) < 22) {
+      if (state.selectedInv !== -1) {
+        const tmp = state.field.at(idx);
+        state.field.splice(idx, 1, state.inventory.at(state.selectedInv));
+        state.inventory.splice(state.selectedInv, 1, tmp);
+        state.selectedInv = -1;
+        updateUI();
+      } else {
+        state.selectedField = (state.selectedField === idx) ? -1 : idx;
+      }
+    }
+  });
+});
+
+function onClickInvSlot(idx) {
+  const maxSlots = state.unlockedRows * 8;
+  if (idx >= maxSlots) {
+    if (confirm('다이아 30개로 3열(8칸)을 잠금해제할까요?')) {
+      if (state.dia >= 30) { state.dia -= 30; state.unlockedRows = 3; updateUI(); }
+      else alert('다이아가 부족합니다!');
+    }
+    return;
+  }
+  if (state.selectedField !== -1) {
+    const tmp = state.inventory.at(idx);
+    state.inventory.splice(idx, 1, state.field.at(state.selectedField));
+    state.field.splice(state.selectedField, 1, tmp);
+    state.selectedField = -1;
+  } else if (state.selectedInv !== -1 && state.selectedInv !== idx) {
+    const tmp = state.inventory.at(idx);
+    state.inventory.splice(idx, 1, state.inventory.at(state.selectedInv));
+    state.inventory.splice(state.selectedInv, 1, tmp);
+    state.selectedInv = -1;
   } else {
-    db.setItem('gdChatHistory', document.getElementById('chatBox').innerHTML);
-    db.setItem('gdChatMemory', JSON.stringify(chatMemory.slice(-16)));
+    state.selectedInv = (state.selectedInv === idx) ? -1 : idx;
+  }
+  updateUI();
+}
+
+function updateUI() {
+  document.getElementById('diaText').innerText = state.dia;
+  document.getElementById('scrollText').innerText = state.scroll;
+  document.getElementById('waveText').innerText = state.wave + 'W';
+  document.getElementById('bestWaveText').innerText = state.bestWave + 'W';
+  document.getElementById('goldText').innerText = formatNum(state.gold);
+  document.getElementById('summonCostText').innerText = formatNum(getSummonCost());
+  document.getElementById('comboText').innerText = state.combo;
+  document.getElementById('hpFill').style.width = Math.max(0, (state.hp / state.maxHp) * 100) + '%';
+
+  let dn = 0, dm = 0, dg = 0;
+  state.field.forEach(u => {
+    if (!u) return;
+    const d = getBaseUnitDmg(u.tier);
+    if (TIER_RANK[u.tier] <= 4) dn += d;
+    else if (u.tier === 'MYTHIC') dm += d;
+    else dg += d;
+  });
+  document.getElementById('dpsNormal').innerText = formatNum(dn);
+  document.getElementById('dpsMythic').innerText = formatNum(dm);
+  document.getElementById('dpsGod').innerText = formatNum(dg);
+
+  const g = document.getElementById('invGrid');
+  g.innerHTML = '';
+  const maxSlots = state.unlockedRows * 8;
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'slot';
+    if (i >= maxSlots) {
+      d.classList.add('locked');
+      d.innerText = '🔒 3열';
+    } else {
+      const u = state.inventory.at(i);
+      if (u) {
+        d.classList.add('tier-' + u.tier);
+        const icNode = document.createTextNode(u.icon);
+        const lblSpan = document.createElement('span');
+        lblSpan.className = 'slot-label';
+        lblSpan.innerText = TIER_INFO[u.tier].label;
+        d.appendChild(icNode);
+        d.appendChild(lblSpan);
+      }
+      if (state.selectedInv === i) d.classList.add('selected');
+    }
+    d.onclick = () => onClickInvSlot(i);
+    g.appendChild(d);
   }
 }
-function exportChat() {
-  const msgs = Array.from(document.querySelectorAll('#chatBox .msg')).map(e => e.innerText).join('\n\n');
-  if (!msgs) return alert('저장할 대화 내용이 없어!');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([msgs], {type:'text/plain;charset=utf-8'}));
-  a.download = 'GD_AI_회의록_' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
+
+function openModal(id) {
+  document.getElementById('upgGodLv').innerText = state.upg.god * 50;
+  document.getElementById('upgSpdLv').innerText = state.upg.spd * 20;
+  document.getElementById('upgDiscLv').innerText = state.upg.disc * 5;
+  document.getElementById('modalBestWave').innerText = state.bestWave + 'W';
+  document.getElementById('modalBestCombo').innerText = state.bestCombo + ' COMBO';
+  document.getElementById('modalCreatorCnt').innerText = state.creatorCount + '명';
+  document.getElementById(id).style.display = 'flex';
 }
-async function clearChat() {
-  if (!confirm('폰과 태블릿의 모든 대화 내역을 비울까?')) return;
-  const fb = getFb(); if (fb) { await fetch(fb, {method:'DELETE'}); lastCount = 0; }
-  db.removeItem('gdChatHistory'); db.removeItem('gdChatMemory'); chatMemory = [];
-  document.getElementById('chatBox').innerHTML = ''; renderMsg('시스템', '모든 기기의 대화 내역이 초기화되었어!');
+function closeModal(e, id) { if (e.target.id === id) document.getElementById(id).style.display = 'none'; }
+function buyUpgrade(t) {
+  const c = t === 'disc' ? 20 : 15;
+  if (state.dia < c) return alert('다이아 부족!');
+  state.dia -= c; state.upg[t]++; openModal('upgModal'); updateUI();
 }
-function toggleKeys() { const p = document.getElementById('keyPanel'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; }
-function saveKeys() { db.setItem('geminiKey', document.getElementById('geminiKey').value.trim()); db.setItem('fbUrl', document.getElementById('fbUrl').value.trim()); toggleKeys(); location.reload(); }
-function selectAI(ai) { currentAI = ai; document.querySelectorAll('.ai').forEach(e => e.classList.remove('active')); document.getElementById('btn-' + ai).classList.add('active'); }
-async function sendMsg() {
-  const inp = document.getElementById('userInput'); const txt = inp.value.trim(); if (!txt) return;
-  inp.value = ''; await addMsg('나', txt, true);
-  if (currentAI === 'gemini' || currentAI === 'all') askAgent(txt, '🟢 제미나이 (총괄)', '너는 GD의 든든한 개발 총괄 파트너야. 이전 대화 맥락을 기억하고 자연스러운 한국어 반말로 3줄 이내로 명쾌하게 대답해.');
-  if (currentAI === 'rumi' || currentAI === 'all') setTimeout(() => askAgent(txt, '🦊 루미 (기획)', '너는 아이디어가 넘치는 게임 기획자 친구 루미야. 이전 대화 맥락을 기억하면서 자연스러운 한국어 반말로 3줄 이내로 대답해.'), 800);
-  if (currentAI === 'kai' || currentAI === 'all') setTimeout(() => askAgent(txt, '🐋 카이 (분석)', '너는 현실적이고 꼼꼼한 게임 밸런스 분석가 친구 카이야. 이전 대화 맥락을 기억하면서 자연스러운 한국어 반말로 3줄 이내로 대답해.'), 1600);
+function gachaArtifact() {
+  if (state.dia < 20) return alert('다이아 20개 필요!');
+  state.dia -= 20;
+  if (Math.random() < 0.25) {
+    const idx = state.inventory.findIndex((u, i) => i < state.unlockedRows * 8 && !u);
+    if (idx !== -1) state.inventory.splice(idx, 1, createUnit('GOD'));
+    alert('🎉 초월(GOD) 유닛 당첨!');
+  } else {
+    state.gold += 25000;
+    alert('🪙 25,000 골드 획득!');
+  }
+  updateUI();
 }
-async function askAgent(prompt, name, persona, retry = 0) {
-  const k = db.getItem('geminiKey');
-  if (!k) return addMsg(name, '⚠️ 상단 [🔑 키 & 동기화 설정]에서 Gemini API 키를 입력해 줘!');
-  try {
-    const url = proto + ['generativelanguage','googleapis','com'].join('.') + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + k;
-    const full = persona + '\n\n[최근 대화]\n' + chatMemory.slice(-12).join('\n') + '\n\n위 흐름을 이어서 ' + name + ' 입장으로 대답해:';
-    const res = await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({contents:[{parts:[{text:full}]}]}) });
-    const data = await res.json();
-    if (data.error && data.error.code === 503 && retry < 2) return setTimeout(() => askAgent(prompt, name, persona, retry + 1), 1500);
-    const rep = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || ('오류: ' + JSON.stringify(data.error));
-    await addMsg(name, rep);
-  } catch (e) { addMsg(name, '연결 실패: ' + e.message); }
+function toggleAutoSkill() { state.autoSkill = !state.autoSkill; document.getElementById('autoSkillBtn').classList.toggle('off', !state.autoSkill); }
+function toggleSpeed() { state.speed = state.speed === 1 ? 2 : (state.speed === 2 ? 3 : 1); document.getElementById('speedBtn').innerText = state.speed + 'x'; }
+function togglePause() { state.paused = !state.paused; document.getElementById('pauseBtn').innerText = state.paused ? '▶' : '⏸'; }
+function giveUp() {
+  if (confirm('1W부터 다시 시작할까요?')) {
+    state.wave = 1; state.hp = 100; state.gold = 1500; state.summonCount = 0;
+    state.field.fill(null); state.inventory.fill(null);
+    enemies = new Array(); enemiesToSpawn = 10;
+    state.field.splice(0, 1, createUnit('1')); updateUI();
+  }
 }
+function resetGame() { if (confirm('전체 초기화할까요?')) location.reload(); }
+
+function stepSimulation() {
+  if (state.freezeTimer > 0) state.freezeTimer--;
+  if (state.berserkTimer > 0) state.berserkTimer--;
+  if (state.autoSkill && enemies.length > 5) {
+    autoSkillTimer++;
+    if (autoSkillTimer > 240) { autoSkillTimer = 0; if (state.gold >= 50) castSkill('meteor'); }
+  }
+  if (enemiesToSpawn > 0) {
+    spawnTimer++;
+    if (spawnTimer >= 28) {
+      spawnTimer = 0; enemiesToSpawn--;
+      const boss = (enemiesToSpawn === 0 && state.wave % 5 === 0);
+      const hp = 120 * Math.pow(1.16, state.wave - 1) * (boss ? 8 : 1);
+      const start = PATH.at(0);
+      enemies.push({ x: start.x, y: start.y, wp: 1, hp: hp, maxHp: hp, spd: boss ? 0.65 : 1.05, isBoss: boss });
+    }
+  } else if (enemies.length === 0) {
+    state.wave++;
+    if (state.wave > state.bestWave) state.bestWave = state.wave;
+    if (state.wave % 5 === 0) state.dia += 5;
+    enemiesToSpawn = 12 + Math.floor(state.wave * 0.5);
+    updateUI();
+  }
+  const mm = state.freezeTimer > 0 ? 0.25 : 1;
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const e = enemies.at(i);
+    const t = PATH.at(e.wp);
+    const dx = t.x - e.x;
+    const dy = t.y - e.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 3) {
+      e.wp++;
+      if (e.wp >= PATH.length) {
+        state.hp -= e.isBoss ? 25 : 8;
+        enemies.splice(i, 1);
+        if (state.hp <= 0) {
+          alert('💀 ' + state.wave + 'W 패배! 1W부터 재도전합니다.');
+          state.wave = 1; state.hp = 100; enemies = new Array(); enemiesToSpawn = 10;
+        }
+        updateUI();
+      }
+    } else {
+      e.x += (dx / dist) * e.spd * mm;
+      e.y += (dy / dist) * e.spd * mm;
+    }
+  }
+  const sb = (1 + state.upg.spd * 0.2) * (state.berserkTimer > 0 ? 2 : 1);
+  state.field.forEach((u, idx) => {
+    if (!u) return;
+    if (u.cd > 0) { u.cd -= sb; return; }
+    if (!enemies.length) return;
+    u.cd = 32;
+    const pos = FIELD_POS.at(idx);
+    projectiles.push({ x: pos.x, y: pos.y, target: enemies.at(0), dmg: getBaseUnitDmg(u.tier), color: TIER_INFO[u.tier].color });
+  });
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    const p = projectiles.at(i);
+    if (!enemies.includes(p.target)) { projectiles.splice(i, 1); continue; }
+    const dx = p.target.x - p.x;
+    const dy = p.target.y - p.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 10) {
+      p.target.hp -= p.dmg;
+      state.combo++;
+      if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+      if (p.target.hp <= 0) {
+        const idx = enemies.indexOf(p.target);
+        if (idx !== -1) {
+          state.gold += 35 + state.wave * 8;
+          if (p.target.isBoss) state.dia += 3;
+          enemies.splice(idx, 1);
+        }
+      }
+      projectiles.splice(i, 1);
+    } else {
+      p.x += (dx / dist) * 9;
+      p.y += (dy / dist) * 9;
+    }
+  }
+  for (let i = effects.length - 1; i >= 0; i--) {
+    const ef = effects.at(i);
+    ef.life--;
+    if (ef.life <= 0) effects.splice(i, 1);
+  }
+}
+
+function drawCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 26;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  PATH.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.stroke();
+  ctx.font = '24px sans-serif';
+  ctx.fillText('🏰', 362, 233);
+  FIELD_POS.forEach((p, idx) => {
+    const u = state.field.at(idx);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = u ? '#1e293b' : 'rgba(15,23,42,.6)';
+    ctx.fill();
+    ctx.lineWidth = state.selectedField === idx ? 3 : 2.5;
+    ctx.strokeStyle = state.selectedField === idx ? '#facc15' : (u ? TIER_INFO[u.tier].color : '#475569');
+    ctx.stroke();
+    if (u) {
+      ctx.font = '17px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(u.icon, p.x, p.y);
+    }
+  });
+  enemies.forEach(e => {
+    ctx.font = e.isBoss ? '22px sans-serif' : '15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(e.isBoss ? '👹' : '👾', e.x, e.y);
+    const bw = e.isBoss ? 28 : 18;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(e.x - bw / 2, e.y - 15, bw, 4);
+    ctx.fillStyle = state.freezeTimer > 0 ? '#38bdf8' : '#ef4444';
+    ctx.fillRect(e.x - bw / 2, e.y - 15, bw * Math.max(0, e.hp / e.maxHp), 4);
+  });
+  projectiles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+  });
+  effects.forEach(ef => {
+    ctx.beginPath();
+    ctx.arc(ef.x, ef.y, ef.r, 0, Math.PI * 2);
+    ctx.fillStyle = ef.color;
+    ctx.fill();
+  });
+}
+
+function gameTick() {
+  if (!state.paused) for (let s = 0; s < state.speed; s++) stepSimulation();
+  drawCanvas();
+  requestAnimationFrame(gameTick);
+}
+
+state.field.splice(0, 1, createUnit('1'));
+state.field.splice(1, 1, createUnit('2'));
+updateUI();
+setInterval(updateUI, 400);
+gameTick();
 </script>
 </body>
 </html>

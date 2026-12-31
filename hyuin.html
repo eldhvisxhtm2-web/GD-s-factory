@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HYUIN PUPPY RESORT 12.0 - 6대 독립 씬 마스터피스</title>
+<title>HYUIN PUPPY RESORT 13.0 - 포토리얼 6대 독립 게임 마스터피스</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
   body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; background: #1e88e5; touch-action: none; }
@@ -21,8 +21,9 @@
   .mini-badges { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
   #weather-badge, #zone-badge { background: rgba(0,0,0,0.68); color: #fff; padding: 3px 7px; border-radius: 9px; font-size: 10px; font-weight: 700; }
   #zone-badge { background: linear-gradient(135deg, #ff7043, #e65100); }
+  #scene-task-bar { background: rgba(255, 253, 231, 0.96); color: #4e342e; border: 1.5px solid #ffb300; padding: 4px 8px; border-radius: 10px; font-size: 10px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.15); max-width: 195px; }
 
-  .warp-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 180px; }
+  .warp-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 185px; }
   .warp-btn { background: rgba(255,255,255,0.95); color: #3e2723; border: 1.5px solid #ffb74d; padding: 4px 3px; border-radius: 8px; font-size: 10px; font-weight: 900; box-shadow: 0 2px 5px rgba(0,0,0,0.16); text-align: center; }
   .warp-btn.active { background: #ff7043; color: #fff; border-color: #fff; }
 
@@ -36,8 +37,8 @@
   .btn-quest { background: linear-gradient(135deg, #5c6bc0, #3949ab); }
   .btn-util { background: #546e7a; }
 
-  #toast { position: absolute; bottom: 26px; left: 14px; max-width: 240px; background: rgba(20,25,30,0.93); color: #fff; padding: 8px 13px; border-radius: 16px; font-size: 11px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 25; pointer-events: none; line-height: 1.35; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-  #fishing-panel, #race-panel { position: absolute; top: 155px; left: 50%; transform: translateX(-50%); width: 260px; background: rgba(255,255,255,0.97); padding: 14px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: none; flex-direction: column; align-items: center; z-index: 15; border: 3px solid #29b6f6; }
+  #toast { position: absolute; bottom: 26px; left: 14px; max-width: 245px; background: rgba(20,25,30,0.93); color: #fff; padding: 8px 13px; border-radius: 16px; font-size: 11px; font-weight: 700; opacity: 0; transition: opacity 0.25s; z-index: 25; pointer-events: none; line-height: 1.35; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  #fishing-panel, #race-panel { position: absolute; top: 170px; left: 50%; transform: translateX(-50%); width: 260px; background: rgba(255,255,255,0.97); padding: 14px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: none; flex-direction: column; align-items: center; z-index: 15; border: 3px solid #29b6f6; }
   #race-panel { border-color: #ff7043; width: 280px; }
   #fish-guide, #race-guide { font-weight: 900; font-size: 12px; color: #0277bd; margin-bottom: 8px; text-align: center; }
   #race-guide { color: #d84315; }
@@ -75,10 +76,10 @@
 <body>
 <canvas id="game"></canvas>
 <div id="title-screen">
-  <div class="title-badge">🐾 6 INDEPENDENT SCENES MASTERPIECE 12.0</div>
+  <div class="title-badge">🐾 PHOTOREALISTIC 6-IN-1 TYCOON 13.0</div>
   <div class="title-main" id="title-main-text">HYUIN PUPPY RESORT</div>
-  <div class="title-sub" id="title-sub-text">베이커리 카페 · 동물병원 · 워터파크 훈련장 · 복층 애견호텔 · 3색 온천 · 원양 낚시터!<br>6개의 구역이 각각 풀스크린 독립 맵으로 구현된 프리미엄 3D 힐링 월드 ❤️</div>
-  <button class="start-btn" id="btn-start-game">☕ 3D 힐링 월드 입장</button>
+  <div class="title-sub" id="title-sub-text">베이커리 카페 · 종합 동물병원 · 워터파크 훈련장 · 복층 애견호텔 · 3색 동물온천 · 원양 낚시터!<br>6개의 구역이 각각 독립된 풀-스케일 타이쿤 게임으로 구현된 마스터피스 ❤️</div>
+  <button class="start-btn" id="btn-start-game">☕ 6대 독립 월드 입장</button>
 </div>
 
 <div id="hud-top">
@@ -104,6 +105,7 @@
       <button class="warp-btn" id="tab-onsen" onclick="switchScene('onsen')">♨️온천</button>
       <button class="warp-btn" id="tab-fishing" onclick="switchScene('fishing')">🎣낚시터</button>
     </div>
+    <div id="scene-task-bar">📋 카페 오늘의 할 일: 손님 5명 서빙</div>
   </div>
   <div class="top-btns">
     <button class="btn-top btn-cafe" id="btn-open-menu">🥐 카페 메뉴·빵</button>
@@ -244,7 +246,7 @@
     </div>
     <p id="letter-body" style="font-size:14px; color:#4e342e; line-height:1.7; margin: 16px 6px; font-weight:600; white-space: pre-line;">
       네가 좋아하는 강아지, 베이커리 카페, 동물병원, 훈련장, 복층 호텔, 온천까지
-      6개의 전용 맵에 모두 담아봤어!
+      6개의 독립된 게임처럼 정성껏 담아봤어!
       이곳의 강아지들처럼 언제나 네 곁에서
       행복하게 해줄게. 사랑해 ❤️
     </p>
@@ -430,7 +432,7 @@ const RODS = new Array(
 );
 
 const THEMES = new Array(
-  { name: '🪵 클래식 원목 베이커리', cost: 0, deck: '#d7ccc8', trim: '#6d4c41', bonus: 0 },
+  { name: '🪵 클래식 테라코타 원목', cost: 0, deck: '#d7b89c', trim: '#5d4037', bonus: 0 },
   { name: '🌸 로맨틱 핑크 대리석', cost: 1000, deck: '#fce4ec', trim: '#f48fb1', bonus: 0.03 },
   { name: '🌌 밤하늘 별빛 타일', cost: 3500, deck: '#37474f', trim: '#ffd54f', bonus: 0.05 }
 );
@@ -468,6 +470,16 @@ let staffCounts = {
 };
 let academyLv = { cafe: 0, medical: 0, training: 0, resort: 0 };
 
+// 6대 독립 게임 전용 진행도 (병원 치료 사이클, 카페 서빙, 수영 훈련, 호텔 체크인, 온천 입욕제)
+let sceneProgress = {
+  cafeServed: 0,
+  hospTreated: 0, hospStep: 0, // 0:대기접수 -> 1:청진진찰 -> 2:X-ray촬영 -> 3:입원퇴원완료
+  trainSessions: 0,
+  hotelCheckins: 0,
+  onsenBaths: 0,
+  fishCaughtScene: 0
+};
+
 let fisherTimer = 0, baristaTimer = 0, bakerTimer = 0, vetTimer = 0, resortTimer = 0;
 let weatherIdx = 0, weatherTimer = 0;
 let rodIdx = 0, themeIdx = 0, accIdx = 0, outfitIdx = 0;
@@ -477,7 +489,7 @@ let ownedOutfits = [true, false, false, false];
 let stats = { totalFish: 0, vipServed: 0, buskCount: 0, forageCount: 0, digCount: 0, cafeServed: 0, raceWins: 0 };
 let claimedQuests = [false, false, false, false, false, false, false];
 let cafeSignText = '🐾 HYUIN PUPPY RESORT';
-let customLetterText = '네가 좋아하는 강아지, 베이커리 카페, 동물병원, 훈련장, 복층 호텔, 온천까지\n6개의 전용 맵에 모두 담아봤어!\n이곳의 강아지들처럼 언제나 네 곁에서\n행복하게 해줄게. 사랑해 ❤️';
+let customLetterText = '네가 좋아하는 강아지, 베이커리 카페, 동물병원, 훈련장, 복층 호텔, 온천까지\n6개의 독립된 게임처럼 정성껏 담아봤어!\n이곳의 강아지들처럼 언제나 네 곁에서\n행복하게 해줄게. 사랑해 ❤️';
 
 const QUESTS = new Array(
   { title: '🐟 강태공의 시작', desc: '누적 물고기 20마리 낚기', req: () => stats.totalFish >= 20, prog: () => Math.min(20, stats.totalFish) + '/20', bonus: 0.03 },
@@ -488,41 +500,43 @@ const QUESTS = new Array(
   { title: '🌿 숲속의 보물사냥꾼', desc: '야생 과일·트러플 10회 채집', req: () => stats.forageCount >= 10, prog: () => Math.min(10, stats.forageCount) + '/10', bonus: 0.03 },
   { title: '💎 멍멍 고고학자', desc: '강아지 보물찾기 5회 성공', req: () => stats.digCount >= 5, prog: () => Math.min(5, stats.digCount) + '/5', bonus: 0.05 }
 );
+
 const player = { x: 0, y: 110, z: 0, vz: 0, dir: 1, walk: 0 };
 const dog = { x: 45, y: 120, z: 0, dir: 1 };
 
 let pads = new Array();
 function resetPads() {
   pads = new Array(
-    // [cafe] 그랜드 베이커리 카페 전용 맵
-    { scene: 'cafe', name: '원목 테이블 세트 1', cost: 40, x: -190, y: 30, built: false, color: '#ff7043', type: 'table' },
-    { scene: 'cafe', name: '패브릭 소파 라운지 2', cost: 90, x: -190, y: 120, built: false, color: '#ec407a', type: 'sofa' },
-    { scene: 'cafe', name: '원목 테이블 세트 3', cost: 140, x: 190, y: 30, built: false, color: '#26c6da', type: 'table' },
-    { scene: 'cafe', name: '패브릭 소파 라운지 4', cost: 200, x: 190, y: 120, built: false, color: '#ab47bc', type: 'sofa' },
+    // [cafe] 그랜드 베이커리 카페 전용 게임
+    { scene: 'cafe', name: '원목 테이블 세트 1', cost: 40, x: -195, y: 35, built: false, color: '#ff7043', type: 'table' },
+    { scene: 'cafe', name: '패브릭 소파 라운지 2', cost: 90, x: -195, y: 125, built: false, color: '#ec407a', type: 'sofa' },
+    { scene: 'cafe', name: '원목 테이블 세트 3', cost: 140, x: 195, y: 35, built: false, color: '#26c6da', type: 'table' },
+    { scene: 'cafe', name: '패브릭 소파 라운지 4', cost: 200, x: 195, y: 125, built: false, color: '#ab47bc', type: 'sofa' },
     { scene: 'cafe', name: '3단 유리 빵 쇼케이스', cost: 260, x: -100, y: -110, built: false, color: '#8d6e63', type: 'prop' },
     { scene: 'cafe', name: '하이엔드 에스프레소 바', cost: 340, x: 100, y: -110, built: false, color: '#d32f2f', type: 'prop' },
     { scene: 'cafe', name: '창가 테라스 테이블 5', cost: 480, x: -95, y: 195, built: false, color: '#66bb6a', type: 'table' },
     { scene: 'cafe', name: '창가 테라스 테이블 6', cost: 620, x: 95, y: 195, built: false, color: '#29b6f6', type: 'table' },
-    // [hospital] 메디컬 펫 종합병원 전용 맵
-    { scene: 'hospital', name: '🏥 접수 데스크 · 원장실', cost: 700, x: -180, y: 80, built: false, color: '#ef5350', type: 'hosp_desk' },
-    { scene: 'hospital', name: '🩺 제1 정밀 진찰실', cost: 1050, x: -180, y: -110, built: false, color: '#42a5f5', type: 'hosp_exam' },
-    { scene: 'hospital', name: '🔬 X-ray 방사선·수술실', cost: 1450, x: 10, y: -110, built: false, color: '#26a69a', type: 'hosp_xray' },
-    { scene: 'hospital', name: '🛏️ 1~6번 VIP 입원실 병동', cost: 1900, x: 200, y: -10, built: false, color: '#7e57c2', type: 'hosp_ward' },
-    // [training] 애견 훈련장 & 워터파크 전용 맵
+    // [hospital] 메디컬 펫 종합병원 전용 게임
+    { scene: 'hospital', name: '🏥 접수 데스크 · 대기 소파', cost: 700, x: -180, y: 95, built: false, color: '#ef5350', type: 'hosp_desk' },
+    { scene: 'hospital', name: '🩺 제1 정밀 진찰실 · 약장', cost: 1050, x: -180, y: -105, built: false, color: '#42a5f5', type: 'hosp_exam' },
+    { scene: 'hospital', name: '🔬 X-ray 방사선 · 수술실', cost: 1450, x: 10, y: -105, built: false, color: '#26a69a', type: 'hosp_xray' },
+    { scene: 'hospital', name: '🛏️ 1~6번 VIP 입원 병동', cost: 1900, x: 200, y: 10, built: false, color: '#7e57c2', type: 'hosp_ward' },
+    // [training] 애견 훈련장 & 워터파크 전용 게임
     { scene: 'training', name: '🏊 야외 대형 애견 수영장', cost: 1100, x: 0, y: -120, built: false, color: '#29b6f6', type: 'train_pool' },
-    { scene: 'training', name: '🎪 전문 어질리티 장애물존', cost: 1500, x: -150, y: 70, built: false, color: '#ff7043', type: 'train_agil' },
-    { scene: 'training', name: '🏆 챔피언십 운동회 트랙', cost: 1950, x: 150, y: 70, built: false, color: '#ffd54f', type: 'stadium' },
-    // [hotel] 로열 복층 애견 호텔(80%) & 펫 미용실(20%) 전용 맵
-    { scene: 'hotel', name: '🏨 1·2층 복층 스위트룸', cost: 2200, x: -90, y: -10, built: false, color: '#5c6bc0', type: 'hotel_suite' },
+    { scene: 'training', name: '🎪 어질리티 도그워크·터널', cost: 1500, x: -150, y: 80, built: false, color: '#ff7043', type: 'train_agil' },
+    { scene: 'training', name: '🏆 챔피언십 운동회 트랙', cost: 1950, x: 150, y: 80, built: false, color: '#ffd54f', type: 'stadium' },
+    // [hotel] 로열 복층 애견 호텔(80%) & 펫 미용실(20%) 전용 게임
+    { scene: 'hotel', name: '🏨 1·2층 복층 스위트룸', cost: 2200, x: -85, y: 0, built: false, color: '#5c6bc0', type: 'hotel_suite' },
     { scene: 'hotel', name: '✂️ 럭셔리 펫 스파·미용실', cost: 2600, x: 220, y: 10, built: false, color: '#f06292', type: 'hotel_salon' },
-    // [onsen] 알프스 설산 & 3색 동물 온천 전용 맵
-    { scene: 'onsen', name: '🚿 실내 거울·샤워 세신장', cost: 2900, x: 0, y: -145, built: false, color: '#80deea', type: 'onsen_shower' },
-    { scene: 'onsen', name: '♨️ 미온탕(38°C) 스파풀', cost: 3400, x: -185, y: 40, built: false, color: '#4dd0e1', type: 'spa_mild' },
-    { scene: 'onsen', name: '🍋 유자 아로마탕(40°C)', cost: 4000, x: 0, y: 65, built: false, color: '#ffd54f', type: 'spa_yuzu' },
-    { scene: 'onsen', name: '🔥 고온 히노끼탕(43°C)', cost: 4800, x: 185, y: 40, built: false, color: '#ff8a65', type: 'spa_hot' }
+    // [onsen] 알프스 설산 & 3색 동물 온천 전용 게임
+    { scene: 'onsen', name: '🚿 실내 거울·샤워 세신장', cost: 2900, x: -55, y: -135, built: false, color: '#80deea', type: 'onsen_shower' },
+    { scene: 'onsen', name: '♨️ 미온탕(38°C) 스파풀', cost: 3400, x: -185, y: 45, built: false, color: '#4dd0e1', type: 'spa_mild' },
+    { scene: 'onsen', name: '🍋 유자 아로마탕(40°C)', cost: 4000, x: 0, y: 70, built: false, color: '#ffd54f', type: 'spa_yuzu' },
+    { scene: 'onsen', name: '🔥 고온 히노끼탕(43°C)', cost: 4800, x: 185, y: 45, built: false, color: '#ff8a65', type: 'spa_hot' }
   );
 }
 resetPads();
+
 const FORAGE_ITEMS = new Array(
   { scene: 'cafe', name: '🍎 황금 사과', val: 45, x: -250, y: 220, active: true, respawn: 0, color: '#ff5252' },
   { scene: 'training', name: '🫐 야생 블루베리', val: 65, x: -240, y: 200, active: true, respawn: 0, color: '#536dfe' },
@@ -532,7 +546,7 @@ const FORAGE_ITEMS = new Array(
 function getSavePayload() {
   return JSON.stringify({
     gold, fishCount, fishValue, dogIdx, rebirthCount, adoptCost,
-    staffCounts, academyLv,
+    staffCounts, academyLv, sceneProgress,
     rodIdx, themeIdx, accIdx, outfitIdx, ownedThemes, ownedAccs, ownedOutfits, stats, claimedQuests,
     cafeSignText, customLetterText,
     unlockedDogs: ALL_DOGS.map(d => d.unlocked),
@@ -550,6 +564,7 @@ function applySavePayload(raw) {
   dogIdx = d.dogIdx ?? 0; rebirthCount = d.rebirthCount ?? 0; adoptCost = d.adoptCost ?? 80;
   if (d.staffCounts) staffCounts = { ...staffCounts, ...d.staffCounts };
   if (d.academyLv) academyLv = { ...academyLv, ...d.academyLv };
+  if (d.sceneProgress) sceneProgress = { ...sceneProgress, ...d.sceneProgress };
   rodIdx = d.rodIdx ?? 0; themeIdx = d.themeIdx ?? 0; accIdx = d.accIdx ?? 0; outfitIdx = d.outfitIdx ?? 0;
   if (d.ownedThemes) ownedThemes = d.ownedThemes;
   if (d.ownedAccs) ownedAccs = d.ownedAccs;
@@ -582,6 +597,24 @@ const SCENE_TITLES = {
   fishing: '🎣 블루 오션 원양 낚시터'
 };
 
+function updateSceneTaskBar() {
+  const bar = document.getElementById('scene-task-bar');
+  if (currentScene === 'cafe') {
+    bar.textContent = '📋 카페 할 일: 서빙 ' + sceneProgress.cafeServed + '명 · 쇼케이스 진열';
+  } else if (currentScene === 'hospital') {
+    const steps = ['①접수·대기환자', '②청진진찰실', '③X-ray·수술실', '④입원실 퇴원선물'];
+    bar.textContent = '📋 병원 진료: ' + steps[sceneProgress.hospStep] + ' (완치 ' + sceneProgress.hospTreated + '마리)';
+  } else if (currentScene === 'training') {
+    bar.textContent = '📋 훈련장: 수영·훈련 ' + sceneProgress.trainSessions + '회 · 대회 우승 ' + stats.raceWins + '회';
+  } else if (currentScene === 'hotel') {
+    bar.textContent = '📋 호텔·미용: 스위트 체크인·스파 케어 ' + sceneProgress.hotelCheckins + '회';
+  } else if (currentScene === 'onsen') {
+    bar.textContent = '📋 동물온천: 3색 노천탕 입욕 힐링 ' + sceneProgress.onsenBaths + '회';
+  } else if (currentScene === 'fishing') {
+    bar.textContent = '📋 전문 낚시터: 원양 어획 ' + sceneProgress.fishCaughtScene + '마리';
+  }
+}
+
 function switchScene(sc) {
   resetFishing();
   currentScene = sc;
@@ -591,8 +624,10 @@ function switchScene(sc) {
   document.querySelectorAll('.warp-btn').forEach(b => b.classList.remove('active'));
   const tab = document.getElementById('tab-' + sc);
   if (tab) tab.classList.add('active');
+  updateSceneTaskBar();
   playTone(784, 0.14, 0.05, 'sine');
 }
+
 let customers = new Array(), customerSpawnTimer = 0, hotSpringTimer = 0;
 let fireworks = new Array(), fireworkMode = false, fireworkTimer = 0, fireworkCooldown = 0, digCooldown = 0;
 let clouds = new Array();
@@ -634,6 +669,7 @@ function updateHUD() {
   document.getElementById('ui-fishcnt').textContent = caughtSpecies + '/' + FISH_TYPES.length;
   document.getElementById('adopt-cost').textContent = adoptCost;
   document.getElementById('rebirth-cost').textContent = 500 + rebirthCount * 500;
+  updateSceneTaskBar();
 }
 
 function toast(msg) {
@@ -642,6 +678,7 @@ function toast(msg) {
   clearTimeout(el._t);
   el._t = setTimeout(() => el.style.opacity = 0, 2200);
 }
+
 let fishState = 'idle', targetFish = null, biteTimer = null;
 let ringRadius = 52, ringDir = -1, targetMin = 22, targetMax = 42;
 
@@ -692,7 +729,7 @@ function tryHookCircleFish() {
   if (ringRadius >= targetMin - 4 && ringRadius <= targetMax + 4) {
     const caught = targetFish;
     resetFishing();
-    caught.caught++; stats.totalFish++;
+    caught.caught++; stats.totalFish++; sceneProgress.fishCaughtScene++;
     fishCount++; fishValue += caught.price;
     playTone(1046, 0.25, 0.08, 'sine'); updateHUD(); saveGame();
     toast('🎉 나이스 타이밍! ' + caught.name + ' (+' + caught.price + 'G 가치) 낚음!');
@@ -719,6 +756,7 @@ function jumpRaceDog() {
   if (!raceActive || raceDogJump > 0) return;
   raceDogJump = 28; playTone(784, 0.15, 0.06, 'sine');
 }
+
 const btnInt = document.getElementById('btn-interact');
 btnInt.addEventListener('touchstart', e => {
   e.preventDefault(); startAudio();
@@ -736,33 +774,52 @@ btnInt.addEventListener('touchstart', e => {
       updateHUD(); saveGame();
       toast('🎵 강아지와 신나는 카페 버스킹! 팁 +' + tip + 'G!'); return;
     }
+    if (player.y < -60) {
+      const roastBonus = Math.round(45 * getTotalMultiplier());
+      gold += roastBonus; playTone(987, 0.2, 0.07, 'sine');
+      updateHUD(); saveGame();
+      toast('🥐 갓 구운 크루아상 & 스페셜티 원두 로스팅 완료! +' + roastBonus + 'G!'); return;
+    }
   } else if (currentScene === 'hospital') {
-    const healFee = Math.round(120 * getTotalMultiplier());
+    // 4단계 동물병원 실제 치료 풀 사이클 (①접수 -> ②진찰 -> ③X-ray/수술 -> ④입원실 퇴원선물)
+    const stepMsgs = [
+      '📋 ① 접수 데스크: 동물 환자 차트 접수 & 체온 측정 완료!',
+      '🩺 ② 제1 진찰실: 청진기 정밀 진찰 & 항생제 주사 처방 완료!',
+      '🔬 ③ X-ray 방사선실: 골격 X-ray 판독 & 외과 처치 완료!',
+      '🎁 ④ VIP 입원 병동: 완치 퇴원 & 보호자 퇴원 선물 수령!'
+    ];
+    const msg = stepMsgs[sceneProgress.hospStep];
+    sceneProgress.hospStep = (sceneProgress.hospStep + 1) % 4;
+    if (sceneProgress.hospStep === 0) sceneProgress.hospTreated++;
+    const healFee = Math.round((sceneProgress.hospStep === 0 ? 180 : 65) * getTotalMultiplier());
     gold += healFee; dog.z = 22; playTone(987, 0.25, 0.07, 'sine');
     updateHUD(); saveGame();
-    toast('🏥 동물병원 정밀 진찰 · X-ray · 수액 케어 완료! +' + healFee + 'G!'); return;
+    toast(msg + ' (+' + healFee + 'G)'); return;
   } else if (currentScene === 'training') {
-    const stadPad = pads.find(p => p.type === 'stadium' && p.built);
+    const stadPad = pads.find(p => p.scene === 'training' && p.type === 'stadium' && p.built);
     if (stadPad && Math.hypot(player.x - stadPad.x, player.y - stadPad.y) < 110) {
       startAgilityRace(); return;
     }
-    const fee = Math.round(105 * getTotalMultiplier());
+    sceneProgress.trainSessions++;
+    const fee = Math.round(110 * getTotalMultiplier());
     gold += fee; dog.z = 30; playTone(1046, 0.25, 0.07, 'sine');
     updateHUD(); saveGame();
-    toast('🏊 애견 수영장 도그워크 & 어질리티 훈련 완료! +' + fee + 'G!'); return;
+    toast('🏊 애견 워터파크 수영 & 도그워크 훈련 완료! +' + fee + 'G!'); return;
   } else if (currentScene === 'hotel') {
     const isSalon = (player.x > 110);
-    const fee = Math.round((isSalon ? 145 : 130) * getTotalMultiplier());
+    sceneProgress.hotelCheckins++;
+    const fee = Math.round((isSalon ? 150 : 135) * getTotalMultiplier());
     gold += fee; dog.z = 24; playTone(1046, 0.25, 0.07, 'sine');
     updateHUD(); saveGame();
-    toast((isSalon ? '✂️ 럭셔리 펫 스파·미용 케어 완료! +' : '🏨 복층 애견 호텔 스위트 체크인! +') + fee + 'G!'); return;
+    toast((isSalon ? '✂️ 럭셔리 펫 버블 스파 & 트리밍 완료! +' : '🏨 1·2층 복층 애견호텔 VIP 스위트 체크인! +') + fee + 'G!'); return;
   } else if (currentScene === 'onsen') {
     if (Math.hypot(player.x - 220, player.y + 135) < 65) { startFishing(true); return; }
     const activeSpa = pads.find(p => p.scene === 'onsen' && p.type.startsWith('spa_') && p.built && Math.hypot(player.x - p.x, player.y - p.y) < 85);
-    const spaBonus = Math.round((activeSpa ? 135 : 90) * getTotalMultiplier());
+    sceneProgress.onsenBaths++;
+    const spaBonus = Math.round((activeSpa ? 140 : 95) * getTotalMultiplier());
     gold += spaBonus; dog.z = 20; playTone(880, 0.3, 0.07, 'sine');
     updateHUD(); saveGame();
-    toast('♨️ ' + (activeSpa ? activeSpa.name : '알프스 노천 온천') + ' 힐링 입욕! +' + spaBonus + 'G!'); return;
+    toast('♨️ ' + (activeSpa ? activeSpa.name : '알프스 동물 온천') + ' 목욕 바구니 & 입욕제 투여! +' + spaBonus + 'G!'); return;
   } else if (currentScene === 'fishing') {
     if (player.y > 40) { startFishing(false); return; }
   }
@@ -816,6 +873,7 @@ document.getElementById('btn-firework').onclick = () => {
   spawnFireworkBurst(W * 0.65, H * 0.24);
   toast('🎆 밤하늘 은은한 불꽃놀이 파티가 시작됩니다!');
 };
+
 const menuModal = document.getElementById('menu-modal');
 const dogModal = document.getElementById('dog-modal');
 const decoModal = document.getElementById('deco-modal');
@@ -958,6 +1016,7 @@ function renderDecoModal() {
 
 document.getElementById('btn-open-deco').onclick = () => { renderDecoModal(); decoModal.style.display = 'flex'; };
 document.getElementById('btn-close-deco').onclick = () => decoModal.style.display = 'none';
+
 function renderDogModal() {
   const list = document.getElementById('dog-list');
   list.innerHTML = '';
@@ -1235,7 +1294,6 @@ document.getElementById('btn-jump').onclick = () => {
   if (raceActive) { jumpRaceDog(); return; }
   if (player.z === 0) { player.vz = 9.5; playTone(600, 0.12, 0.05, 'sine'); }
 };
-
 function drawPhotoMountain(cx, cy, w, h) {
   const aura = ctx.createRadialGradient(cx, cy - h * 0.55, 15, cx, cy - h * 0.55, w * 1.15);
   aura.addColorStop(0, 'rgba(255,255,255,0.52)');
@@ -1303,18 +1361,41 @@ function draw3DTree(tx, ty, isSnow) {
   ctx.fillStyle = c3; ctx.beginPath(); ctx.arc(tx - 4, ty - 45, 11, 0, Math.PI * 2); ctx.fill();
 }
 
-function drawRoomBox(x, y, w, h, floorCol, wallCol, title) {
-  ctx.fillStyle = 'rgba(0,0,0,0.18)';
-  ctx.beginPath(); ctx.roundRect(x - w * 0.5 + 5, y - h * 0.5 + 6, w, h, 14); ctx.fill();
-  ctx.fillStyle = floorCol;
+// 3D 두께감 격벽·창틀·바닥 타일 반사광을 갖춘 실내 구역 박스
+function drawPhotoRoom(x, y, w, h, floorCol1, floorCol2, wallCol, title) {
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.roundRect(x - w * 0.5 + 6, y - h * 0.5 + 8, w, h, 14); ctx.fill();
+
+  const floorGrad = ctx.createLinearGradient(x - w * 0.5, y - h * 0.5, x + w * 0.5, y + h * 0.5);
+  floorGrad.addColorStop(0, floorCol1);
+  floorGrad.addColorStop(1, floorCol2);
+  ctx.fillStyle = floorGrad;
   ctx.beginPath(); ctx.roundRect(x - w * 0.5, y - h * 0.5, w, h, 14); ctx.fill();
-  ctx.strokeStyle = wallCol; ctx.lineWidth = 4; ctx.stroke();
+
+  // 입체 3D 외벽 두께 & 창문 하이라이트
+  ctx.strokeStyle = wallCol; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.fillRect(x - w * 0.35, y - h * 0.5 - 2, w * 0.25, 4);
+  ctx.fillRect(x + w * 0.1, y - h * 0.5 - 2, w * 0.25, 4);
+
+  // 상단 입체 간판 헤더
   ctx.fillStyle = wallCol;
-  ctx.beginPath(); ctx.roundRect(x - w * 0.45, y - h * 0.5 - 12, w * 0.9, 22, 8); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x - w * 0.44, y - h * 0.5 - 14, w * 0.88, 24, 9); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(title, x, y - h * 0.5 + 3);
+  ctx.fillText(title, x, y - h * 0.5 + 2);
 }
 
+// 소품용 화분 일러스트
+function drawPottedPlant(px, py) {
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(px, py + 5, 11, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d84315';
+  ctx.beginPath(); ctx.moveTo(px - 8, py - 8); ctx.lineTo(px + 8, py - 8); ctx.lineTo(px + 6, py + 4); ctx.lineTo(px - 6, py + 4); ctx.fill();
+  ctx.fillStyle = '#2e7d32';
+  ctx.beginPath(); ctx.arc(px, py - 14, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#66bb6a';
+  ctx.beginPath(); ctx.arc(px - 3, py - 17, 7, 0, Math.PI * 2); ctx.fill();
+}
 function drawRealisticChar(sx, sy, z, walk, dir, shirtColor, inBath) {
   ctx.fillStyle = 'rgba(0,0,0,0.25)';
   ctx.beginPath(); ctx.ellipse(sx, sy + 4, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
@@ -1484,7 +1565,6 @@ function drawStaff(sx, sy, color, label) {
   ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, sx, sy - 52);
 }
-
 let lastTime = 0, saveTimer = 0;
 function loop(time) {
   requestAnimationFrame(loop);
@@ -1636,7 +1716,6 @@ function loop(time) {
     shrinkRingEl.style.width = (ringRadius * 2) + 'px';
     shrinkRingEl.style.height = (ringRadius * 2) + 'px';
   }
-
   const stadPad = pads.find(p => p.scene === 'training' && p.type === 'stadium' && p.built);
 
   if (raceActive) btnInt.innerHTML = '⬆️<br>허들점프!';
@@ -1644,12 +1723,15 @@ function loop(time) {
   else if (fishState === 'reeling') btnInt.innerHTML = '🔥<br>낚아채기!';
   else if (currentScene === 'cafe' && Math.hypot(player.x + 215, player.y + 40) < 55) btnInt.innerHTML = '💌<br>편지 읽기';
   else if (currentScene === 'cafe' && Math.hypot(player.x + 175, player.y - 165) < 55) btnInt.innerHTML = '🎵<br>거리 공연';
-  else if (currentScene === 'hospital') btnInt.innerHTML = '🏥<br>진찰·치료';
-  else if (currentScene === 'training' && stadPad && Math.hypot(player.x - stadPad.x, player.y - stadPad.y) < 110) btnInt.innerHTML = '🏆<br>대회 출전';
+  else if (currentScene === 'cafe' && player.y < -60) btnInt.innerHTML = '🥐<br>오븐·로스팅';
+  else if (currentScene === 'hospital') {
+    const hLabels = ['📋<br>①접수하기', '🩺<br>②청진진찰', '🔬<br>③X-ray수술', '🎁<br>④퇴원선물'];
+    btnInt.innerHTML = hLabels[sceneProgress.hospStep];
+  } else if (currentScene === 'training' && stadPad && Math.hypot(player.x - stadPad.x, player.y - stadPad.y) < 110) btnInt.innerHTML = '🏆<br>대회 출전';
   else if (currentScene === 'training') btnInt.innerHTML = '🏊<br>수영·훈련';
   else if (currentScene === 'hotel') btnInt.innerHTML = (player.x > 110) ? '✂️<br>스파미용' : '🏨<br>호텔체크인';
   else if (currentScene === 'onsen' && Math.hypot(player.x - 220, player.y + 135) < 65) btnInt.innerHTML = '❄️<br>빙어 낚시';
-  else if (currentScene === 'onsen') btnInt.innerHTML = '♨️<br>온천 입욕';
+  else if (currentScene === 'onsen') btnInt.innerHTML = '♨️<br>입욕·바구니';
   else if (currentScene === 'fishing' && player.y > 40) btnInt.innerHTML = '🎣<br>원양 낚시';
   else btnInt.innerHTML = '🐾<br>쓰다듬기';
 
@@ -1699,7 +1781,7 @@ function loop(time) {
       c.timer -= dt;
       if (c.timer <= 0) {
         if (c.type.vip) stats.vipServed++;
-        stats.cafeServed++;
+        stats.cafeServed++; sceneProgress.cafeServed++;
         const baseBill = c.orderedMenu.sellPrice * (c.type.vip ? 3 : 1);
         const earned = Math.round(baseBill * getTotalMultiplier());
         gold += earned; updateHUD();
@@ -1711,7 +1793,6 @@ function loop(time) {
       if (c.y > 240) customers.splice(i, 1);
     }
   }
-
   const camX = W * 0.5 - player.x * 0.35;
   const camY = H * 0.53 - player.y * 0.35;
 
@@ -1722,176 +1803,220 @@ function loop(time) {
   ctx.fillRect(0, 0, W, H);
 
   if (currentScene === 'cafe') {
-    // 1. 풀스크린 따뜻한 벽돌·원목 테라스 바닥
     const curTheme = THEMES.at(themeIdx);
-    ctx.fillStyle = '#5d4037';
-    ctx.beginPath(); ctx.roundRect(camX - 310, camY - 220, 620, 485, 24); ctx.fill();
+    // 1. 입체 외벽 프레임 & 테라코타 벽돌 바닥 타일 투시 격자 (레퍼런스 사진 6)
+    ctx.fillStyle = '#4e342e';
+    ctx.beginPath(); ctx.roundRect(camX - 314, camY - 224, 628, 492, 24); ctx.fill();
     ctx.fillStyle = curTheme.deck;
-    ctx.beginPath(); ctx.roundRect(camX - 304, camY - 214, 608, 473, 20); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(camX - 306, camY - 216, 612, 476, 20); ctx.fill();
     ctx.strokeStyle = curTheme.trim; ctx.lineWidth = 5; ctx.stroke();
 
-    // 바닥 타일 격자 투시 라인
-    ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = 1.5;
+    // 테라코타 벽돌 격자 투시선 & 은은한 조명 반사
+    ctx.strokeStyle = 'rgba(93, 64, 55, 0.14)'; ctx.lineWidth = 1.5;
     for (let gx = -270; gx <= 270; gx += 45) {
-      ctx.beginPath(); ctx.moveTo(camX + gx, camY - 210); ctx.lineTo(camX + gx, camY + 250); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(camX + gx, camY - 212); ctx.lineTo(camX + gx * 1.08, camY + 254); ctx.stroke();
+    }
+    for (let gy = -180; gy <= 230; gy += 38) {
+      ctx.beginPath(); ctx.moveTo(camX - 300, camY + gy); ctx.lineTo(camX + 300, camY + gy); ctx.stroke();
     }
 
-    // 2. 상단 블랙 메뉴판 보드 & 리조트 간판
+    // 2. 상단 블랙 메뉴판 보드 & 우드 루버 간판
     ctx.fillStyle = '#263238';
-    ctx.beginPath(); ctx.roundRect(camX - 180, camY - 245, 360, 42, 10); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(camX - 190, camY - 248, 380, 44, 10); ctx.fill();
     ctx.strokeStyle = '#ffb300'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#ffe082'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(cafeSignText + ' — BAKERY & COFFEE', camX, camY - 220);
+    ctx.fillText(cafeSignText + ' — ARTISAN BAKERY', camX, camY - 222);
 
-    // 3. 대형 ㄱ자 원목 카운터 바 & 3단 유리 빵 쇼케이스 + 에스프레소 바 (사진 6)
-    ctx.fillStyle = '#4e342e'; ctx.beginPath(); ctx.roundRect(camX - 190, camY - 155, 380, 56, 10); ctx.fill();
-    ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.roundRect(camX - 190, camY - 161, 380, 56, 10); ctx.fill();
+    // 3. 입체 원목 ㄱ자 카운터 바 + 3단 유리 빵 쇼케이스 + 에스프레소 바
+    ctx.fillStyle = '#3e2723'; ctx.beginPath(); ctx.roundRect(camX - 200, camY - 154, 400, 62, 10); ctx.fill();
+    ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.roundRect(camX - 200, camY - 162, 400, 62, 10); ctx.fill();
+    // 원목 세로 패널 디테일
+    ctx.fillStyle = '#5d4037';
+    for (let wx = -185; wx <= 185; wx += 22) ctx.fillRect(camX + wx, camY - 114, 10, 14);
 
-    // 3단 유리 빵 쇼케이스 (해금 메뉴 실제 진열)
-    ctx.fillStyle = 'rgba(225, 245, 254, 0.85)';
-    ctx.beginPath(); ctx.roundRect(camX - 175, camY - 153, 165, 38, 6); ctx.fill();
+    // 3단 유리 빵 쇼케이스 (해금된 빵·케이크 실제 진열 + 유리 반사광)
+    ctx.fillStyle = 'rgba(225, 245, 254, 0.9)';
+    ctx.beginPath(); ctx.roundRect(camX - 185, camY - 154, 180, 42, 6); ctx.fill();
+    ctx.strokeStyle = '#90caf9'; ctx.lineWidth = 2; ctx.stroke();
     const unlockedBakery = CAFE_ITEMS.filter(c => c.unlocked).slice(0, 8);
     ctx.font = '13px sans-serif';
     unlockedBakery.forEach((bItem, bIdx) => {
       const col = bIdx % 4, row = Math.floor(bIdx / 4);
-      ctx.fillText(bItem.icon, camX - 155 + col * 38, camY - 137 + row * 17);
+      ctx.fillText(bItem.icon, camX - 162 + col * 42, camY - 137 + row * 18);
     });
 
-    // 우측 에스프레소 머신 스테이션
-    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX + 20, camY - 153, 155, 38, 6); ctx.fill();
+    // 우측 에스프레소 머신 & 그라인더 스테이션
+    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX + 15, camY - 154, 170, 42, 6); ctx.fill();
     ctx.fillStyle = '#263238'; ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('☕ 에스프레소 · 그라인더 바', camX + 97, camY - 130);
+    ctx.fillText('☕ 에스프레소 · 오븐 베이킹바', camX + 100, camY - 130);
 
-    // 버스킹 무대 & 우체통 & 물고기 판매대
-    ctx.fillStyle = '#ffab91'; ctx.beginPath(); ctx.ellipse(camX - 175, camY - 165, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#d84315'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🎵 버스킹', camX - 175, camY - 162);
+    // 버스킹 무대, 비밀 우체통, 화분, 물고기 판매대
+    ctx.fillStyle = '#ffab91'; ctx.beginPath(); ctx.ellipse(camX - 175, camY - 172, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d84315'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🎵 버스킹', camX - 175, camY - 169);
 
     ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.roundRect(camX - 226, camY + 30, 22, 16, 4); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('💌편지', camX - 215, camY + 25);
 
     ctx.fillStyle = '#ffca28'; ctx.beginPath(); ctx.ellipse(camX, camY - 20, 38, 22, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#333'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('물고기 판매', camX, camY - 16);
-  }
 
+    drawPottedPlant(camX - 275, camY - 180);
+    drawPottedPlant(camX + 275, camY - 180);
+  }
   else if (currentScene === 'hospital') {
-    // 전체 병원 실내 바닥 & 외벽
-    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX - 310, camY - 220, 620, 485, 22); ctx.fill();
-    ctx.fillStyle = '#fff9f5'; ctx.beginPath(); ctx.roundRect(camX - 304, camY - 214, 608, 473, 18); ctx.fill();
+    // 아이보리 폴리싱 타일 병원 바닥 & 외벽
+    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX - 314, camY - 224, 628, 492, 22); ctx.fill();
+    ctx.fillStyle = '#fff9f5'; ctx.beginPath(); ctx.roundRect(camX - 306, camY - 216, 612, 476, 18); ctx.fill();
     ctx.strokeStyle = '#ef5350'; ctx.lineWidth = 5; ctx.stroke();
 
-    // 좌측 상단: 제1 정밀 진찰실 (약병 선반 · 청진기 · 스테인리스 진료대)
-    drawRoomBox(camX - 180, camY - 115, 210, 155, '#e3f2fd', '#1e88e5', '🩺 제1 정밀 진찰실');
-    ctx.fillStyle = '#90caf9'; ctx.fillRect(camX - 235, camY - 135, 85, 36);
-    ctx.fillStyle = '#1565c0'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('💊 약병선반 · 진료대', camX - 180, camY - 75);
+    // 폴리싱 타일 은은한 격자
+    ctx.strokeStyle = 'rgba(0,0,0,0.05)'; ctx.lineWidth = 1;
+    for (let hx = -260; hx <= 260; hx += 50) {
+      ctx.beginPath(); ctx.moveTo(camX + hx, camY - 210); ctx.lineTo(camX + hx, camY + 250); ctx.stroke();
+    }
 
-    // 중앙 상단: X-ray 방사선 · 외과 수술실
-    drawRoomBox(camX + 10, camY - 115, 155, 155, '#e0f2f1', '#00897b', '🔬 X-ray · 수술실');
-    ctx.fillStyle = '#004d40'; ctx.fillRect(camX - 25, camY - 150, 70, 34);
-    ctx.fillStyle = '#80cbc4'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🦴 X-RAY', camX + 10, camY - 129);
+    // 1. 좌측 상단: 제1 정밀 진찰실 (약병 선반 + 링거 스탠드 + 스테인리스 진료대)
+    drawPhotoRoom(camX - 180, camY - 115, 210, 155, '#e3f2fd', '#bbdefb', '#1e88e5', '🩺 제1 정밀 진찰실');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(camX - 265, camY - 165, 55, 45);
+    ctx.fillStyle = '#ffb74d'; ctx.fillRect(camX - 258, camY - 155, 12, 12);
+    ctx.fillStyle = '#4fc3f7'; ctx.fillRect(camX - 240, camY - 155, 12, 12);
+    ctx.fillStyle = '#90caf9'; ctx.beginPath(); ctx.roundRect(camX - 195, camY - 125, 85, 36, 8); ctx.fill();
+    ctx.fillStyle = '#0d47a1'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('진료대 · 약장', camX - 152, camY - 104);
 
-    // 좌측 하단: 분홍 십자가 병원 정문 + 라운드 접수 데스크 + 보호자/환자 대기열 소파 (사진 1)
-    drawRoomBox(camX - 180, camY + 115, 210, 210, '#fff3e0', '#ff7043', '🏥 원장실 · 접수 리셉션');
-    ctx.fillStyle = '#ff8a80'; ctx.beginPath(); ctx.roundRect(camX - 245, camY + 55, 110, 36, 14); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('✚ 접수 데스크', camX - 190, camY + 77);
-    ctx.fillStyle = '#ffcc80'; ctx.beginPath(); ctx.roundRect(camX - 250, camY + 165, 140, 28, 8); ctx.fill();
-    ctx.fillStyle = '#5d4037'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🐰🐱🦌 환자 대기 소파', camX - 180, camY + 183);
+    // 2. 중앙 상단: X-ray 방사선실 & 외과 수술실 (뼈 X-ray 필름 스크린 + 수술대)
+    drawPhotoRoom(camX + 10, camY - 115, 155, 155, '#e0f2f1', '#b2dfdb', '#00897b', '🔬 X-ray · 수술실');
+    ctx.fillStyle = '#004d40'; ctx.beginPath(); ctx.roundRect(camX - 30, camY - 162, 80, 42, 6); ctx.fill();
+    ctx.fillStyle = '#80cbc4'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🦴 X-RAY', camX + 10, camY - 137);
+    ctx.fillStyle = '#4db6ac'; ctx.beginPath(); ctx.roundRect(camX - 25, camY - 105, 70, 28, 8); ctx.fill();
 
-    // 우측: 1~6번 개별 칸막이 VIP 입원실 병동 & 링거 스탠드
-    drawRoomBox(camX + 195, camY + 15, 185, 415, '#ede7f6', '#5e35b1', '🛏️ 1~6번 VIP 입원 병동');
+    // 3. 좌측 하단: 분홍 십자가 병원 자동문 + 라운드 접수 데스크 + 대기 소파(동물 환자)
+    drawPhotoRoom(camX - 180, camY + 115, 210, 210, '#fff3e0', '#ffe0b2', '#ff7043', '🏥 원장실 · 접수 리셉션');
+    ctx.fillStyle = '#ff8a80'; ctx.beginPath(); ctx.roundRect(camX - 245, camY + 50, 120, 38, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('✚ 접수 · 원장실', camX - 185, camY + 73);
+    // 대기 소파 & 아픈 동물 환자 3마리
+    ctx.fillStyle = '#ffab91'; ctx.beginPath(); ctx.roundRect(camX - 255, camY + 155, 150, 34, 10); ctx.fill();
+    ctx.font = '14px sans-serif'; ctx.fillText('🐰🤒  🐱🤕  🦌🤒', camX - 180, camY + 177);
+    // 분홍 십자가 병원 정문
+    ctx.fillStyle = '#f06292'; ctx.beginPath(); ctx.roundRect(camX - 220, camY + 215, 80, 34, 10); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✚ 입구', camX - 180, camY + 236);
+
+    // 4. 우측: 1~6번 개별 칸막이 VIP 입원실 병동 & 수액 링거
+    drawPhotoRoom(camX + 195, camY + 15, 190, 415, '#ede7f6', '#d1c4e9', '#5e35b1', '🛏️ 1~6번 VIP 입원 병동');
+    const wardPets = ['🐘💤', '🐶❤️', '🛏️빈방', '🐸💊', '🦒✨', '🐱💤'];
     for (let b = 0; b < 6; b++) {
       const col = b % 2, row = Math.floor(b / 2);
-      const bx = camX + 148 + col * 92, by = camY - 110 + row * 115;
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx - 36, by - 35, 72, 85, 10); ctx.fill();
-      ctx.strokeStyle = '#9575cd'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = '#81d4fa'; ctx.fillRect(bx - 26, by - 12, 52, 42);
-      ctx.fillStyle = '#4527a0'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('입원실 ' + (b + 1), bx, by - 20);
+      const bx = camX + 148 + col * 94, by = camY - 110 + row * 115;
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx - 38, by - 36, 76, 88, 10); ctx.fill();
+      ctx.strokeStyle = '#9575cd'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#81d4fa'; ctx.beginPath(); ctx.roundRect(bx - 28, by - 10, 56, 44, 6); ctx.fill();
+      ctx.fillStyle = '#4527a0'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('입원실 ' + (b + 1), bx, by - 21);
+      ctx.font = '13px sans-serif'; ctx.fillText(wardPets[b], bx, by + 17);
     }
-  }
 
+    drawPottedPlant(camX - 270, camY + 195);
+    drawPottedPlant(camX - 90, camY + 195);
+  }
   else if (currentScene === 'training') {
-    // 잔디 & 우드 데크 훈련 파크 전체 바닥
-    ctx.fillStyle = '#558b2f'; ctx.beginPath(); ctx.roundRect(camX - 310, camY - 220, 620, 485, 22); ctx.fill();
-    ctx.fillStyle = '#8bc34a'; ctx.beginPath(); ctx.roundRect(camX - 304, camY - 214, 608, 473, 18); ctx.fill();
+    // 야외 잔디 & 원목 산책 데크
+    ctx.fillStyle = '#558b2f'; ctx.beginPath(); ctx.roundRect(camX - 314, camY - 224, 628, 492, 22); ctx.fill();
+    ctx.fillStyle = '#8bc34a'; ctx.beginPath(); ctx.roundRect(camX - 306, camY - 216, 612, 476, 18); ctx.fill();
     ctx.strokeStyle = '#33691e'; ctx.lineWidth = 5; ctx.stroke();
 
-    // 상단: 우드 계단 & 나무 경사로(도그워크)가 연결된 대형 애견 수영장 (사진 2 구현)
-    ctx.fillStyle = '#ef5350'; ctx.beginPath(); ctx.roundRect(camX - 245, camY - 185, 490, 145, 26); ctx.fill();
-    ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.roundRect(camX - 237, camY - 177, 474, 129, 22); ctx.fill();
-    ctx.fillStyle = '#29b6f6'; ctx.beginPath(); ctx.roundRect(camX - 227, camY - 167, 454, 109, 18); ctx.fill();
-    // 물결 반사광
+    // 1. 상단: 우드 계단 & 나무 경사로(도그워크)가 연결된 대형 야외 애견 수영장 (사진 2 구현)
+    ctx.fillStyle = '#ef5350'; ctx.beginPath(); ctx.roundRect(camX - 250, camY - 188, 500, 152, 28); ctx.fill();
+    ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.roundRect(camX - 241, camY - 179, 482, 134, 24); ctx.fill();
+    const poolGrad = ctx.createLinearGradient(0, camY - 170, 0, camY - 50);
+    poolGrad.addColorStop(0, '#039be5'); poolGrad.addColorStop(1, '#4fc3f7');
+    ctx.fillStyle = poolGrad; ctx.beginPath(); ctx.roundRect(camX - 231, camY - 169, 462, 114, 20); ctx.fill();
+
+    // 수영장 물결 반사광 & 헤엄치는 강아지
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
-    ctx.fillRect(camX - 180, camY - 140, 120, 6);
-    ctx.fillRect(camX + 40, camY - 105, 140, 6);
-    // 우드 데크 계단 & 수중 경사로(도그워크)
-    ctx.fillStyle = '#6d4c41'; ctx.fillRect(camX - 265, camY - 135, 75, 42);
-    ctx.fillStyle = '#8d6e63'; ctx.fillRect(camX - 265, camY - 140, 75, 42);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('🏊 대형 애견 워터파크 풀 & 우드 도그워크 경사로', camX + 35, camY - 110);
+    ctx.fillRect(camX - 160, camY - 142, 120, 6);
+    ctx.fillRect(camX + 40, camY - 95, 140, 6);
+    ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🐕💦', camX - 40 + Math.sin(time * 0.004) * 35, camY - 115);
 
-    // 좌측 하단: 전문 어질리티 장애물 훈련존 (A-프레임·터널·시소·슬라럼)
-    drawRoomBox(camX - 150, camY + 95, 260, 220, '#fff3e0', '#fb8c00', '🎪 어질리티 장애물 훈련장');
-    ctx.fillStyle = '#ff7043'; ctx.beginPath(); ctx.roundRect(camX - 230, camY + 45, 70, 28, 14); ctx.fill();
-    ctx.fillStyle = '#26c6da'; ctx.fillRect(camX - 130, camY + 52, 75, 14);
+    // 좌측 우드 계단 & 수중 도그워크 경사로
+    ctx.fillStyle = '#5d4037'; ctx.fillRect(camX - 275, camY - 140, 88, 48);
+    ctx.fillStyle = '#8d6e63'; ctx.fillRect(camX - 275, camY - 146, 88, 48);
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2;
+    for (let s = 0; s < 4; s++) ctx.strokeRect(camX - 275 + s * 22, camY - 146, 22, 48);
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('🏊 대형 애견 워터파크 수영장 & 도그워크', camX + 45, camY - 150);
+
+    // 2. 좌측 하단: 전문 어질리티 장애물 훈련장 (A-프레임·터널·시소·슬라럼)
+    drawPhotoRoom(camX - 150, camY + 95, 265, 220, '#fff3e0', '#ffe0b2', '#fb8c00', '🎪 어질리티 장애물 훈련장');
+    ctx.fillStyle = '#ff7043'; ctx.beginPath(); ctx.roundRect(camX - 235, camY + 42, 74, 30, 15); ctx.fill();
+    ctx.fillStyle = '#26c6da'; ctx.fillRect(camX - 135, camY + 50, 80, 14);
     ctx.fillStyle = '#e65100'; ctx.font = 'bold 10px sans-serif';
-    ctx.fillText('터널 · A-프레임 · 시소 · 클리커 완비', camX - 150, camY + 145);
+    ctx.fillText('터널 · A-프레임 · 시소 · 슬라럼 폴', camX - 150, camY + 145
+);
 
-    // 우측 하단: 챔피언십 운동회 레이싱 스타디움
-    drawRoomBox(camX + 150, camY + 95, 260, 220, '#fffde7', '#f9a825', '🏆 운동회 레이싱 스타디움');
-    ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.roundRect(camX + 95, camY + 50, 110, 42, 10); ctx.fill();
+    // 3. 우측 하단: 챔피언십 운동회 스타디움 & 우승 시상대
+    drawPhotoRoom(camX + 150, camY + 95, 265, 220, '#fffde7', '#fff9c4', '#f9a825', '🏆 운동회 레이싱 스타디움');
+    ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.roundRect(camX + 90, camY + 45, 120, 44, 10); ctx.fill();
     ctx.fillStyle = '#e65100'; ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('🥇 1~3위 우승 시상대', camX + 150, camY + 75);
+    ctx.fillText('🥇 1~3위 우승 시상대', camX + 150, camY + 71);
     ctx.fillText('가까이 가서 [대회 출전] 터치!', camX + 150, camY + 145);
   }
-
   else if (currentScene === 'hotel') {
-    // 광택 나는 대리석 호텔 홀 전체 바닥 (사진 3·4)
-    ctx.fillStyle = '#b0bec5'; ctx.beginPath(); ctx.roundRect(camX - 310, camY - 220, 620, 485, 22); ctx.fill();
-    ctx.fillStyle = '#f5f5f5'; ctx.beginPath(); ctx.roundRect(camX - 304, camY - 214, 608, 473, 18); ctx.fill();
+    // 광택 나는 대리석 호텔 홀 전체 바닥 & 천장 스포트라이트 반사
+    ctx.fillStyle = '#b0bec5'; ctx.beginPath(); ctx.roundRect(camX - 314, camY - 224, 628, 492, 22); ctx.fill();
+    const marbleGrad = ctx.createLinearGradient(camX - 300, camY - 210, camX + 300, camY + 250);
+    marbleGrad.addColorStop(0, '#ffffff'); marbleGrad.addColorStop(0.5, '#eceff1'); marbleGrad.addColorStop(1, '#cfd8dc');
+    ctx.fillStyle = marbleGrad; ctx.beginPath(); ctx.roundRect(camX - 306, camY - 216, 612, 476, 18); ctx.fill();
     ctx.strokeStyle = '#5e35b1'; ctx.lineWidth = 5; ctx.stroke();
 
+    // 천장 트랙 조명 하이라이트
+    ctx.fillStyle = 'rgba(255, 249, 196, 0.45)';
+    for (let lx = -220; lx <= 220; lx += 88) {
+      ctx.beginPath(); ctx.ellipse(camX + lx, camY - 198, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
     // 좌측 80% 구역: 1층·2층 복층 구조의 집 모양 강아지 스위트룸 + 중앙 펜스 실내 놀이터
-    drawRoomBox(camX - 75, camY + 15, 420, 415, '#ede7f6', '#512da8', '🏨 로열 복층 애견 호텔 (VIP 스위트룸 80% 구역)');
-    // 2층 복층 발코니 & 집 모양 스위트룸 6칸
-    ctx.fillStyle = '#37474f'; ctx.fillRect(camX - 265, camY - 155, 380, 8);
+    drawPhotoRoom(camX - 75, camY + 15, 420, 415, '#ede7f6', '#e1bee7', '#512da8', '🏨 로열 복층 애견 호텔 (VIP 스위트룸 80% 구역)');
+    ctx.fillStyle = '#263238'; ctx.fillRect(camX - 268, camY - 148, 386, 7);
     for (let r = 0; r < 6; r++) {
-      const rx = camX - 245 + r * 62;
-      // 2층 스위트룸
-      ctx.fillStyle = '#ffe082'; ctx.beginPath(); ctx.roundRect(rx, camY - 195, 52, 38, 6); ctx.fill();
+      const rx = camX - 252 + r * 63;
+      ctx.fillStyle = '#ffe082';
+      ctx.beginPath(); ctx.moveTo(rx, camY - 175); ctx.lineTo(rx + 26, camY - 194); ctx.lineTo(rx + 52, camY - 175); ctx.lineTo(rx + 52, camY - 152); ctx.lineTo(rx, camY - 152); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#263238'; ctx.lineWidth = 2; ctx.stroke();
-      // 1층 스위트룸
-      ctx.fillStyle = '#fff8e1'; ctx.beginPath(); ctx.roundRect(rx, camY - 140, 52, 42, 6); ctx.fill();
+      ctx.fillStyle = '#fff8e1';
+      ctx.beginPath(); ctx.moveTo(rx, camY - 118); ctx.lineTo(rx + 26, camY - 137); ctx.lineTo(rx + 52, camY - 118); ctx.lineTo(rx + 52, camY - 92); ctx.lineTo(rx, camY - 92); ctx.closePath(); ctx.fill();
       ctx.stroke();
     }
-    // 중앙 펜스 실내 어질리티 잔디 존 (사진 3)
-    ctx.fillStyle = '#aed581'; ctx.beginPath(); ctx.roundRect(camX - 185, camY - 40, 220, 120, 14); ctx.fill();
-    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#aed581'; ctx.beginPath(); ctx.roundRect(camX - 190, camY - 35, 230, 125, 14); ctx.fill();
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 3.5; ctx.stroke();
     ctx.fillStyle = '#33691e'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('🌿 실내 펜스 어질리티 & 휴식 라운지', camX - 75, camY + 25);
+    ctx.fillText('🌿 실내 펜스 어질리티 & 휴식 라운지', camX - 75, camY + 30);
 
     // 우측 20% 구역: 럭셔리 애견 스파 & 트리밍 미용실
-    drawRoomBox(camX + 220, camY + 15, 145, 415, '#fce4ec', '#d81b60', '✂️ 펫 미용실 (20%)');
-    ctx.fillStyle = '#80deea'; ctx.beginPath(); ctx.roundRect(camX + 175, camY - 110, 90, 48, 12); ctx.fill();
-    ctx.fillStyle = '#006064'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🛁 버블 스파욕조', camX + 220, camY - 82);
-    ctx.fillStyle = '#f8bbd0'; ctx.beginPath(); ctx.roundRect(camX + 175, camY + 10, 90, 48, 12); ctx.fill();
-    ctx.fillStyle = '#880e4f'; ctx.fillText('💇 트리밍 미용대', camX + 220, camY + 38);
-  }
+    drawPhotoRoom(camX + 220, camY + 15, 145, 415, '#fce4ec', '#f8bbd0', '#d81b60', '✂️ 펫 미용실 (20%)');
+    ctx.fillStyle = '#80deea'; ctx.beginPath(); ctx.roundRect(camX + 175, camY - 110, 90, 52, 12); ctx.fill();
+    ctx.fillStyle = '#006064'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🛁 버블 스파욕조', camX + 220, camY - 80);
+    ctx.fillStyle = '#f48fb1'; ctx.beginPath(); ctx.roundRect(camX + 175, camY + 10, 90, 52, 12); ctx.fill();
+    ctx.fillStyle = '#880e4f'; ctx.fillText('💇 트리밍 미용대', camX + 220, camY + 40);
 
+    drawPottedPlant(camX - 255, camY + 185);
+    drawPottedPlant(camX + 105, camY + 185);
+  }
   else if (currentScene === 'onsen') {
-    // 웅장한 알프스 만년설 산맥 배경
     drawPhotoMountain(camX - 180, camY - 160, 180, 210);
     drawPhotoMountain(camX + 30, camY - 180, 230, 260);
     drawPhotoMountain(camX + 220, camY - 150, 170, 195);
 
-    // 설산 온천 단지 바닥
-    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX - 310, camY - 210, 620, 475, 22); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(camX - 304, camY - 204, 608, 463, 18); ctx.fill();
+    ctx.fillStyle = '#cfd8dc'; ctx.beginPath(); ctx.roundRect(camX - 314, camY - 214, 628, 482, 22); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(camX - 306, camY - 206, 612, 466, 18); ctx.fill();
 
-    // 상단: 실내 거울·샤워기·샴푸통 세신 구역 (사진 5 상단 구현)
-    drawRoomBox(camX - 55, camY - 140, 420, 95, '#e0f7fa', '#00838f', '🚿 실내 거울 · 샤워 세신 구역');
+    // 상단: 실내 거울·샤워기·샴푸통 세신 구역
+    drawPhotoRoom(camX - 55, camY - 140, 420, 98, '#e0f7fa', '#b2ebf2', '#00838f', '🚿 실내 거울 · 샤워 세신 구역');
     for (let m = 0; m < 4; m++) {
       const mx = camX - 205 + m * 95;
-      ctx.fillStyle = '#b2ebf2'; ctx.fillRect(mx - 22, camY - 162, 44, 34);
-      ctx.strokeStyle = '#006064'; ctx.lineWidth = 2; ctx.strokeRect(mx - 22, camY - 162, 44, 34);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(mx - 22, camY - 164, 44, 34);
+      ctx.strokeStyle = '#006064'; ctx.lineWidth = 2; ctx.strokeRect(mx - 22, camY - 164, 44, 34);
+      ctx.fillStyle = '#ff7043'; ctx.fillRect(mx - 14, camY - 126, 7, 10);
+      ctx.fillStyle = '#29b6f6'; ctx.fillRect(mx + 6, camY - 126, 7, 10);
     }
 
     // 우측 상단: 빙하 얼음낚시 홀
@@ -1900,14 +2025,13 @@ function loop(time) {
     ctx.fillStyle = '#01579b'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('❄️ 빙어 낚시', camX + 220, camY - 133);
 
-    // 하단 휴게실 & 사우나 입구 표지판 (사진 5 하단 구현)
-    ctx.fillStyle = '#ffe0b2'; ctx.beginPath(); ctx.roundRect(camX - 260, camY + 175, 95, 32, 8); ctx.fill();
-    ctx.fillStyle = '#5d4037'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🍵 온천 휴게실', camX - 212, camY + 195);
-    ctx.fillStyle = '#ffccbc'; ctx.beginPath(); ctx.roundRect(camX + 165, camY + 175, 95, 32, 8); ctx.fill();
-    ctx.fillStyle = '#bf360c'; ctx.fillText('🔥 편백 사우나', camX + 212, camY + 195);
+    // 하단 휴게실 & 사우나 입구 표지판
+    ctx.fillStyle = '#ffe0b2'; ctx.beginPath(); ctx.roundRect(camX - 260, camY + 175, 95, 34, 8); ctx.fill();
+    ctx.fillStyle = '#5d4037'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🍵 온천 휴게실', camX - 212, camY + 196);
+    ctx.fillStyle = '#ffccbc'; ctx.beginPath(); ctx.roundRect(camX + 165, camY + 175, 95, 34, 8); ctx.fill();
+    ctx.fillStyle = '#bf360c'; ctx.fillText('🔥 편백 사우나', camX + 212, camY + 196);
   }
   else if (currentScene === 'fishing') {
-    // 블루 오션 원양 낚시터 전용 맵
     const seaGrad = ctx.createLinearGradient(0, camY - 120, 0, H);
     seaGrad.addColorStop(0, '#01579b');
     seaGrad.addColorStop(0.5, '#0288d1');
@@ -1921,7 +2045,6 @@ function loop(time) {
       ctx.beginPath(); ctx.roundRect(camX + wx + waveOff, camY + 80, 60, 6, 3); ctx.fill();
     }
 
-    // 해변 백사장 & 원목 요트 선착장 부두
     ctx.fillStyle = '#ffe082'; ctx.beginPath(); ctx.roundRect(camX - 310, camY - 220, 620, 140, 24); ctx.fill();
     ctx.fillStyle = '#7cb342'; ctx.beginPath(); ctx.roundRect(camX - 300, camY - 214, 600, 105, 20); ctx.fill();
     ctx.fillStyle = '#4e342e'; ctx.fillRect(camX - 55, camY - 90, 110, 310);
@@ -1929,7 +2052,6 @@ function loop(time) {
     ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('🎣 블루 오션 원양 낚시 부두 (아래로 걸어가 낚시)', camX, camY - 145);
   }
-
   FORAGE_ITEMS.forEach(item => {
     if (item.scene !== currentScene || !item.active) return;
     const fx = camX + item.x, fy = camY + item.y;
@@ -1956,11 +2078,9 @@ function loop(time) {
       ctx.fillStyle = '#fff8e1';
       ctx.beginPath(); ctx.ellipse(px, py - 2, 24, 12, 0, 0, Math.PI * 2); ctx.fill();
     } else if (p.type.startsWith('spa_')) {
-      // 3색 다온도 온천탕 + 탕 안에서 온천욕을 즐기는 동물 손님들 (사진 5 구현)
       const waterCol = p.type === 'spa_mild' ? '#26c6da' : (p.type === 'spa_yuzu' ? '#ffca28' : '#ff7043');
       ctx.fillStyle = '#78909c'; ctx.beginPath(); ctx.ellipse(px, py, 82, 54, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = waterCol; ctx.beginPath(); ctx.ellipse(px, py - 2, 72, 44, 0, 0, Math.PI * 2); ctx.fill();
-      // 탕 속 힐링 동물 친구 2마리
       ctx.font = '18px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('🐰♨️', px - 24, py + 4 + Math.sin(time * 0.005) * 2);
       ctx.fillText('🐶♨️', px + 24, py + 4 + Math.cos(time * 0.005) * 2);
@@ -1975,7 +2095,6 @@ function loop(time) {
       ctx.beginPath(); ctx.moveTo(px - 36, py - 38); ctx.lineTo(px, py - 62); ctx.lineTo(px + 36, py - 38); ctx.fill();
     }
   });
-
   if (currentScene === 'cafe') {
     if (staffCounts.barista > 0) drawStaff(camX + 95, camY - 105, '#f4c465', '바리스타(' + staffCounts.barista + '명)');
     if (staffCounts.baker > 0) drawStaff(camX - 95, camY - 105, '#ff8a65', '파티시에(' + staffCounts.baker + '명)');
@@ -2001,7 +2120,6 @@ function loop(time) {
 
   drawRealisticDog(camX + dog.x, camY + dog.y, dog.z, ALL_DOGS.at(dogIdx), time, dog.dir, ACCS.at(accIdx).id, isBathing);
   drawRealisticChar(camX + player.x, camY + player.y, player.z, player.walk, player.dir, OUTFITS.at(outfitIdx).color, isBathing);
-
   if (isBathing && activeSpa) {
     const px = camX + activeSpa.x, py = camY + activeSpa.y;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
@@ -2041,7 +2159,6 @@ function loop(time) {
     });
   }
   ctx.fillStyle = w.tint; ctx.fillRect(0, 0, W, H);
-
   for (let i = fireworks.length - 1; i >= 0; i--) {
     const fw = fireworks.at(i);
     fw.x += fw.vx; fw.y += fw.vy; fw.vy += 0.03; fw.life -= 0.015;

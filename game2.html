@@ -1,615 +1,503 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>세포 왕국 디펜스</title>
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: 100dvh;
-      background-color: #0f1322; color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow: hidden;
-    }
-    ::-webkit-scrollbar { display: none; }
-    .panel { background: #192038; border: 1px solid #2a365c; border-radius: 10px; }
-    .btn:active { transform: scale(0.96); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>세포 왕국 디펜스</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;background:#0b0f19;color:#fff;font-family:sans-serif;overflow:hidden}
+body{max-width:448px;margin:0 auto;background:#111629;display:flex;flex-direction:column;position:relative}
+button{border:none;color:#fff;font-family:inherit;cursor:pointer;border-radius:8px;font-weight:700}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45}
+.hide{display:none!important}
+.panel{background:#192038;border:1px solid #2a365c;border-radius:10px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.col{display:flex;flex-direction:column}
+.f1{flex:1;min-height:0}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#toast{position:fixed;top:48px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid #fbbf24;color:#fcd34d;font-size:12px;font-weight:700;padding:8px 14px;border-radius:99px;z-index:99;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+</style>
 </head>
-<body class="flex flex-col justify-between max-w-md mx-auto relative bg-[#111629] h-[100dvh] overflow-hidden">
-
-  <div id="toast" class="hidden fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-amber-400 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-full shadow-xl whitespace-nowrap"></div>
-
-  <!-- 1. 로비 화면 시작 -->
-  <div id="lobby-screen" class="flex flex-col h-full w-full justify-between p-2.5">
-    <div class="flex items-center justify-between gap-1 shrink-0">
-      <div class="flex items-center gap-1 text-xs font-bold">
-        <div class="panel px-2 py-1">💎 <span id="ui-dia">290</span></div>
-        <div class="panel px-2 py-1">📜 <span id="ui-scroll">45</span></div>
-        <div class="panel px-2 py-1">🪙 <span id="ui-gold">2.6K</span></div>
-      </div>
-      <button onclick="openDaily()" class="btn bg-amber-500 text-slate-950 font-extrabold text-xs px-2.5 py-1.5 rounded-lg">
-        📅 일일보상
-      </button>
+<body>
+<div id="toast" class="hide"></div>
+<div id="lobby" class="col f1" style="padding:10px;justify-content:space-between">
+  <div class="row" style="gap:6px">
+    <div style="display:flex;gap:6px;font-size:12px;font-weight:700">
+      <div class="panel" style="padding:5px 8px">💎 <span id="u-dia">290</span></div>
+      <div class="panel" style="padding:5px 8px">📜 <span id="u-scr">45</span></div>
+      <div class="panel" style="padding:5px 8px">🪙 <span id="u-gld">2.6K</span></div>
     </div>
-    <!-- 중앙 탭 영역 -->
-    <div class="flex-1 my-2 overflow-y-auto flex flex-col justify-center">
-      <div id="tab-battle" class="flex flex-col items-center justify-between h-full py-1">
-        <span id="ch-badge" class="px-3 py-1 rounded-full bg-[#1c2541] border border-cyan-500/40 text-cyan-300 text-xs font-bold">
-          CHAPTER 1 · 고요한 왕국 숲
-        </span>
-
-        <div class="flex items-center justify-center gap-4 my-1">
-          <button onclick="changeCh(-1)" class="btn w-9 h-9 rounded-full bg-[#1e2746] border border-slate-600 text-sm">◀</button>
-          <div class="w-32 h-32 rounded-2xl bg-gradient-to-b from-[#1e294b] to-[#131a31] border-2 border-indigo-500/60 flex flex-col items-center justify-center relative shadow-lg">
-            <div id="ch-icon" class="text-5xl mb-1.5">🧬</div>
-            <div class="text-xs font-bold text-indigo-300">최고 <span id="ch-best">1</span>W</div>
-            <div id="ch-lock" class="hidden absolute inset-0 bg-slate-950/85 rounded-2xl flex items-center justify-center text-[11px] text-amber-400 font-bold text-center p-2">
-              🔒 이전 챕터<br>10W 달성 시 해금
-            </div>
-          </div>
-          <button onclick="changeCh(1)" class="btn w-9 h-9 rounded-full bg-[#1e2746] border border-slate-600 text-sm">▶</button>
+    <button onclick="openDaily()" style="background:#f59e0b;color:#020617;padding:6px 10px;font-size:12px">📅 일일보상</button>
+  </div>
+  <div class="col f1" style="margin:8px 0;overflow-y:auto;justify-content:center">
+    <div id="t-battle" class="col f1" style="align-items:center;justify-content:space-between;padding:4px 0">
+      <div id="ch-name" style="background:#1c2541;border:1px solid #06b6d4;color:#67e8f9;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:700">CHAPTER 1 · 고요한 왕국 숲</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button onclick="chgCh(-1)" style="width:36px;height:36px;border-radius:50%;background:#1e2746;border:1px solid #475569">◀</button>
+        <div style="width:136px;height:136px;border-radius:16px;background:linear-gradient(#1e294b,#131a31);border:2px solid #6366f1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+          <div id="ch-ico" style="font-size:48px;margin-bottom:6px">🧬</div>
+          <div style="font-size:12px;font-weight:700;color:#a5b4fc">최고 <span id="ch-best">1</span>W</div>
+          <div id="ch-lock" class="hide" style="position:absolute;inset:0;background:rgba(2,6,23,.88);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#fbbf24;font-weight:700;padding:8px">🔒 이전 챕터<br>10W 달성 시 해금</div>
         </div>
-
-        <div class="w-full space-y-2">
-          <div class="panel p-2.5 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-slate-300">⏱️ 세포 순찰 방치 보상</div>
-              <div class="text-xs text-slate-400 mt-1 flex gap-2">
-                <span>누적:</span>
-                <span>💎 <b id="idle-dia" class="text-white">0</b></span>
-                <span>📜 <b id="idle-scroll" class="text-white">0</b></span>
-                <span>🪙 <b id="idle-gold" class="text-white">0</b></span>
-              </div>
-            </div>
-            <button onclick="claimIdle()" class="btn bg-emerald-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-lg">수령</button>
-          </div>
-          <button id="btn-start" onclick="startGame()" class="btn w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-base shadow-lg">
-            ⚔️ 전투 시작 (출격)
-          </button>
-        </div>
+        <button onclick="chgCh(1)" style="width:36px;height:36px;border-radius:50%;background:#1e2746;border:1px solid #475569">▶</button>
       </div>
-      <!-- 유물뽑기 탭 -->
-      <div id="tab-shop" class="hidden flex-col h-full justify-between space-y-2">
-        <div class="panel p-3 text-center">
-          <div class="text-sm font-extrabold text-amber-400">🔮 세포 유물 소환</div>
-          <div class="text-xs text-slate-400 mt-1">영구 능력치 유물을 획득하세요!</div>
-          <div class="grid grid-cols-2 gap-2 mt-2.5">
-            <button onclick="drawRelic('dia')" class="btn bg-indigo-600 py-2 rounded-lg font-bold text-xs">1회 소환 (💎 50)</button>
-            <button onclick="drawRelic('scroll')" class="btn bg-teal-600 py-2 rounded-lg font-bold text-xs">주문서 소환 (📜 10)</button>
+      <div class="col" style="width:100%;gap:8px">
+        <div class="panel row" style="padding:10px">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#cbd5e1">⏱️ 세포 순찰 방치 보상</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:4px">누적: 💎 <b id="i-dia" style="color:#fff">0</b> | 📜 <b id="i-scr" style="color:#fff">0</b> | 🪙 <b id="i-gld" style="color:#fff">0</b></div>
           </div>
+          <button onclick="claimIdle()" style="background:#10b981;color:#020617;padding:8px 14px;font-size:12px">수령</button>
         </div>
-        <div class="panel p-2.5 flex-1 overflow-y-auto">
-          <div class="text-xs font-bold text-slate-300 mb-1.5">보유 유물 목록</div>
-          <div id="relic-list" class="space-y-1.5 text-xs"></div>
-        </div>
-      </div>
-
-      <!-- 세포연구 탭 -->
-      <div id="tab-upgrade" class="hidden flex-col h-full space-y-2 overflow-y-auto">
-        <div class="text-xs font-bold text-cyan-300 px-1">🧬 세포 영구 연구 (골드 강화)</div>
-        <div id="upgrade-list" class="space-y-2 flex-1 overflow-y-auto"></div>
+        <button id="btn-go" onclick="startGame()" style="width:100%;padding:13px;border-radius:12px;background:linear-gradient(90deg,#f59e0b,#f97316);color:#020617;font-size:16px;font-weight:900">⚔️ 전투 시작 (출격)</button>
       </div>
     </div>
-
-    <!-- 로비 하단 내비게이션 -->
-    <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-slate-800 shrink-0">
-      <button onclick="switchTab('shop')" id="nav-shop" class="btn py-1.5 rounded-xl bg-[#192038] text-slate-400 font-bold text-xs flex flex-col items-center">
-        <span>🎁</span><span>유물뽑기</span>
-      </button>
-      <button onclick="switchTab('battle')" id="nav-battle" class="btn py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs flex flex-col items-center">
-        <span>⚔️</span><span>전투</span>
-      </button>
-      <button onclick="switchTab('upgrade')" id="nav-upgrade" class="btn py-1.5 rounded-xl bg-[#192038] text-slate-400 font-bold text-xs flex flex-col items-center">
-        <span>🧪</span><span>세포연구</span>
-      </button>
+    <div id="t-shop" class="col f1 hide" style="gap:8px">
+      <div class="panel" style="padding:12px;text-align:center">
+        <div style="font-size:14px;font-weight:800;color:#fbbf24">🔮 세포 유물 소환</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:4px">영구 능력치 유물을 획득하세요!</div>
+        <div class="g2" style="margin-top:10px">
+          <button onclick="drawRelic('dia')" style="background:#4f46e5;padding:9px;font-size:12px">1회 소환 (💎 50)</button>
+          <button onclick="drawRelic('scr')" style="background:#0d9488;padding:9px;font-size:12px">주문서 소환 (📜 10)</button>
+        </div>
+      </div>
+      <div class="panel f1" style="padding:10px;overflow-y:auto">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px">보유 유물 목록</div>
+        <div id="relic-box" class="col" style="gap:6px;font-size:12px"></div>
+      </div>
+    </div>
+    <div id="t-up" class="col f1 hide" style="gap:8px;overflow-y:auto">
+      <div style="font-size:12px;font-weight:700;color:#67e8f9">🧬 세포 영구 연구 (골드 강화)</div>
+      <div id="up-box" class="col f1" style="gap:8px;overflow-y:auto"></div>
     </div>
   </div>
-  <!-- 2. 인게임 화면 -->
-  <div id="game-screen" class="hidden flex-col h-full w-full justify-between p-1.5 overflow-hidden">
-    <div class="flex items-center justify-between gap-1 shrink-0 text-[11px]">
-      <div class="flex items-center gap-1 font-bold">
-        <div class="panel px-2 py-0.5">💎 <span id="g-dia">290</span></div>
-        <div class="panel px-2 py-0.5">📜 <span id="g-scroll">45</span></div>
-      </div>
-      <div class="flex items-center gap-1 font-bold">
-        <button onclick="returnLobby()" class="btn bg-amber-600 px-2 py-0.5 rounded">🏠 로비</button>
-        <button onclick="inGameGacha()" class="btn bg-purple-600 px-2 py-0.5 rounded">🎰 뽑기(20💎)</button>
-      </div>
+  <div class="g3" style="padding-top:6px;border-top:1px solid #1e293b">
+    <button id="n-shop" onclick="tab('shop')" style="background:#192038;color:#94a3b8;padding:7px;font-size:12px">🎁 유물뽑기</button>
+    <button id="n-battle" onclick="tab('battle')" style="background:#4f46e5;color:#fff;padding:7px;font-size:12px">⚔️ 전투</button>
+    <button id="n-up" onclick="tab('up')" style="background:#192038;color:#94a3b8;padding:7px;font-size:12px">🧪 세포연구</button>
+  </div>
+</div>
+<div id="game" class="col f1 hide" style="padding:6px;justify-content:space-between">
+  <div class="row" style="font-size:11px">
+    <div style="display:flex;gap:4px;font-weight:700">
+      <div class="panel" style="padding:3px 7px">💎 <span id="g-dia">290</span></div>
+      <div class="panel" style="padding:3px 7px">📜 <span id="g-scr">45</span></div>
     </div>
-
-    <div class="flex items-center justify-between bg-[#192038] px-2 py-1 rounded-lg my-1 shrink-0 text-[11px]">
-      <div class="flex items-center gap-2">
-        <span id="g-wave" class="font-extrabold text-cyan-300">1W (최고 1W)</span>
-        <span class="font-bold text-amber-400">🪙 <span id="g-gold">300</span></span>
-      </div>
-      <div class="flex items-center gap-1">
-        <button id="btn-speed" onclick="toggleSpeed()" class="btn bg-blue-600 px-2 py-0.5 rounded font-extrabold">1x</button>
-        <button id="btn-pause" onclick="togglePause()" class="btn bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-extrabold">⏸</button>
-        <button onclick="returnLobby()" class="btn bg-rose-600 px-2 py-0.5 rounded font-bold">포기</button>
-      </div>
-    </div>
-
-    <div id="boss-banner" class="hidden bg-rose-600 text-white text-center text-[11px] font-black py-0.5 rounded animate-pulse shrink-0 mb-1">
-      ⚠️ BOSS 출현! 처치 시 다이아 & 주문서 획득!
-    </div>
-
-    <div class="relative flex-1 w-full rounded-lg overflow-hidden border border-slate-700 bg-[#1a2238] min-h-[120px]">
-      <canvas id="gameCanvas" class="w-full h-full block"></canvas>
-    </div>
-
-    <div class="grid grid-cols-3 gap-1 my-1 shrink-0 text-[10px]">
-      <button onclick="useSkill('meteor')" class="btn panel py-1 font-bold">☄️ 메테오 (50G)</button>
-      <button onclick="useSkill('thunder')" class="btn panel py-1 font-bold">⚡ 천둥폭풍 (50G)</button>
-      <button onclick="useSkill('freeze')" class="btn panel py-1 font-bold">❄️ 절대영도 (40G)</button>
-      <button onclick="useSkill('blackhole')" class="btn panel py-1 font-bold">🕳️ 블랙홀 (80G)</button>
-      <button onclick="useSkill('rage')" class="btn panel py-1 font-bold">🔥 광폭화 (100G)</button>
-      <button onclick="useSkill('goldrush')" class="btn panel py-1 font-bold">💰 황금비 (15💎)</button>
-    </div>
-
-    <div class="flex justify-between items-center text-[10px] text-slate-400 px-1 shrink-0">
-      <span>동일 1~2성×3=승급 | 3성 이상×2=승급</span>
-      <span id="g-combo" class="text-amber-400 font-bold">0 COMBO</span>
-    </div>
-
-    <div id="unit-grid" class="grid grid-cols-8 gap-1 my-1 shrink-0"></div>
-
-    <div class="space-y-1 shrink-0">
-      <div class="grid grid-cols-2 gap-1 text-xs font-extrabold">
-        <button onclick="autoDeploy()" class="btn bg-blue-600 py-1.5 rounded-lg">⚡ 최강 유닛 자동배치</button>
-        <button onclick="sellLowUnits()" class="btn bg-rose-700 py-1.5 rounded-lg">🗑️ 2성 이하 일괄판매</button>
-      </div>
-      <div class="grid grid-cols-3 gap-1 text-xs font-extrabold">
-        <button onclick="summonUnit()" class="btn bg-emerald-500 text-slate-950 py-2 rounded-lg">✨ 소환 (<span id="summon-cost">100</span>G)</button>
-        <button onclick="autoMerge()" class="btn bg-amber-500 text-slate-950 py-2 rounded-lg">⚡ 자동합성</button>
-        <button onclick="sellSelected()" class="btn bg-slate-600 py-2 rounded-lg">🪙 선택판매</button>
-      </div>
+    <div style="display:flex;gap:4px">
+      <button onclick="toLobby()" style="background:#d97706;padding:4px 8px;font-size:11px">🏠 로비</button>
+      <button onclick="gachaIn()" style="background:#9333ea;padding:4px 8px;font-size:11px">🎰 뽑기(20💎)</button>
     </div>
   </div>
-
-  <!-- 일일 출석 모달 -->
-  <div id="daily-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
-    <div class="panel p-5 w-full max-w-xs text-center space-y-4">
-      <div class="text-base font-black text-amber-400">📅 일일 출석 보상</div>
-      <div class="bg-[#111629] py-3 rounded-lg text-sm font-bold flex justify-center gap-3">
-        <span>💎 +50</span><span>|</span><span>📜 +10</span><span>|</span><span>🪙 +2,000G</span>
-      </div>
-      <button id="btn-claim-daily" onclick="claimDaily()" class="btn w-full py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-black text-sm">보상 받기</button>
-      <button onclick="closeDaily()" class="text-xs text-slate-400 underline">닫기</button>
+  <div class="row panel" style="padding:4px 8px;margin:4px 0;font-size:11px">
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="g-wave" style="font-weight:800;color:#67e8f9">1W (최고 1W)</span>
+      <span style="font-weight:700;color:#fbbf24">🪙 <span id="g-gld">300</span></span>
+    </div>
+    <div style="display:flex;gap:4px">
+      <button id="b-spd" onclick="spd()" style="background:#2563eb;padding:3px 7px;font-size:11px">1x</button>
+      <button id="b-pau" onclick="pau()" style="background:#f59e0b;color:#020617;padding:3px 7px;font-size:11px">⏸</button>
+      <button onclick="toLobby()" style="background:#e11d48;padding:3px 7px;font-size:11px">포기</button>
     </div>
   </div>
+  <div id="boss-bar" class="hide" style="background:#e11d48;text-align:center;font-size:11px;font-weight:900;padding:3px;border-radius:6px;margin-bottom:4px">⚠️ BOSS 출현! 처치 시 다이아 & 주문서 획득!</div>
+  <div class="f1" style="width:100%;border-radius:10px;overflow:hidden;border:1px solid #334155;background:#1a2238;min-height:120px">
+    <canvas id="cv" style="width:100%;height:100%;display:block"></canvas>
+  </div>
+  <div class="g3" style="margin:4px 0">
+    <button onclick="skill('met')" class="panel" style="padding:5px;font-size:10px">☄️ 메테오 (50G)</button>
+    <button onclick="skill('thu')" class="panel" style="padding:5px;font-size:10px">⚡ 천둥폭풍 (50G)</button>
+    <button onclick="skill('frz')" class="panel" style="padding:5px;font-size:10px">❄️ 절대영도 (40G)</button>
+    <button onclick="skill('blk')" class="panel" style="padding:5px;font-size:10px">🕳️ 블랙홀 (80G)</button>
+    <button onclick="skill('rag')" class="panel" style="padding:5px;font-size:10px">🔥 광폭화 (100G)</button>
+    <button onclick="skill('gld')" class="panel" style="padding:5px;font-size:10px">💰 황금비 (15💎)</button>
+  </div>
+  <div class="row" style="font-size:10px;color:#94a3b8;padding:0 2px">
+    <span>동일 1~2성×3=승급 | 3성 이상×2=승급</span>
+    <span id="g-cmb" style="color:#fbbf24;font-weight:700">0 COMBO</span>
+  </div>
+  <div id="bench" class="g8" style="margin:4px 0"></div>
+  <div class="col" style="gap:4px">
+    <div class="g2">
+      <button onclick="deploy()" style="background:#2563eb;padding:6px;font-size:11px">⚡ 최강 유닛 자동배치</button>
+      <button onclick="sellLow()" style="background:#be123c;padding:6px;font-size:11px">🗑️ 2성 이하 일괄판매</button>
+    </div>
+    <div class="g3">
+      <button onclick="summon()" style="background:#10b981;color:#020617;padding:8px;font-size:12px;font-weight:900">✨ 소환 (<span id="s-cost">100</span>G)</button>
+      <button onclick="merge()" style="background:#f59e0b;color:#020617;padding:8px;font-size:12px;font-weight:900">⚡ 자동합성</button>
+      <button onclick="sellSel()" style="background:#475569;padding:8px;font-size:12px;font-weight:900">🪙 선택판매</button>
+    </div>
+  </div>
+</div>
+<div id="m-daily" class="modal hide">
+  <div class="panel col" style="padding:20px;width:100%;max-width:300px;text-align:center;gap:14px">
+    <div style="font-size:16px;font-weight:900;color:#fbbf24">📅 일일 출석 보상</div>
+    <div style="background:#111629;padding:12px;border-radius:10px;font-size:13px;font-weight:700">💎 +50 &nbsp;|&nbsp; 📜 +10 &nbsp;|&nbsp; 🪙 +2,000G</div>
+    <button id="b-daily" onclick="claimDaily()" style="background:#10b981;color:#020617;padding:10px;font-size:14px;font-weight:900">보상 받기</button>
+    <button onclick="closeDaily()" style="background:none;color:#94a3b8;font-size:12px;text-decoration:underline">닫기</button>
+  </div>
+</div>
 <script>
-const state = {
-  dia: 290, scroll: 45, gold: 2600, dailyClaimed: false, currentCh: 0,
-  chapters: [
-    { name: "CHAPTER 1 · 고요한 왕국 숲", icon: "🧬", bestWave: 1, unlocked: true, hpMult: 1 },
-    { name: "CHAPTER 2 · 붉은 포자 협곡", icon: "🍄", bestWave: 1, unlocked: false, hpMult: 2.5 },
-    { name: "CHAPTER 3 · 심연의 핵 연구소", icon: "⚛️", bestWave: 1, unlocked: false, hpMult: 6.0 }
+const S = {
+  dia: 290, scr: 45, gld: 2600, daily: false, ch: 0,
+  chs: [
+    { name: "CHAPTER 1 · 고요한 왕국 숲", ico: "🧬", best: 1, unl: true, hp: 1 },
+    { name: "CHAPTER 2 · 붉은 포자 협곡", ico: "🍄", best: 1, unl: false, hp: 2.5 },
+    { name: "CHAPTER 3 · 심연의 핵 연구소", ico: "⚛️", best: 1, unl: false, hp: 6.0 }
   ],
-  idle: { dia: 5, scroll: 2, gold: 150 },
-  upgrades: [
-    { id: 'atk', name: '세포 공격력 증폭', level: 1, baseCost: 200, desc: '모든 유닛 공격력 +15%' },
-    { id: 'startGold', name: '초기 보급품 확대', level: 1, baseCost: 250, desc: '전투 시작 골드 +50G' },
-    { id: 'idleBonus', name: '순찰 효율 극대화', level: 1, baseCost: 300, desc: '방치 보상 획득량 +20%' }
+  idle: { dia: 5, scr: 2, gld: 150 },
+  ups: [
+    { name: "세포 공격력 증폭", lv: 1, cost: 200, desc: "모든 유닛 공격력 +15%" },
+    { name: "초기 보급품 확대", lv: 1, cost: 250, desc: "전투 시작 골드 +50G" },
+    { name: "순찰 효율 극대화", lv: 1, cost: 300, desc: "방치 보상 획득량 +20%" }
   ],
-  relics: { '공격의 수정': 0, '치명타 렌즈': 0, '황금 나침반': 0 }
+  rel: { "공격의 수정": 0, "치명타 렌즈": 0, "황금 나침반": 0 }
 };
 
 setInterval(() => {
-  const mult = 1 + (state.upgrades[2].level - 1) * 0.2;
-  state.idle.gold += Math.floor(10 * mult);
-  if (Math.random() < 0.3) state.idle.dia += 1;
-  if (Math.random() < 0.2) state.idle.scroll += 1;
-  updateLobbyUI();
+  const m = 1 + (S.ups[2].lv - 1) * 0.2;
+  S.idle.gld += Math.floor(10 * m);
+  if (Math.random() < 0.3) S.idle.dia += 1;
+  if (Math.random() < 0.2) S.idle.scr += 1;
+  uiLobby();
 }, 3000);
 
 function fmt(n) {
-  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-  if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
   return Math.floor(n).toString();
 }
 
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.innerText = msg; t.classList.remove('hidden');
-  clearTimeout(window.tTimer);
-  window.tTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+function msg(t) {
+  const el = document.getElementById("toast");
+  el.innerText = t; el.classList.remove("hide");
+  clearTimeout(window.tm);
+  window.tm = setTimeout(() => el.classList.add("hide"), 1800);
+}
+function uiLobby() {
+  document.getElementById("u-dia").innerText = fmt(S.dia);
+  document.getElementById("u-scr").innerText = fmt(S.scr);
+  document.getElementById("u-gld").innerText = fmt(S.gld);
+  const c = S.chs[S.ch];
+  document.getElementById("ch-name").innerText = c.name;
+  document.getElementById("ch-ico").innerText = c.ico;
+  document.getElementById("ch-best").innerText = c.best;
+  document.getElementById("ch-lock").classList.toggle("hide", c.unl);
+  document.getElementById("btn-go").disabled = !c.unl;
+  document.getElementById("i-dia").innerText = S.idle.dia;
+  document.getElementById("i-scr").innerText = S.idle.scr;
+  document.getElementById("i-gld").innerText = fmt(S.idle.gld);
+
+  document.getElementById("relic-box").innerHTML = Object.entries(S.rel).map(([k, v]) =>
+    `<div class="row" style="background:#111629;padding:8px;border-radius:8px"><span style="font-weight:700;color:#a5b4fc">${k}</span><span style="color:#fbbf24;font-weight:700">Lv.${v} (+${v * 10}%)</span></div>`
+  ).join("");
+
+  document.getElementById("up-box").innerHTML = S.ups.map((u, i) => {
+    const cost = Math.floor(u.cost * Math.pow(1.4, u.lv - 1));
+    return `<div class="panel row" style="padding:10px"><div><div style="font-size:12px;font-weight:800">${u.name} <span style="color:#22d3ee">Lv.${u.lv}</span></div><div style="font-size:11px;color:#94a3b8">${u.desc}</div></div><button onclick="buyUp(${i})" style="background:#f59e0b;color:#020617;padding:6px 12px;font-size:12px;font-weight:900">🪙 ${fmt(cost)}</button></div>`;
+  }).join("");
 }
 
-function updateLobbyUI() {
-  document.getElementById('ui-dia').innerText = fmt(state.dia);
-  document.getElementById('ui-scroll').innerText = fmt(state.scroll);
-  document.getElementById('ui-gold').innerText = fmt(state.gold);
-
-  const ch = state.chapters[state.currentCh];
-  document.getElementById('ch-badge').innerText = ch.name;
-  document.getElementById('ch-icon').innerText = ch.icon;
-  document.getElementById('ch-best').innerText = ch.bestWave;
-
-  const lock = document.getElementById('ch-lock');
-  const startBtn = document.getElementById('btn-start');
-  lock.classList.toggle('hidden', ch.unlocked);
-  startBtn.disabled = !ch.unlocked;
-  startBtn.classList.toggle('opacity-50', !ch.unlocked);
-
-  document.getElementById('idle-dia').innerText = state.idle.dia;
-  document.getElementById('idle-scroll').innerText = state.idle.scroll;
-  document.getElementById('idle-gold').innerText = fmt(state.idle.gold);
-
-  document.getElementById('relic-list').innerHTML = Object.entries(state.relics).map(([k, v]) =>
-    `<div class="flex justify-between bg-[#111629] p-2 rounded-lg"><span class="font-bold text-indigo-300">${k}</span><span class="text-amber-400 font-bold">Lv.${v} (+${v * 10}%)</span></div>`
-  ).join('');
-
-  document.getElementById('upgrade-list').innerHTML = state.upgrades.map((u, i) => {
-    const cost = Math.floor(u.baseCost * Math.pow(1.4, u.level - 1));
-    return `<div class="panel p-2.5 flex items-center justify-between"><div><div class="text-xs font-extrabold">${u.name} <span class="text-cyan-400">Lv.${u.level}</span></div><div class="text-[11px] text-slate-400">${u.desc}</div></div><button onclick="buyUpgrade(${i})" class="btn bg-amber-500 text-slate-950 font-black text-xs px-3 py-1.5 rounded-lg">🪙 ${fmt(cost)}</button></div>`;
-  }).join('');
-}
-function switchTab(tab) {
-  ['battle', 'shop', 'upgrade'].forEach(t => {
-    document.getElementById('tab-' + t).classList.add('hidden');
-    document.getElementById('tab-' + t).classList.remove('flex');
-    const nav = document.getElementById('nav-' + t);
-    nav.classList.remove('bg-indigo-600', 'text-white');
-    nav.classList.add('bg-[#192038]', 'text-slate-400');
+function tab(t) {
+  ["battle", "shop", "up"].forEach(x => {
+    document.getElementById("t-" + x).classList.add("hide");
+    const n = document.getElementById("n-" + x);
+    n.style.background = "#192038"; n.style.color = "#94a3b8";
   });
-  document.getElementById('tab-' + tab).classList.remove('hidden');
-  document.getElementById('tab-' + tab).classList.add('flex');
-  const active = document.getElementById('nav-' + tab);
-  active.classList.remove('bg-[#192038]', 'text-slate-400');
-  active.classList.add('bg-indigo-600', 'text-white');
+  document.getElementById("t-" + t).classList.remove("hide");
+  const a = document.getElementById("n-" + t);
+  a.style.background = "#4f46e5"; a.style.color = "#fff";
 }
 
-function changeCh(d) {
-  state.currentCh = (state.currentCh + d + state.chapters.length) % state.chapters.length;
-  updateLobbyUI();
-}
+function chgCh(d) { S.ch = (S.ch + d + S.chs.length) % S.chs.length; uiLobby(); }
 
 function claimIdle() {
-  if (state.idle.gold === 0 && state.idle.dia === 0) return toast('누적된 보상이 없어!');
-  state.dia += state.idle.dia; state.scroll += state.idle.scroll; state.gold += state.idle.gold;
-  toast(`방치 보상 수령! 💎+${state.idle.dia} 📜+${state.idle.scroll} 🪙+${state.idle.gold}`);
-  state.idle = { dia: 0, scroll: 0, gold: 0 };
-  updateLobbyUI();
+  if (!S.idle.gld && !S.idle.dia) return msg("누적된 보상이 없어!");
+  S.dia += S.idle.dia; S.scr += S.idle.scr; S.gld += S.idle.gld;
+  msg(`방치 보상 수령! 💎+${S.idle.dia} 📜+${S.idle.scr} 🪙+${S.idle.gld}`);
+  S.idle = { dia: 0, scr: 0, gld: 0 }; uiLobby();
 }
 
 function openDaily() {
-  const btn = document.getElementById('btn-claim-daily');
-  if (state.dailyClaimed) {
-    btn.innerText = '오늘 출석 완료';
-    btn.classList.replace('bg-emerald-500', 'bg-slate-600');
-    btn.classList.replace('text-slate-950', 'text-slate-300');
-  }
-  document.getElementById('daily-modal').classList.remove('hidden');
+  const b = document.getElementById("b-daily");
+  if (S.daily) { b.innerText = "오늘 출석 완료"; b.style.background = "#475569"; b.style.color = "#cbd5e1"; }
+  document.getElementById("m-daily").classList.remove("hide");
 }
-
-function closeDaily() { document.getElementById('daily-modal').classList.add('hidden'); }
-
+function closeDaily() { document.getElementById("m-daily").classList.add("hide"); }
 function claimDaily() {
-  if (state.dailyClaimed) return;
-  state.dailyClaimed = true;
-  state.dia += 50; state.scroll += 10; state.gold += 2000;
-  toast('일일 출석 보상 지급 완료!');
-  openDaily(); updateLobbyUI();
+  if (S.daily) return;
+  S.daily = true; S.dia += 50; S.scr += 10; S.gld += 2000;
+  msg("일일 출석 보상 지급 완료!"); openDaily(); uiLobby();
 }
 
-function drawRelic(type) {
-  if (type === 'dia') { if (state.dia < 50) return toast('다이아가 부족해!'); state.dia -= 50; }
-  else { if (state.scroll < 10) return toast('주문서가 부족해!'); state.scroll -= 10; }
-  const keys = Object.keys(state.relics);
-  const picked = keys[Math.floor(Math.random() * keys.length)];
-  state.relics[picked]++;
-  toast(`✨ [${picked}] 획득! (Lv.${state.relics[picked]})`);
-  updateLobbyUI();
+function drawRelic(t) {
+  if (t === "dia") { if (S.dia < 50) return msg("다이아가 부족해!"); S.dia -= 50; }
+  else { if (S.scr < 10) return msg("주문서가 부족해!"); S.scr -= 10; }
+  const ks = Object.keys(S.rel);
+  const p = ks[Math.floor(Math.random() * ks.length)];
+  S.rel[p]++; msg(`✨ [${p}] 획득! (Lv.${S.rel[p]})`); uiLobby();
 }
 
-function buyUpgrade(idx) {
-  const up = state.upgrades[idx];
-  const cost = Math.floor(up.baseCost * Math.pow(1.4, up.level - 1));
-  if (state.gold < cost) return toast('골드가 부족해!');
-  state.gold -= cost; up.level++;
-  toast(`🧪 ${up.name} Lv.${up.level} 달성!`);
-  updateLobbyUI();
+function buyUp(i) {
+  const u = S.ups[i];
+  const cost = Math.floor(u.cost * Math.pow(1.4, u.lv - 1));
+  if (S.gld < cost) return msg("골드가 부족해!");
+  S.gld -= cost; u.lv++; msg(`🧪 ${u.name} Lv.${u.lv} 달성!`); uiLobby();
 }
-
-let game = null, canvas, ctx, slotCoords = [], pathPoints = [];
-const UNITS = [
-  { type: 'warrior', icon: '⚔️', color: '#ef4444', range: 75, rate: 45 },
-  { type: 'archer', icon: '🏹', color: '#22c55e', range: 135, rate: 30 },
-  { type: 'mage', icon: '🔮', color: '#a855f7', range: 115, rate: 55 }
+let G = null, cv, ctx, slots = [], paths = [];
+const UTYPES = [
+  { tp: "w", ico: "⚔️", col: "#ef4444", rng: 75, rt: 45 },
+  { tp: "a", ico: "🏹", col: "#22c55e", rng: 135, rt: 30 },
+  { tp: "m", ico: "🔮", col: "#a855f7", rng: 115, rt: 55 }
 ];
 
 function startGame() {
-  document.getElementById('lobby-screen').classList.add('hidden');
-  document.getElementById('game-screen').classList.remove('hidden');
-  document.getElementById('game-screen').classList.add('flex');
-
-  const bonusGold = (state.upgrades[1].level - 1) * 50 + state.relics['황금 나침반'] * 30;
-  game = {
-    running: true, paused: false, speed: 1, wave: 1,
-    gold: 300 + bonusGold, summonCost: 100, combo: 0,
-    slots: new Array(13).fill(null), bench: new Array(16).fill(null),
-    selBench: null, enemies: [], projs: [],
-    spawnTimer: 0, spawned: 0, perWave: 10, rage: 0, freeze: 0
+  document.getElementById("lobby").classList.add("hide");
+  document.getElementById("game").classList.remove("hide");
+  const bg = (S.ups[1].lv - 1) * 50 + S.rel["황금 나침반"] * 30;
+  G = {
+    run: true, pau: false, spd: 1, wv: 1, gld: 300 + bg, cost: 100, cmb: 0,
+    fld: new Array(13).fill(null), bch: new Array(16).fill(null), sel: null,
+    ens: [], prj: [], st: 0, sp: 0, max: 10, rag: 0, frz: 0
   };
-  setTimeout(() => { initCanvas(); renderBench(); updateGameUI(); requestAnimationFrame(loop); }, 30);
+  setTimeout(() => { initCv(); drawBench(); uiGame(); requestAnimationFrame(loop); }, 30);
 }
 
-function returnLobby() {
-  if (game) game.running = false;
-  document.getElementById('game-screen').classList.add('hidden');
-  document.getElementById('game-screen').classList.remove('flex');
-  document.getElementById('lobby-screen').classList.remove('hidden');
-  updateLobbyUI();
+function toLobby() {
+  if (G) G.run = false;
+  document.getElementById("game").classList.add("hide");
+  document.getElementById("lobby").classList.remove("hide");
+  uiLobby();
 }
-function initCanvas() {
-  canvas = document.getElementById('gameCanvas');
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width; canvas.height = rect.height;
-  ctx = canvas.getContext('2d');
 
-  const w = canvas.width, h = canvas.height;
-  pathPoints = [
+function initCv() {
+  cv = document.getElementById("cv");
+  const r = cv.parentElement.getBoundingClientRect();
+  cv.width = r.width; cv.height = r.height;
+  ctx = cv.getContext("2d");
+  const w = cv.width, h = cv.height;
+  paths = [
     { x: 18, y: h * 0.36 }, { x: w - 22, y: h * 0.36 },
     { x: w - 22, y: h * 0.68 }, { x: 22, y: h * 0.68 },
     { x: 22, y: h * 0.90 }, { x: w - 30, y: h * 0.90 }
   ];
-  slotCoords = [];
-  for (let i = 0; i < 6; i++) slotCoords.push({ x: w * (0.14 + i * 0.144), y: h * 0.17 });
-  for (let i = 0; i < 7; i++) slotCoords.push({ x: w * (0.11 + i * 0.13), y: h * 0.52 });
+  slots = [];
+  for (let i = 0; i < 6; i++) slots.push({ x: w * (0.14 + i * 0.144), y: h * 0.17 });
+  for (let i = 0; i < 7; i++) slots.push({ x: w * (0.11 + i * 0.13), y: h * 0.52 });
 }
 
 function getDmg(u) {
-  const base = 25 * Math.pow(2.4, u.tier - 1);
-  const up = 1 + (state.upgrades[0].level - 1) * 0.15;
-  const rel = 1 + state.relics['공격의 수정'] * 0.10;
-  return base * up * rel * (game.rage > 0 ? 1.8 : 1.0);
+  const b = 25 * Math.pow(2.4, u.tr - 1);
+  const up = 1 + (S.ups[0].lv - 1) * 0.15;
+  const rl = 1 + S.rel["공격의 수정"] * 0.10;
+  return b * up * rl * (G.rag > 0 ? 1.8 : 1.0);
 }
 
-function summonUnit() {
-  if (game.gold < game.summonCost) return toast('골드가 부족해!');
-  const idx = game.bench.findIndex(s => s === null);
-  if (idx === -1) return toast('대기석이 가득 찼어!');
-  game.gold -= game.summonCost; game.summonCost += 15;
-  const b = UNITS[Math.floor(Math.random() * UNITS.length)];
-  game.bench[idx] = { ...b, tier: 1, cd: 0 };
-  renderBench(); updateGameUI();
+function summon() {
+  if (G.gld < G.cost) return msg("골드가 부족해!");
+  const idx = G.bch.findIndex(x => x === null);
+  if (idx === -1) return msg("대기석이 가득 찼어!");
+  G.gld -= G.cost; G.cost += 15;
+  const u = UTYPES[Math.floor(Math.random() * UTYPES.length)];
+  G.bch[idx] = { ...u, tr: 1, cd: 0 };
+  drawBench(); uiGame();
 }
 
-function autoMerge() {
-  let merged = false;
+function merge() {
+  let ok = false;
   for (let t = 1; t <= 6; t++) {
     const req = t <= 2 ? 3 : 2;
-    UNITS.forEach(ut => {
+    UTYPES.forEach(ut => {
       const idxs = [];
-      game.bench.forEach((u, i) => { if (u && u.type === ut.type && u.tier === t) idxs.push(i); });
+      G.bch.forEach((u, i) => { if (u && u.tp === ut.tp && u.tr === t) idxs.push(i); });
       while (idxs.length >= req) {
         const used = idxs.splice(0, req);
-        used.forEach(i => game.bench[i] = null);
-        game.bench[used[0]] = { ...ut, tier: t + 1, cd: 0 };
-        merged = true;
+        used.forEach(i => G.bch[i] = null);
+        G.bch[used[0]] = { ...ut, tr: t + 1, cd: 0 };
+        ok = true;
       }
     });
   }
-  toast(merged ? '⚡ 유닛 자동 합성 완료!' : '합성할 동일 유닛이 없어!');
-  if (merged) renderBench();
+  msg(ok ? "⚡ 유닛 자동 합성 완료!" : "합성할 동일 유닛이 없어!");
+  if (ok) drawBench();
 }
 
-function autoDeploy() {
+function deploy() {
   const all = [];
-  game.slots.forEach((u, i) => { if (u) { all.push(u); game.slots[i] = null; } });
-  game.bench.forEach((u, i) => { if (u) { all.push(u); game.bench[i] = null; } });
-  all.sort((a, b) => b.tier - a.tier);
+  G.fld.forEach((u, i) => { if (u) { all.push(u); G.fld[i] = null; } });
+  G.bch.forEach((u, i) => { if (u) { all.push(u); G.bch[i] = null; } });
+  all.sort((a, b) => b.tr - a.tr);
   all.forEach((u, i) => {
-    if (i < 13) game.slots[i] = u;
-    else if (i - 13 < 16) game.bench[i - 13] = u;
+    if (i < 13) G.fld[i] = u;
+    else if (i - 13 < 16) G.bch[i - 13] = u;
   });
-  renderBench(); toast('⚡ 최강 유닛 자동 배치 완료!');
+  drawBench(); msg("⚡ 최강 유닛 자동 배치 완료!");
 }
 
-function sellLowUnits() {
-  let earn = 0;
-  game.bench.forEach((u, i) => { if (u && u.tier <= 2) { earn += u.tier * 40; game.bench[i] = null; } });
-  if (earn > 0) { game.gold += earn; toast(`일괄 판매 완료! +${earn}G`); renderBench(); updateGameUI(); }
-  else toast('판매할 2성 이하 대기 유닛이 없어!');
+function sellLow() {
+  let e = 0;
+  G.bch.forEach((u, i) => { if (u && u.tr <= 2) { e += u.tr * 40; G.bch[i] = null; } });
+  if (e > 0) { G.gld += e; msg(`일괄 판매 완료! +${e}G`); drawBench(); uiGame(); }
+  else msg("판매할 2성 이하 대기 유닛이 없어!");
 }
 
-function sellSelected() {
-  if (game.selBench === null || !game.bench[game.selBench]) return toast('대기석 유닛을 먼저 선택해!');
-  const val = game.bench[game.selBench].tier * 50;
-  game.gold += val; game.bench[game.selBench] = null; game.selBench = null;
-  toast(`유닛 판매! +${val}G`); renderBench(); updateGameUI();
+function sellSel() {
+  if (G.sel === null || !G.bch[G.sel]) return msg("대기석 유닛을 먼저 선택해!");
+  const v = G.bch[G.sel].tr * 50;
+  G.gld += v; G.bch[G.sel] = null; G.sel = null;
+  msg(`유닛 판매! +${v}G`); drawBench(); uiGame();
 }
 
-function inGameGacha() {
-  if (state.dia < 20) return toast('다이아가 부족해! (20💎)');
-  const idx = game.bench.findIndex(s => s === null);
-  if (idx === -1) return toast('대기석을 비워줘!');
-  state.dia -= 20;
-  const b = UNITS[Math.floor(Math.random() * UNITS.length)];
-  const tier = Math.random() < 0.35 ? 3 : 2;
-  game.bench[idx] = { ...b, tier, cd: 0 };
-  toast(`🎰 고급 소환! ${tier}성 ${b.icon} 획득!`); renderBench(); updateGameUI();
+function gachaIn() {
+  if (S.dia < 20) return msg("다이아가 부족해! (20💎)");
+  const idx = G.bch.findIndex(x => x === null);
+  if (idx === -1) return msg("대기석을 비워줘!");
+  S.dia -= 20;
+  const u = UTYPES[Math.floor(Math.random() * UTYPES.length)];
+  const tr = Math.random() < 0.35 ? 3 : 2;
+  G.bch[idx] = { ...u, tr, cd: 0 };
+  msg(`🎰 고급 소환! ${tr}성 ${u.ico} 획득!`); drawBench(); uiGame();
 }
-
-function useSkill(type) {
-  if (type === 'goldrush') {
-    if (state.dia < 15) return toast('다이아 15개 필요!');
-    state.dia -= 15; game.gold += 500;
-    toast('💰 황금비 발동! +500G!'); updateGameUI(); return;
+function skill(t) {
+  if (t === "gld") {
+    if (S.dia < 15) return msg("다이아 15개 필요!");
+    S.dia -= 15; G.gld += 500; msg("💰 황금비 발동! +500G!"); uiGame(); return;
   }
-  const costs = { meteor: 50, thunder: 50, freeze: 40, blackhole: 80, rage: 100 };
-  if (game.gold < costs[type]) return toast('골드가 부족해!');
-  game.gold -= costs[type];
-
-  if (type === 'meteor' || type === 'thunder') {
-    game.enemies.forEach(e => e.hp -= 150 * game.wave);
-    toast(type === 'meteor' ? '☄️ 메테오 낙하!' : '⚡ 천둥폭풍 강타!');
-  } else if (type === 'freeze') { game.freeze = 180; toast('❄️ 절대영도! 적 감속!'); }
-  else if (type === 'blackhole') {
-    game.enemies.forEach(e => { e.seg = 0; e.x = pathPoints[0].x; e.y = pathPoints[0].y; });
-    toast('🕳️ 블랙홀! 모든 적 입구로 소환!');
-  } else if (type === 'rage') { game.rage = 300; toast('🔥 광폭화! 5초간 공격력 1.8배!'); }
-  updateGameUI();
-}
-function toggleSpeed() {
-  game.speed = game.speed === 1 ? 2 : (game.speed === 2 ? 3 : 1);
-  document.getElementById('btn-speed').innerText = game.speed + 'x';
+  const cs = { met: 50, thu: 50, frz: 40, blk: 80, rag: 100 };
+  if (G.gld < cs[t]) return msg("골드가 부족해!");
+  G.gld -= cs[t];
+  if (t === "met" || t === "thu") { G.ens.forEach(e => e.hp -= 150 * G.wv); msg(t === "met" ? "☄️ 메테오 낙하!" : "⚡ 천둥폭풍 강타!"); }
+  else if (t === "frz") { G.frz = 180; msg("❄️ 절대영도! 적 감속!"); }
+  else if (t === "blk") { G.ens.forEach(e => { e.sg = 0; e.x = paths[0].x; e.y = paths[0].y; }); msg("🕳️ 블랙홀! 모든 적 입구로 소환!"); }
+  else if (t === "rag") { G.rag = 300; msg("🔥 광폭화! 5초간 공격력 1.8배!"); }
+  uiGame();
 }
 
-function togglePause() {
-  game.paused = !game.paused;
-  document.getElementById('btn-pause').innerText = game.paused ? '▶' : '⏸';
+function spd() { G.spd = G.spd === 1 ? 2 : (G.spd === 2 ? 3 : 1); document.getElementById("b-spd").innerText = G.spd + "x"; }
+function pau() { G.pau = !G.pau; document.getElementById("b-pau").innerText = G.pau ? "▶" : "⏸"; }
+
+function drawBench() {
+  document.getElementById("bench").innerHTML = G.bch.map((u, i) => {
+    if (!u) return `<div style="height:28px;border-radius:4px;background:#1c243d;border:1px solid #1e293b"></div>`;
+    const bd = G.sel === i ? "2px solid #fbbf24" : "1px solid #818cf8";
+    return `<div onclick="selB(${i})" style="height:28px;border-radius:4px;background:#232d4b;border:${bd};display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer"><span style="font-size:11px;line-height:1">${u.ico}</span><span style="font-size:8px;font-weight:900;color:#fcd34d;line-height:1">${u.tr}★</span></div>`;
+  }).join("");
+}
+function selB(i) { G.sel = G.sel === i ? null : i; drawBench(); }
+
+function uiGame() {
+  document.getElementById("g-dia").innerText = fmt(S.dia);
+  document.getElementById("g-scr").innerText = fmt(S.scr);
+  document.getElementById("g-wave").innerText = `${G.wv}W (최고 ${S.chs[S.ch].best}W)`;
+  document.getElementById("g-gld").innerText = fmt(G.gld);
+  document.getElementById("s-cost").innerText = G.cost;
+  document.getElementById("g-cmb").innerText = `${G.cmb} COMBO`;
 }
 
-function renderBench() {
-  document.getElementById('unit-grid').innerHTML = game.bench.map((u, i) => {
-    const sel = game.selBench === i ? 'ring-2 ring-amber-400' : '';
-    if (!u) return `<div class="h-7 rounded bg-[#1c243d] border border-slate-800"></div>`;
-    return `<div onclick="selectBench(${i})" class="h-7 rounded bg-[#232d4b] border border-indigo-400/50 flex flex-col items-center justify-center cursor-pointer ${sel}"><span class="text-[11px] leading-none">${u.icon}</span><span class="text-[8px] font-black text-amber-300 leading-none">${u.tier}★</span></div>`;
-  }).join('');
-}
-
-function selectBench(i) { game.selBench = game.selBench === i ? null : i; renderBench(); }
-
-function updateGameUI() {
-  document.getElementById('g-dia').innerText = fmt(state.dia);
-  document.getElementById('g-scroll').innerText = fmt(state.scroll);
-  const ch = state.chapters[state.currentCh];
-  document.getElementById('g-wave').innerText = `${game.wave}W (최고 ${ch.bestWave}W)`;
-  document.getElementById('g-gold').innerText = fmt(game.gold);
-  document.getElementById('summon-cost').innerText = game.summonCost;
-  document.getElementById('g-combo').innerText = `${game.combo} COMBO`;
-}
-
-function spawnEnemy(isBoss) {
-  const ch = state.chapters[state.currentCh];
-  const baseHp = (60 + game.wave * 45) * ch.hpMult;
-  game.enemies.push({
-    x: pathPoints[0].x, y: pathPoints[0].y, seg: 0,
-    hp: isBoss ? baseHp * 8 : baseHp, maxHp: isBoss ? baseHp * 8 : baseHp,
-    speed: isBoss ? 0.55 : 1.05, isBoss
-  });
-  if (isBoss) document.getElementById('boss-banner').classList.remove('hidden');
+function spawn(boss) {
+  const bh = (60 + G.wv * 45) * S.chs[S.ch].hp;
+  G.ens.push({ x: paths[0].x, y: paths[0].y, sg: 0, hp: boss ? bh * 8 : bh, max: boss ? bh * 8 : bh, spd: boss ? 0.55 : 1.05, boss });
+  if (boss) document.getElementById("boss-bar").classList.remove("hide");
 }
 
 function loop() {
-  if (!game || !game.running) return;
-  if (!game.paused) { for (let s = 0; s < game.speed; s++) updatePhysics(); }
-  draw(); requestAnimationFrame(loop);
+  if (!G || !G.run) return;
+  if (!G.pau) { for (let s = 0; s < G.spd; s++) tick(); }
+  render(); requestAnimationFrame(loop);
 }
 
-function updatePhysics() {
-  if (game.rage > 0) game.rage--;
-  if (game.freeze > 0) game.freeze--;
-
-  if (game.spawned < game.perWave) {
-    game.spawnTimer++;
-    if (game.spawnTimer >= 45) {
-      game.spawnTimer = 0; game.spawned++;
-      spawnEnemy((game.wave % 5 === 0) && (game.spawned === game.perWave));
+function tick() {
+  if (G.rag > 0) G.rag--;
+  if (G.frz > 0) G.frz--;
+  if (G.sp < G.max) {
+    G.st++;
+    if (G.st >= 45) { G.st = 0; G.sp++; spawn((G.wv % 5 === 0) && (G.sp === G.max)); }
+  } else if (G.ens.length === 0) {
+    G.wv++; G.sp = 0;
+    document.getElementById("boss-bar").classList.add("hide");
+    const c = S.chs[S.ch];
+    if (G.wv > c.best) {
+      c.best = G.wv;
+      if (c.best >= 10 && S.chs[S.ch + 1]) { S.chs[S.ch + 1].unl = true; msg("🎉 다음 챕터 해금!"); }
     }
-  } else if (game.enemies.length === 0) {
-    game.wave++; game.spawned = 0;
-    document.getElementById('boss-banner').classList.add('hidden');
-    const ch = state.chapters[state.currentCh];
-    if (game.wave > ch.bestWave) {
-      ch.bestWave = game.wave;
-      if (ch.bestWave >= 10 && state.chapters[state.currentCh + 1]) {
-        state.chapters[state.currentCh + 1].unlocked = true;
-        toast('🎉 다음 챕터 해금!');
-      }
-    }
-    updateGameUI();
+    uiGame();
   }
-
-  const slow = game.freeze > 0 ? 0.4 : 1.0;
-  for (let i = game.enemies.length - 1; i >= 0; i--) {
-    const e = game.enemies[i];
-    const target = pathPoints[e.seg + 1];
-    if (!target) { game.enemies.splice(i, 1); game.combo = 0; toast('⚠️ 적이 기지에 도달!'); continue; }
-    const dx = target.x - e.x, dy = target.y - e.y, dist = Math.hypot(dx, dy);
-    if (dist < 3) e.seg++;
-    else { e.x += (dx / dist) * e.speed * slow; e.y += (dy / dist) * e.speed * slow; }
-
+  const sl = G.frz > 0 ? 0.4 : 1.0;
+  for (let i = G.ens.length - 1; i >= 0; i--) {
+    const e = G.ens[i], tg = paths[e.sg + 1];
+    if (!tg) { G.ens.splice(i, 1); G.cmb = 0; msg("⚠️ 적이 기지에 도달!"); continue; }
+    const dx = tg.x - e.x, dy = tg.y - e.y, d = Math.hypot(dx, dy);
+    if (d < 3) e.sg++; else { e.x += (dx / d) * e.spd * sl; e.y += (dy / d) * e.spd * sl; }
     if (e.hp <= 0) {
-      game.gold += e.isBoss ? 150 : 15; game.combo++;
-      if (e.isBoss) {
-        state.dia += 15; state.scroll += 3;
-        document.getElementById('boss-banner').classList.add('hidden');
-        toast('🏆 보스 처치! 💎+15 📜+3!');
-      }
-      game.enemies.splice(i, 1); updateGameUI();
+      G.gld += e.boss ? 150 : 15; G.cmb++;
+      if (e.boss) { S.dia += 15; S.scr += 3; document.getElementById("boss-bar").classList.add("hide"); msg("🏆 보스 처치! 💎+15 📜+3!"); }
+      G.ens.splice(i, 1); uiGame();
     }
   }
-
-  game.slots.forEach((u, idx) => {
+  G.fld.forEach((u, i) => {
     if (!u) return;
     if (u.cd > 0) { u.cd--; return; }
-    const pos = slotCoords[idx];
-    const target = game.enemies.find(e => Math.hypot(e.x - pos.x, e.y - pos.y) <= u.range);
-    if (target) {
-      u.cd = u.rate;
-      const crit = Math.random() < (0.1 + state.relics['치명타 렌즈'] * 0.05);
-      game.projs.push({ x: pos.x, y: pos.y, target, dmg: getDmg(u) * (crit ? 2 : 1), color: u.color });
+    const p = slots[i], tg = G.ens.find(e => Math.hypot(e.x - p.x, e.y - p.y) <= u.rng);
+    if (tg) {
+      u.cd = u.rt;
+      const cr = Math.random() < (0.1 + S.rel["치명타 렌즈"] * 0.05);
+      G.prj.push({ x: p.x, y: p.y, tg, dmg: getDmg(u) * (cr ? 2 : 1), col: u.col });
     }
   });
-
-  for (let i = game.projs.length - 1; i >= 0; i--) {
-    const p = game.projs[i];
-    if (!game.enemies.includes(p.target)) { game.projs.splice(i, 1); continue; }
-    const dx = p.target.x - p.x, dy = p.target.y - p.y, dist = Math.hypot(dx, dy);
-    if (dist < 8) { p.target.hp -= p.dmg; game.projs.splice(i, 1); }
-    else { p.x += (dx / dist) * 6; p.y += (dy / dist) * 6; }
+  for (let i = G.prj.length - 1; i >= 0; i--) {
+    const p = G.prj[i];
+    if (!G.ens.includes(p.tg)) { G.prj.splice(i, 1); continue; }
+    const dx = p.tg.x - p.x, dy = p.tg.y - p.y, d = Math.hypot(dx, dy);
+    if (d < 8) { p.tg.hp -= p.dmg; G.prj.splice(i, 1); } else { p.x += (dx / d) * 6; p.y += (dy / d) * 6; }
   }
 }
 
-function draw() {
+function render() {
   if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 16;
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.beginPath();
-  pathPoints.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+  paths.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
   ctx.stroke();
 
-  const last = pathPoints[pathPoints.length - 1];
-  ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
-  ctx.fillText('BASE', last.x - 26, last.y - 12);
+  const lst = paths[paths.length - 1];
+  ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px sans-serif";
+  ctx.fillText("BASE", lst.x - 26, lst.y - 12);
 
-  slotCoords.forEach((pos, i) => {
-    const u = game.slots[i];
-    ctx.beginPath(); ctx.arc(pos.x, pos.y, 13, 0, Math.PI * 2);
-    ctx.fillStyle = u ? '#1e293b' : 'rgba(30,41,59,0.5)'; ctx.fill();
-    ctx.lineWidth = 1.8; ctx.strokeStyle = u ? u.color : '#475569'; ctx.stroke();
+  slots.forEach((p, i) => {
+    const u = G.fld[i];
+    ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
+    ctx.fillStyle = u ? "#1e293b" : "rgba(30,41,59,0.5)"; ctx.fill();
+    ctx.lineWidth = 1.8; ctx.strokeStyle = u ? u.col : "#475569"; ctx.stroke();
     if (u) {
-      ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(u.icon, pos.x, pos.y - 1);
-      ctx.fillStyle = '#fde047'; ctx.font = 'bold 8px sans-serif';
-      ctx.fillText(u.tier + '★', pos.x, pos.y + 10);
+      ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(u.ico, p.x, p.y - 1);
+      ctx.fillStyle = "#fde047"; ctx.font = "bold 8px sans-serif";
+      ctx.fillText(u.tr + "★", p.x, p.y + 10);
     }
   });
 
-  game.enemies.forEach(e => {
-    const r = e.isBoss ? 12 : 6.5;
+  G.ens.forEach(e => {
+    const r = e.boss ? 12 : 6.5;
     ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#a855f7'; ctx.fill();
-    const bw = e.isBoss ? 26 : 15;
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(e.x - bw / 2, e.y - r - 5, bw, 2.5);
-    ctx.fillStyle = '#22c55e'; ctx.fillRect(e.x - bw / 2, e.y - r - 5, bw * Math.max(0, e.hp / e.maxHp), 2.5);
+    ctx.fillStyle = e.boss ? "#f43f5e" : "#a855f7"; ctx.fill();
+    const bw = e.boss ? 26 : 15;
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(e.x - bw / 2, e.y - r - 5, bw, 2.5);
+    ctx.fillStyle = "#22c55e"; ctx.fillRect(e.x - bw / 2, e.y - r - 5, bw * Math.max(0, e.hp / e.max), 2.5);
   });
 
-  game.projs.forEach(p => {
+  G.prj.forEach(p => {
     ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-    ctx.fillStyle = p.color; ctx.fill();
+    ctx.fillStyle = p.col; ctx.fill();
   });
 }
 
-window.addEventListener('resize', () => { if (game && game.running) initCanvas(); });
-updateLobbyUI();
+window.addEventListener("resize", () => { if (G && G.run) initCv(); });
+uiLobby();
 </script>
 </body>
 </html>
